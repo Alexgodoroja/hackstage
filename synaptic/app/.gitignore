@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.clips/
+.data/
+# Not ours to publish: music and official pictures. tools/art.sh gets the pictures.
+media/source.mp3
+media/track.m4a
+media/art/
+
+# Screen recordings of the app
+recordings/
+
+# The clips in the creator search come from mockup/media, see README.
+media/wall/
+
+# The public link: its uploads and log.
+.dev/
+
+__pycache__/

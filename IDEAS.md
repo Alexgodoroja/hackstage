@@ -73,3 +73,27 @@ An artist's explicit clip might suit a late-night festival. An all-ages sponsor 
 For Beach, Please!, try a road-trip playlist in Bulgaria, a beat challenge in Hungary and a street quiz in the UK.
 
 [Architecture](ai-creator-campaigns/ARCHITECTURE.md) · [Beach, Please! creator drafts](ai-creator-campaigns/BEACH-PLEASE.md)
+
+## Synaptic
+
+It tests video ideas with AI first, then finds real creators to post the ones that worked.
+
+| | |
+| --- | --- |
+| **Goal** | Promote a song, a festival, a film or a product in several countries |
+| **Question** | "Which idea works, and who should post it?" |
+| **Output** | Tested videos, what people said about them by country, and proposals for creators |
+| **Success** | Creators post ideas that already worked in a test |
+
+**How it goes**
+
+1. **Intake.** The team says what to promote and where.
+2. **Test.** It picks up to four current trends. Synaptic makes an AI video for each one and posts them on test accounts.
+3. **Evaluation.** Synaptic reads the comments and says which videos worked, and why.
+4. **Ready.** The team sees what people liked and what to avoid.
+5. **Proposals.** Synaptic finds creators who suit the videos that worked, and writes to them.
+6. **Campaign evaluation.** Still to be decided.
+
+**Where it started.** Many artists stop posting about a new song about three days after release, because they don't want to bother people. Global Records' head of marketing has called this a mistake ([interview, 2023](https://www.revistabiz.ro/alex-cotofana-marketing-manager-global-records-pentru-piesele-cu-focus-international-bugetele-pot-ajunge-si-la-cateva-mii-de-euro/)). Other people's videos keep a song going.
+
+[Spec](synaptic/SPEC.md) · [Design](synaptic/DESIGN.md) · [Architecture](synaptic/ARCHITECTURE.md) · [Run the app](synaptic/app/README.md)

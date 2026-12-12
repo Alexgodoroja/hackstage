@@ -1,0 +1,57 @@
+{
+  "film": "/media/wall/kept.mp4",
+  "clips": [
+    {"picture": "/media/wall/wall_1.jpg", "rate": 4.2, "why": "The offer is in the first second."},
+    {
+      "picture": "/media/wall/nibiru_7713662843790298390.jpg",
+      "rate": 42.9,
+      "why": "One move, 14 seconds. Anyone can copy it.",
+      "views": "2.1M",
+      "tag": "Copyable move"
+    },
+    {"picture": "/media/wall/wall_2.jpg", "rate": 6.8, "why": "Good crowd, nothing to copy."},
+    {"picture": "/media/wall/nibiru_7712939074910276886.jpg", "rate": 10.5, "why": "62 seconds. Loses them at 15."},
+    {"picture": "/media/wall/wall_3.jpg", "rate": 2.9, "why": "Logo first, joke never."},
+    {
+      "picture": "/media/wall/beachplease_7717333716225346838.jpg",
+      "rate": 36.2,
+      "why": "Joke first, offer last. People send it.",
+      "views": "295K",
+      "tag": "Joke first"
+    },
+    {"picture": "/media/wall/wall_4.jpg", "rate": 8.1, "why": "Trend audio, already old."},
+    {"picture": "/media/wall/nibiru_7716593614641548566.jpg", "rate": 3.9, "why": "The joke is built on the offer."},
+    {"picture": "/media/wall/wall_5.jpg", "rate": 5.5, "why": "Nice edit, nobody replies."},
+    {
+      "picture": "/media/wall/nibiru_7717735631408925974.jpg",
+      "rate": 17.5,
+      "why": "Answers a comment. People pass it on.",
+      "views": "627K",
+      "tag": "Talks back"
+    },
+    {"picture": "/media/wall/wall_6.jpg", "rate": 7.3, "why": "Same idea as the dance, weaker."},
+    {"picture": "/media/wall/wall_7.jpg", "rate": 1.8, "why": "It sounds like an ad."}
+  ],
+  "brief": {
+    "song": [
+      {"time": "0–3s", "text": "Open on a move anyone can copy"},
+      {"time": "3–10s", "text": "Land the joke before any offer"},
+      {"time": "10–14s", "text": "Close on a reply, song link last"}
+    ],
+    "festival": [
+      {"time": "0–3s", "text": "Open on a move anyone can copy"},
+      {"time": "3–10s", "text": "Land the joke before any offer"},
+      {"time": "10–14s", "text": "Close on a reply, ticket link last"}
+    ],
+    "product": [
+      {"time": "0–3s", "text": "Open on a move anyone can copy"},
+      {"time": "3–10s", "text": "Land the joke before any offer"},
+      {"time": "10–14s", "text": "Close on a reply, shop link last"}
+    ],
+    "other": [
+      {"time": "0–3s", "text": "Open on a move anyone can copy"},
+      {"time": "3–10s", "text": "Land the joke before any offer"},
+      {"time": "10–14s", "text": "Close on a reply, link last"}
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+/* The creator search. Geometry and timing come from mockup/campaign.html, colours from the app. */
+.scroll:has(.search) { overflow: hidden; }
+.search {
+  --pop: cubic-bezier(.34, 1.56, .64, 1); --snap: cubic-bezier(.23, 1, .32, 1); position: relative; height: 100%; padding-top: var(--top); overflow: hidden; font-size: 17px; line-height: 1.3;
+  & button { transition: transform .16s ease-out; }
+  & .stage { position: absolute; left: 0; top: var(--top); width: 390px; height: var(--h, 760px); transform-origin: 0 0; }
+  & .stage > *, & .layer > * { position: absolute; } & .layer { left: 0; top: 0; width: 390px; height: 100%; }
+  & small, & em { color: var(--soft); font-style: normal; } & img { max-width: none; }
+
+  & .hd { left: 0; top: 0; width: 390px; height: 56px; z-index: 2; }
+  & .bk { position: absolute; left: 0; top: 6px; width: 44px; height: 44px; display: grid; place-items: center; } & .bk svg { width: 12px; height: 20px; stroke: var(--text); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  & .hd .ic { position: absolute; left: 42px; top: 12px; width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+  & .hd > b { position: absolute; left: 84px; right: 54px; top: 9px; font-size: 15px; font-weight: 660; letter-spacing: -.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .st { position: absolute; left: 84px; top: 29px; font-size: 13px; color: var(--soft); white-space: nowrap; display: flex; gap: 6px; } & .st em { color: var(--text); }
+  & .skip { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; display: grid; place-items: center; } & .skip svg { width: 20px; height: 16px; stroke: var(--soft); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  & .shim { background: linear-gradient(90deg, var(--soft) 30%, var(--faint) 50%, var(--soft) 70%) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shim 1.5s linear infinite; }
+  & .bar { position: absolute; display: block; min-height: 0; left: 0; bottom: 0; width: 390px; height: 2px; background: var(--line); transition: opacity .5s; } & .bar i { position: absolute; inset: 0; background: var(--soft); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s var(--snap); }
+
+  /* 1-2: the creator list, the picks, the dock they land in */
+  & .scan { left: 0; top: 58px; bottom: 0; width: 390px; overflow: hidden; -webkit-mask: linear-gradient(#0000, #000 10px, #000 calc(100% - 70px), #0000); mask: linear-gradient(#0000, #000 10px, #000 calc(100% - 70px), #0000); }
+  & .col { padding-top: 2px; will-change: transform; }
+  & .row { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; position: relative; } & .row:nth-child(-n+16) { animation: rin .35s var(--snap) both; animation-delay: calc(var(--i) * 22ms); }
+  & .row::before { content: ''; position: absolute; inset: 3px 8px; border-radius: 12px; background: var(--glass); box-shadow: var(--rim), var(--lift); opacity: 0; transition: opacity .25s; } & .row.pick::before { opacity: 1; }
+  & .row span { flex: 1; min-width: 0; position: relative; } & .row b { display: block; font-size: 16px; font-weight: 660; letter-spacing: -.2px; } & .row small { display: block; font-size: 13px; } & .row em { font-size: 13px; position: relative; }
+  & .pick .av { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent); } & .chip .av, & .to .av { box-shadow: 0 0 0 2px var(--card); } & .pick .av::after { opacity: 0; }
+  & .ck { position: absolute; right: -5px; bottom: -5px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); display: grid; place-items: center; transform: scale(0); transition: transform .32s var(--pop); } & .pick .ck, & .chip .ck { transform: none; }
+  & .ck svg, & .ok svg { width: 12px; height: 12px; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  & .chip { left: 0; top: 0; transform-origin: 0 0; z-index: 1; } & .dock-in { left: 49px; bottom: 16px; width: 292px; height: 52px; border-radius: 26px; background: color-mix(in srgb, var(--card) 94%, transparent); box-shadow: var(--rim), var(--float); }
+
+  /* 3: the clip wall and the reasoning under it */
+  & .card-in { left: 0; top: 0; width: 106px; height: 165px; border-radius: 14px; overflow: hidden; background: var(--raised); transform-origin: 0 0; transition: box-shadow .2s; } & .card-in.at { box-shadow: 0 0 0 5px var(--good); } & .card-in.kp { box-shadow: 0 0 0 5px var(--accent); }
+  & .card-in img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s; } & .card-in.live { background: none; } & .card-in.live img { opacity: 0; }
+  & .film { left: 18px; top: 120px; width: 354px; height: 165px; object-fit: fill; opacity: 0; clip-path: path('M14 0h78a14 14 0 0 1 14 14v137a14 14 0 0 1-14 14h-78a14 14 0 0 1-14-14v-137a14 14 0 0 1 14-14zM138 0h78a14 14 0 0 1 14 14v137a14 14 0 0 1-14 14h-78a14 14 0 0 1-14-14v-137a14 14 0 0 1 14-14zM262 0h78a14 14 0 0 1 14 14v137a14 14 0 0 1-14 14h-78a14 14 0 0 1-14-14v-137a14 14 0 0 1 14-14z'); } & .film.on { opacity: 1; }
+  & .card-in::after { content: ''; position: absolute; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgb(var(--shade) / .7)); }
+  & .rt, & .vw { position: absolute; left: 10px; bottom: 9px; z-index: 1; color: var(--pure-white); font-weight: 720; opacity: 0; } & .rt { font-size: 26px; letter-spacing: -.5px; } & .vw { font-size: 12px; font-weight: 640; }
+  & .ok { position: absolute; right: 8px; top: 8px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transform: scale(0); transition: transform .3s var(--pop); } & .ok svg { width: 16px; height: 16px; } & .card-in.kp .ok { transform: none; }
+  & .focus { left: 16px; top: 320px; width: 358px; height: 236px; } & .focus > * { position: absolute; left: 170px; } & .focus img { left: 0; top: 0; width: 150px; height: 236px; border-radius: 16px; object-fit: cover; }
+  & .focus b { left: 167px; top: 4px; font-size: 54px; font-weight: 720; letter-spacing: -2px; line-height: 1; } & .focus small { top: 62px; font-size: 12px; } & .focus p { top: 94px; width: 186px; font-size: 18px; font-weight: 640; letter-spacing: -.3px; line-height: 1.25; }
+  & .focus em { top: 200px; height: 28px; padding: 0 13px; border-radius: 14px; font-size: 13px; font-weight: 640; line-height: 28px; background: var(--raised); color: var(--soft); } & .focus em.k { background: var(--main); color: var(--on-main); }
+
+  /* 4-5: the numbers, the reason tags, the clip to make */
+  & .stat { top: 293px; width: 106px; } & .stat b { display: block; font-size: 28px; font-weight: 720; letter-spacing: -.8px; line-height: 1.05; } & .stat small { display: block; font-size: 11px; margin-top: 1px; } & .stat i { display: block; height: 3px; border-radius: 2px; background: var(--line); margin-top: 6px; overflow: hidden; } & .stat u { display: block; height: 100%; border-radius: 2px; background: var(--good); transform-origin: 0 50%; transform: scaleX(0); }
+  & .tag { top: 352px; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--raised); font-size: 12px; font-weight: 640; line-height: 24px; white-space: nowrap; transform-origin: 0 50%; }
+  & .lbl { font-size: 11px; font-weight: 640; color: var(--soft); text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; } & .lbl.eg { text-transform: none; letter-spacing: 0; font-weight: 500; }
+  & .bp { left: 16px; top: 390px; width: 358px; height: 288px; border-radius: 16px; background: var(--card); box-shadow: var(--edge-in); } & .pv { left: 30px; top: 424px; width: 112px; height: 174px; border-radius: 12px; object-fit: cover; transform-origin: 0 0; transition: opacity .5s; }
+  & .rail { left: 149px; top: 428px; width: 2px; height: 166px; border-radius: 1px; background: var(--line); overflow: hidden; } & .rail i { position: absolute; inset: 0; background: var(--good); transform-origin: 50% 0; transform: scaleY(0); transition: transform .5s var(--snap); }
+  & .beat { left: 162px; width: 200px; opacity: .4; transition: opacity .4s; } & .beat.on { opacity: 1; } & .beat small { display: block; font-size: 11px; font-weight: 720; color: var(--soft); } & .beat b { display: block; font-size: 14px; font-weight: 640; letter-spacing: -.2px; line-height: 1.2; }
+  & .to { left: 30px; top: 610px; width: 330px; height: 56px; border-top: 1px solid var(--line); display: flex; align-items: center; } & .to .av { width: 30px; height: 30px; margin-right: -8px; } & .to .ck { display: none; } & .to span { margin-left: 16px; min-width: 0; } & .to small { display: block; font-size: 11px; } & .to b { display: block; font-size: 12px; letter-spacing: -.2px; font-weight: 640; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  & .go { left: 16px; bottom: 16px; width: 358px; height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 25px; background: linear-gradient(rgb(255 255 255 / .1), transparent 60%), var(--main); box-shadow: var(--main-rim), var(--lift); color: var(--on-main); font-size: 16px; font-weight: 640; }
+}
+@keyframes shim { from { background-position: 100% 0; } to { background-position: -100% 0; } } @keyframes rin { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .search .shim { background: none; color: inherit; } }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

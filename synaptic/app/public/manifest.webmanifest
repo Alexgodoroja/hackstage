@@ -1,0 +1,40 @@
+{
+  "name": "Synaptic",
+  "short_name": "Synaptic",
+  "description": "Tests video ideas on current trends, then finds the creators to post them.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F3EE",
+  "theme_color": "#F5F3EE",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add a song",
+      "url": "/new/song"
+    },
+    {
+      "name": "See what people say",
+      "url": "/fans"
+    }
+  ]
+}

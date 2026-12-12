@@ -1,0 +1,14 @@
+[
+  {"id": "street", "name": "Street", "still": "/media/footage/street.jpg", "video": "/media/footage/street.mp4"},
+  {"id": "kitchen", "name": "Kitchen", "still": "/media/footage/kitchen.jpg", "video": "/media/footage/kitchen.mp4"},
+  {"id": "train", "name": "Train", "still": "/media/footage/train.jpg", "video": "/media/footage/train.mp4"},
+  {"id": "live-show", "name": "Live show", "still": "/media/footage/live-show.jpg", "video": "/media/footage/live-show.mp4"},
+  {"id": "rooftop-dawn", "name": "Rooftop", "still": "/media/footage/rooftop-dawn.jpg", "video": "/media/footage/rooftop-dawn.mp4"},
+  {"id": "studio-take", "name": "Studio", "still": "/media/footage/studio-take.jpg", "video": "/media/footage/studio-take.mp4"},
+  {"id": "night-drive", "name": "Night drive", "still": "/media/footage/night-drive.jpg", "video": "/media/footage/night-drive.mp4"},
+  {"id": "duet", "name": "Duet", "still": "/media/footage/duet.jpg", "video": "/media/footage/duet.mp4"},
+  {"id": "receipt", "name": "Receipt", "still": "/media/footage/receipt.jpg", "video": "/media/footage/receipt.mp4"},
+  {"id": "whisper", "name": "Whisper", "still": "/media/footage/whisper.jpg", "video": "/media/footage/whisper.mp4"},
+  {"id": "karaoke", "name": "Karaoke", "still": "/media/footage/karaoke.jpg", "video": "/media/footage/karaoke.mp4"},
+  {"id": "unsent-message", "name": "Message", "still": "/media/footage/unsent-message.jpg", "video": "/media/footage/unsent-message.mp4"}
+]

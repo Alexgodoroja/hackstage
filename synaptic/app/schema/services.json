@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "services.json",
+  "title": "What Synaptic asks of each service, and what it needs back",
+  "description": "One entry for each question, as \"service.question\", with what goes in and what has to come out. Every answer is checked against `out` on the server: extra fields are fine, missing ones are caught. An action has no `out`. It works, or it throws an error the person can read.",
+  "$defs": {
+    "trends.list": {
+      "description": "The trend database. Without ids: everything that is current. With ids: only those, also when they are over.",
+      "properties": {
+        "in": { "type": "object", "properties": { "ids": { "type": "array", "items": { "$ref": "types.json#/$defs/id" } } } },
+        "out": { "type": "array", "items": { "$ref": "#/$defs/trend" } }
+      }
+    },
+    "creators.list": {
+      "description": "The creator database, best first. Everyone in these countries, or only the people with these ids.",
+      "properties": {
+        "in": {
+          "type": "object",
+          "properties": { "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } }, "ids": { "type": "array", "items": { "$ref": "types.json#/$defs/id" } } }
+        },
+        "out": { "type": "array", "items": { "$ref": "#/$defs/creator" } }
+      }
+    },
+    "creators.scan": {
+      "description": "The accounts that flick past in the search. `except` are handles already in use.",
+      "properties": {
+        "in": {
+          "type": "object",
+          "required": [ "countries", "count", "except" ],
+          "properties": { "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } }, "count": { "type": "integer" }, "except": { "type": "array", "items": { "type": "string" } } }
+        },
+        "out": {
+          "type": "object",
+          "required": [ "total", "rows" ],
+          "properties": { "total": { "description": "How many accounts we looked at", "$ref": "types.json#/$defs/count" }, "rows": { "type": "array", "items": { "$ref": "types.json#/$defs/face" } } }
+        }
+      }
+    },
+    "creators.send": {
+      "description": "Sends the proposals.",
+      "properties": {
+        "in": {
+          "type": "object",
+          "required": [ "campaign", "proposals" ],
+          "properties": {
+            "campaign": { "$ref": "#/$defs/about" },
+            "proposals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [ "trend", "who", "text" ],
+                "properties": { "trend": { "$ref": "types.json#/$defs/id" }, "who": { "$ref": "types.json#/$defs/id" }, "text": { "$ref": "types.json#/$defs/text" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "creators.answers": {
+      "description": "Who said yes or no, by \"trend:creator\". Leave out who hasn't answered yet.",
+      "properties": {
+        "in": {
+          "type": "object",
+          "required": [ "asked" ],
+          "properties": {
+            "asked": {
+              "type": "array",
+              "items": { "type": "object", "required": [ "trend", "who" ], "properties": { "trend": { "$ref": "types.json#/$defs/id" }, "who": { "$ref": "types.json#/$defs/id" } } }
+            }
+          }
+        },
+        "out": { "type": "object", "propertyNames": { "$ref": "types.json#/$defs/key" }, "additionalProperties": { "enum": [ "yes", "no" ] } }
+      }
+    },
+    "tests.start": {
+      "description": "Puts the videos of one round on the test accounts. `clips` has the finished file for each trend.",
+      "properties": {
+        "in": {
+          "allOf": [ { "$ref": "#/$defs/test" }, { "type": "object", "required": [ "clips" ], "properties": { "clips": { "type": "object", "additionalProperties": { "type": "string" } } } } ]
+        }
+      }
+    },
+    "tests.results": {
+      "description": "For each trend in the test, every comment under its video. While the test is running, throw { status: 409, message: 'The results are not in yet.' }.",
+      "properties": {
+        "in": { "$ref": "#/$defs/test" },
+        "out": { "type": "object", "propertyNames": { "$ref": "types.json#/$defs/id" }, "additionalProperties": { "type": "array", "items": { "$ref": "types.json#/$defs/comment" } } }
+      }
+    },
+    "clips.read": { "description": "Reads the creators' clips, and says what to make.", "properties": { "in": { "$ref": "#/$defs/about" }, "out": { "$ref": "types.json#/$defs/insight" } } },
+    "campaigns.examples": {
+      "description": "Campaigns to start with, in the order of the Today page. `today` is the date they are about, or null for the real one.",
+      "properties": {
+        "in": { "type": "null" },
+        "out": {
+          "type": "object",
+          "required": [ "today", "campaigns" ],
+          "properties": { "today": { "type": [ "string", "null" ], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "campaigns": { "type": "array", "items": { "$ref": "types.json#/$defs/campaign" } } }
+        }
+      }
+    },
+    "armatune.library": {
+      "description": "The scenes a video can use, and the song that plays when a campaign has none.",
+      "properties": {
+        "in": { "type": "null" },
+        "out": {
+          "type": "object",
+          "required": [ "scenes", "track" ],
+          "properties": {
+            "scenes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [ "id", "name", "still", "video" ],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-z-]+$" },
+                  "name": { "$ref": "types.json#/$defs/text" },
+                  "still": { "$ref": "types.json#/$defs/url" },
+                  "video": { "$ref": "types.json#/$defs/url" }
+                }
+              }
+            },
+            "track": { "allOf": [ { "$ref": "types.json#/$defs/track" }, { "required": [ "url" ] } ] }
+          }
+        }
+      }
+    },
+    "armatune.addSong": {
+      "description": "Takes an uploaded song and finds the parts that work best.",
+      "properties": {
+        "in": { "type": "array", "description": "The file, and the id to keep it under" },
+        "out": {
+          "type": "object",
+          "required": [ "id", "title", "artist", "track" ],
+          "properties": { "id": { "$ref": "types.json#/$defs/id" }, "title": { "type": "string" }, "artist": { "type": "string" }, "track": { "$ref": "types.json#/$defs/track" } }
+        }
+      }
+    },
+    "armatune.addFootage": {
+      "description": "Takes an uploaded picture or video.",
+      "properties": {
+        "in": { "type": "array", "description": "The file, the id to keep it under, and \"image\" or \"video\"" },
+        "out": { "type": "object", "required": [ "id" ], "properties": { "id": { "$ref": "types.json#/$defs/id" } } }
+      }
+    },
+    "armatune.makeClip": {
+      "description": "Makes the finished video and returns its id.",
+      "properties": {
+        "in": {
+          "type": "object",
+          "required": [ "footage", "audio", "start", "lines", "label" ],
+          "properties": {
+            "footage": { "description": "File", "type": "string" },
+            "audio": { "description": "File", "type": "string" },
+            "start": { "description": "Where in the song, in seconds", "type": "number" },
+            "lines": { "type": "array", "items": { "$ref": "types.json#/$defs/shot" } },
+            "label": { "description": "The \"Made with AI\" label", "type": [ "string", "null" ] }
+          }
+        },
+        "out": { "type": "string", "pattern": "^[0-9a-f]{14}$" }
+      }
+    },
+    "about": {
+      "description": "The campaign a question is about",
+      "type": "object",
+      "required": [ "id", "brand", "countries" ],
+      "properties": { "id": { "$ref": "types.json#/$defs/id" }, "brand": { "$ref": "types.json#/$defs/brand" }, "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } } }
+    },
+    "test": {
+      "description": "One round of one campaign",
+      "allOf": [
+        { "$ref": "#/$defs/about" },
+        {
+          "type": "object",
+          "required": [ "round", "trends" ],
+          "properties": { "round": { "type": "integer", "minimum": 0 }, "trends": { "type": "array", "items": { "$ref": "types.json#/$defs/id" } } }
+        }
+      ]
+    },
+    "trend": {
+      "type": "object",
+      "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "still", "fits", "words" ],
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "what": { "description": "What to film, in one or two sentences", "$ref": "types.json#/$defs/text" },
+        "state": { "$ref": "types.json#/$defs/trendState" },
+        "left": { "description": "Days until it is over", "type": "number" },
+        "site": { "$ref": "types.json#/$defs/site" },
+        "person": { "description": "Someone has to be on camera", "type": "boolean" },
+        "where": { "description": "Countries it is strong in", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "feel": { "description": "Comments under it, in percent", "$ref": "types.json#/$defs/feel" },
+        "still": { "description": "The scene we use for it", "type": "string", "pattern": "^[a-z-]+$" },
+        "fits": {
+          "description": "For each kind of brand: 2 good, 1 possible, 0 poor",
+          "type": "object",
+          "required": [ "song", "festival", "product", "other" ],
+          "additionalProperties": { "enum": [ 0, 1, 2 ] }
+        },
+        "words": {
+          "description": "What the AI video says, in three parts. {t} is the title and {b} the line under it",
+          "type": "object",
+          "required": [ "song", "festival", "product", "other" ],
+          "additionalProperties": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "types.json#/$defs/text" } }
+        }
+      }
+    },
+    "creator": {
+      "type": "object",
+      "required": [ "id", "name", "handle", "fans", "role", "city", "country", "site", "home", "makes", "ads", "tone", "ring" ],
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "handle": { "type": "string", "pattern": "^[\\w.-]{1,60}$" },
+        "fans": { "description": "Followers, in thousands", "type": "number" },
+        "role": { "$ref": "types.json#/$defs/text" },
+        "city": { "$ref": "types.json#/$defs/text" },
+        "country": { "$ref": "types.json#/$defs/country" },
+        "site": { "$ref": "types.json#/$defs/site" },
+        "home": { "description": "Followers in their own country, in percent", "type": "number", "minimum": 0, "maximum": 100 },
+        "makes": { "description": "Trends they film", "type": "array", "items": { "$ref": "types.json#/$defs/id" } },
+        "ads": { "description": "How followers take paid posts", "enum": [ "good", "mixed", "unknown" ] },
+        "tone": { "description": "Which of the six placeholder pictures", "type": "integer", "minimum": 0, "maximum": 5 },
+        "ring": { "type": "boolean" }
+      }
+    }
+  }
+}

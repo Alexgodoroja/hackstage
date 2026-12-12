@@ -1,0 +1,24 @@
+{
+  "total": 12480,
+  "places": {
+    "UK": {"names": ["Amara", "Finn", "Isla", "Dev", "Maisie", "Jude"], "cities": ["London", "Leeds", "Bristol"]},
+    "ES": {"names": ["Lucía", "Pau", "Carmen", "Hugo", "Alba", "Leire"], "cities": ["Seville", "Bilbao", "Madrid"]},
+    "RO": {"names": ["Matei", "Ilinca", "Tudor", "Ema", "Radu", "Sara"], "cities": ["Bucharest", "Cluj", "Brașov"]},
+    "IT": {"names": ["Chiara", "Matteo", "Sofia", "Davide", "Elena", "Nico"], "cities": ["Rome", "Turin", "Bologna"]},
+    "BG": {"names": ["Boyan", "Elitsa", "Kaloyan", "Raya", "Stefan", "Yana"], "cities": ["Sofia", "Varna", "Plovdiv"]},
+    "HU": {"names": ["Zsófi", "Áron", "Dóra", "Máté", "Petra", "Levente"], "cities": ["Budapest", "Debrecen", "Pécs"]},
+    "FR": {"names": ["Léa", "Hugo", "Manon", "Noé", "Chloé", "Malik", "Jade"], "cities": ["Paris", "Marseille", "Lille"]},
+    "DE": {"names": ["Lena", "Emre", "Mia", "Finn", "Clara", "Ben", "Aylin"], "cities": ["Berlin", "Hamburg", "Cologne"]},
+    "IE": {"names": ["Aoife", "Cian", "Niamh", "Oisín", "Saoirse", "Conor", "Róisín", "Darragh"], "cities": ["Dublin", "Cork", "Galway"]},
+    "NL": {"names": ["Sanne", "Daan", "Femke", "Milan", "Noor", "Sem", "Lotte", "Bram"], "cities": ["Amsterdam", "Rotterdam", "Utrecht"]},
+    "PL": {"names": ["Zosia", "Antek", "Maja", "Staszek", "Hania", "Olek", "Iga"], "cities": ["Warsaw", "Gdańsk", "Wrocław"]},
+    "MD": {"names": ["Doina", "Ion", "Cătălina", "Nicu", "Mihaela", "Dan", "Valeria", "Artur"], "cities": ["Chișinău", "Bălți", "Cahul"]},
+    "PT": {"names": ["Beatriz", "Tomás", "Inês", "Duarte", "Matilde", "Rui", "Leonor", "Gil"], "cities": ["Lisbon", "Porto", "Braga"]},
+    "AT": {"names": ["Anna", "Lukas", "Vroni", "Paul", "Magda", "Jakob", "Resi", "Felix"], "cities": ["Vienna", "Graz", "Linz"]},
+    "CZ": {"names": ["Eliška", "Vojta", "Tereza", "Honza", "Adéla", "Matěj", "Klára", "Ondra"], "cities": ["Prague", "Brno", "Ostrava"]},
+    "RS": {"names": ["Milica", "Luka", "Jovana", "Vuk", "Teodora", "Stefan", "Anja", "Nikola"], "cities": ["Belgrade", "Novi Sad", "Niš"]},
+    "GR": {"names": ["Eleni", "Nikos", "Danae", "Petros", "Myrto", "Alexis", "Ioanna", "Stavros"], "cities": ["Athens", "Thessaloniki", "Patras"]}
+  },
+  "endings": ["", ".exe", ".tv", "x", "_official", ".wav", "onthebeat", ".mp4", "_irl", "dances", ".jpg", "zz", ".fm", "daily", "_2k", ".raw", "_"],
+  "topics": ["Dance", "Comedy", "Music", "Lifestyle", "Festival vlogs", "Street interviews", "DJ sets", "Fashion", "Sketches"]
+}

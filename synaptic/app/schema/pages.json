@@ -1,0 +1,742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pages.json",
+  "title": "The data of every page",
+  "description": "One entry for each page, named after its function in shared/pages.js. `route` is its address. `pick` is what the person can choose on it. A page with `closes` returns `closed` instead when it can't open.",
+  "$defs": {
+    "frame": {
+      "title": "Around every page",
+      "description": "The tab bar.",
+      "route": "*",
+      "closes": false,
+      "type": "object",
+      "required": [ "started", "todo" ],
+      "additionalProperties": false,
+      "properties": {
+        "started": { "description": "False until the first campaign", "type": "boolean" },
+        "todo": { "description": "Campaigns that need the person. More than none shows a dot on Today", "$ref": "types.json#/$defs/count" }
+      }
+    },
+    "today": {
+      "title": "Today",
+      "description": "Every campaign, the ones that need something first. The first one is shown large.",
+      "route": "/",
+      "closes": false,
+      "type": "object",
+      "required": [ "date", "todo", "rest", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "todo": { "description": "Need the person, in the order they were added", "type": "array", "items": { "$ref": "#/$defs/todayRow" } },
+        "rest": { "description": "Nothing to do", "type": "array", "items": { "$ref": "#/$defs/todayRow" } },
+        "example": { "description": "There are example campaigns", "type": "boolean" }
+      }
+    },
+    "trends": {
+      "title": "Trends",
+      "description": "What is current in the countries that matter to the person, most days left first.",
+      "route": "/trends",
+      "pick": { "country": "A country", "site": "A site", "state": "A trend state", "person": "\"yes\" or \"no\"" },
+      "closes": false,
+      "type": "object",
+      "required": [ "places", "country", "trends", "waiting", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "places": { "description": "Countries to filter by", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "country": { "description": "The one that is chosen", "anyOf": [ { "$ref": "types.json#/$defs/country" }, { "type": "null" } ] },
+        "trends": { "type": "array", "items": { "$ref": "#/$defs/trend" } },
+        "waiting": { "description": "The campaign that still has to choose trends, when there is exactly one", "anyOf": [ { "$ref": "#/$defs/link" }, { "type": "null" } ] },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "fans": {
+      "title": "Fans",
+      "description": "Every comment on every test. Videos take turns, so one of them never fills the list.",
+      "route": "/fans",
+      "pick": { "country": "A country", "mood": "A mood", "campaign": "A campaign id" },
+      "closes": false,
+      "type": "object",
+      "required": [ "started", "total", "campaigns", "campaign", "countries", "country", "mood", "feel", "comments" ],
+      "additionalProperties": false,
+      "properties": {
+        "started": { "description": "There are campaigns", "type": "boolean" },
+        "total": { "description": "Comments, before the country and mood filters", "$ref": "types.json#/$defs/count" },
+        "campaigns": { "description": "The ones with results", "type": "array", "items": { "$ref": "#/$defs/link" } },
+        "campaign": { "description": "The one that is chosen", "anyOf": [ { "$ref": "types.json#/$defs/id" }, { "type": "null" } ] },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "value" ],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "types.json#/$defs/country" }, "value": { "description": "Comments", "$ref": "types.json#/$defs/count" } }
+          }
+        },
+        "country": { "anyOf": [ { "$ref": "types.json#/$defs/country" }, { "type": "null" } ] },
+        "mood": { "anyOf": [ { "$ref": "types.json#/$defs/mood" }, { "type": "null" } ] },
+        "feel": { "description": "For the chosen country, before the mood filter", "$ref": "types.json#/$defs/feel" },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "campaign", "video", "comment" ],
+            "additionalProperties": false,
+            "properties": { "campaign": { "$ref": "#/$defs/link" }, "video": { "description": "Name of the trend", "$ref": "types.json#/$defs/text" }, "comment": { "$ref": "types.json#/$defs/comment" } }
+          }
+        }
+      }
+    },
+    "creators": {
+      "title": "Creators",
+      "description": "Who was asked, then the creator database.",
+      "route": "/creators",
+      "pick": { "country": "A country" },
+      "closes": false,
+      "type": "object",
+      "required": [ "needs", "asked", "places", "country", "people", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "needs": {
+          "description": "Campaigns ready for creators",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "title", "next", "to" ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "types.json#/$defs/id" },
+              "title": { "$ref": "types.json#/$defs/text" },
+              "next": { "description": "What to do", "$ref": "types.json#/$defs/text" },
+              "to": { "$ref": "types.json#/$defs/path" }
+            }
+          }
+        },
+        "asked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "title", "art", "to", "answers" ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "types.json#/$defs/id" },
+              "title": { "$ref": "types.json#/$defs/text" },
+              "art": { "$ref": "types.json#/$defs/url" },
+              "to": { "$ref": "types.json#/$defs/path" },
+              "answers": {
+                "type": "object",
+                "required": [ "sent", "yes", "no" ],
+                "additionalProperties": false,
+                "properties": { "sent": { "description": "Still waiting", "$ref": "types.json#/$defs/count" }, "yes": { "$ref": "types.json#/$defs/count" }, "no": { "$ref": "types.json#/$defs/count" } }
+              }
+            }
+          }
+        },
+        "places": { "description": "Countries to filter by", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "country": { "anyOf": [ { "$ref": "types.json#/$defs/country" }, { "type": "null" } ] },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "who", "trends", "facts" ],
+            "additionalProperties": false,
+            "properties": {
+              "who": { "$ref": "#/$defs/person" },
+              "trends": { "description": "Names of the trends they film", "type": "array", "items": { "$ref": "types.json#/$defs/text" } },
+              "facts": { "type": "array", "items": { "$ref": "types.json#/$defs/check" } }
+            }
+          }
+        },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "start": {
+      "title": "New campaign",
+      "description": "Step one, first half: what to promote. Also the very first page.",
+      "route": "/new",
+      "closes": false,
+      "type": "object",
+      "required": [ "brands" ],
+      "additionalProperties": false,
+      "properties": {
+        "brands": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [ "id", "name" ],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "types.json#/$defs/brand" }, "name": { "$ref": "types.json#/$defs/text" } }
+          }
+        }
+      }
+    },
+    "add": {
+      "title": "Details",
+      "description": "Step one, second half. These are the starting values. What comes back is a campaign, see types.json.",
+      "route": "/new/:brand",
+      "closes": false,
+      "type": "object",
+      "required": [ "brand", "artist", "countries" ],
+      "additionalProperties": false,
+      "properties": {
+        "brand": { "$ref": "types.json#/$defs/brand" },
+        "artist": { "description": "Used when the song has no artist in it", "type": "string" },
+        "countries": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "$ref": "types.json#/$defs/country" } }
+      }
+    },
+    "campaign": {
+      "title": "Campaign",
+      "description": "The six steps: what is done, what is next, and what comes later.",
+      "route": "/c/:id",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "title", "by", "still", "example", "steps" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "by": { "type": "string" },
+        "still": { "$ref": "types.json#/$defs/url" },
+        "example": { "type": "boolean" },
+        "steps": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/step" } }
+      }
+    },
+    "choose": {
+      "title": "Choose trends",
+      "description": "Step two, first half. Good matches first, tested ones last.",
+      "route": "/c/:id/trends",
+      "pick": { "country": "A country", "site": "A site", "state": "A trend state", "person": "\"yes\" or \"no\"", "first": "A trend chosen on the Trends tab" },
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "countries", "round", "picked", "suggested", "trends", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "round": { "description": "Counted from 1", "type": "integer", "minimum": 1 },
+        "picked": { "description": "Chosen before, or on the Trends tab", "type": "array", "items": { "$ref": "types.json#/$defs/id" } },
+        "suggested": { "description": "What “Choose for me” picks", "type": "array", "maxItems": 3, "items": { "$ref": "types.json#/$defs/id" } },
+        "trends": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/$defs/trendFields" },
+              {
+                "type": "object",
+                "required": [ "match", "tested" ],
+                "properties": { "match": { "description": "A good match for this campaign", "type": "boolean" }, "tested": { "description": "Already used in this campaign", "type": "boolean" } }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "videos": {
+      "title": "Videos",
+      "description": "Step two, second half: the videos being made, ready to check, or already tested.",
+      "route": "/c/:id/videos",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "countries", "posted", "videos" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "posted": { "description": "They are on the test accounts", "type": "boolean" },
+        "videos": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/oneVideo" } }
+      }
+    },
+    "video": {
+      "title": "One video",
+      "description": "Full screen, with everything that can be changed.",
+      "route": "/c/:id/video/:trend",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "title", "posted", "next", "alone", "video", "sound", "track", "pictures" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "title": { "description": "The campaign", "$ref": "types.json#/$defs/text" },
+        "posted": { "type": "boolean" },
+        "next": { "description": "The next video to check", "anyOf": [ { "$ref": "types.json#/$defs/id" }, { "type": "null" } ] },
+        "alone": { "description": "The only video in the round, so it can't be left out", "type": "boolean" },
+        "video": { "$ref": "#/$defs/oneVideo" },
+        "sound": { "$ref": "types.json#/$defs/url" },
+        "track": { "description": "Only for songs: where the clip can start", "anyOf": [ { "$ref": "types.json#/$defs/track" }, { "type": "null" } ] },
+        "pictures": {
+          "description": "What the video can show",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "ref", "name", "still" ],
+            "additionalProperties": false,
+            "properties": { "ref": { "$ref": "types.json#/$defs/footage" }, "name": { "$ref": "types.json#/$defs/text" }, "still": { "$ref": "types.json#/$defs/url" } }
+          }
+        }
+      }
+    },
+    "results": {
+      "title": "Results",
+      "description": "Step three: the test is running, or the verdicts are in.",
+      "route": "/c/:id/results",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "countries", "done", "testing", "latest", "earlier", "wrong", "agreed", "open", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "done": { "description": "The results are in", "type": "boolean" },
+        "testing": {
+          "description": "Only while the test is running",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "name", "site", "still" ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "types.json#/$defs/id" },
+              "name": { "$ref": "types.json#/$defs/text" },
+              "site": { "$ref": "types.json#/$defs/site" },
+              "still": { "$ref": "types.json#/$defs/url" }
+            }
+          }
+        },
+        "latest": { "description": "The last round", "type": "array", "items": { "$ref": "#/$defs/tested" } },
+        "earlier": { "type": "array", "items": { "$ref": "#/$defs/tested" } },
+        "wrong": { "description": "What people disliked in the last round, most common first", "type": "array", "maxItems": 2, "items": { "$ref": "#/$defs/theme" } },
+        "agreed": { "description": "The videos already went to creators", "type": "boolean" },
+        "open": { "description": "Another round is still possible", "type": "boolean" },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "verdict": {
+      "title": "One result",
+      "description": "Why a video worked or not, and every comment.",
+      "route": "/c/:id/result/:trend",
+      "pick": { "country": "A country", "mood": "A mood" },
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "trend", "name", "still", "passed", "checks", "countries", "country", "mood", "feel", "comments" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "trend": { "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "still": { "$ref": "types.json#/$defs/url" },
+        "passed": { "type": "boolean" },
+        "checks": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "types.json#/$defs/check" } },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "country": { "anyOf": [ { "$ref": "types.json#/$defs/country" }, { "type": "null" } ] },
+        "mood": { "anyOf": [ { "$ref": "types.json#/$defs/mood" }, { "type": "null" } ] },
+        "feel": { "description": "Without the comments that were set aside", "$ref": "types.json#/$defs/feel" },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "comment", "aside" ],
+            "additionalProperties": false,
+            "properties": { "comment": { "$ref": "types.json#/$defs/comment" }, "aside": { "description": "Marked as read wrong, so it doesn't count", "type": "boolean" } }
+          }
+        }
+      }
+    },
+    "comment": {
+      "title": "One comment",
+      "description": "How we read it.",
+      "route": "a sheet on Fans and One result",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "title", "video", "comment", "says", "aside", "locked" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "The campaign", "$ref": "types.json#/$defs/id" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "video": { "$ref": "types.json#/$defs/text" },
+        "comment": { "$ref": "types.json#/$defs/comment" },
+        "says": { "description": "What it is about, in words", "$ref": "types.json#/$defs/text" },
+        "aside": { "type": "boolean" },
+        "locked": { "description": "Too late to correct it", "type": "boolean" }
+      }
+    },
+    "ready": {
+      "title": "What works",
+      "description": "Step four: what the test taught us.",
+      "route": "/c/:id/ready",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "agreed", "videos", "countries", "best", "happy", "total", "likes", "avoid", "tested" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "agreed": { "type": "boolean" },
+        "videos": {
+          "description": "The ones that worked",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [ "id", "name", "still", "words" ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "types.json#/$defs/id" },
+              "name": { "$ref": "types.json#/$defs/text" },
+              "still": { "$ref": "types.json#/$defs/url" },
+              "words": { "description": "The first words on the video", "type": "string" }
+            }
+          }
+        },
+        "countries": {
+          "description": "Comments on those videos",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "happy", "total" ],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "types.json#/$defs/country" }, "happy": { "$ref": "types.json#/$defs/count" }, "total": { "$ref": "types.json#/$defs/count" } }
+          }
+        },
+        "best": { "description": "Where the largest part was happy. Several when they are equal", "type": "array", "minItems": 1, "items": { "$ref": "types.json#/$defs/country" } },
+        "happy": { "$ref": "types.json#/$defs/count" },
+        "total": { "$ref": "types.json#/$defs/count" },
+        "likes": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/theme" } },
+        "avoid": { "description": "From every video we tested", "type": "array", "maxItems": 2, "items": { "$ref": "#/$defs/theme" } },
+        "tested": { "description": "Videos", "$ref": "types.json#/$defs/count" }
+      }
+    },
+    "search": {
+      "title": "Creator search",
+      "description": "Between steps four and five. The list that flicks past comes separately, see creators.scan in services.json.",
+      "route": "/c/:id/search",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "title", "art", "countries", "picks", "closest", "film", "clips", "brief", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "art": { "$ref": "types.json#/$defs/url" },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "picks": { "description": "Best first", "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/person" } },
+        "closest": { "description": "How many of them get the brief", "$ref": "types.json#/$defs/count" },
+        "film": { "$ref": "types.json#/$defs/insight/properties/film" },
+        "clips": { "$ref": "types.json#/$defs/insight/properties/clips" },
+        "brief": { "$ref": "types.json#/$defs/insight/properties/brief" },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "proposals": {
+      "title": "Proposals",
+      "description": "Step five: one proposal for each creator, by video.",
+      "route": "/c/:id/creators",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "countries", "live", "picked", "answers", "groups", "others", "example" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "live": { "type": "boolean" },
+        "picked": { "description": "Ticked", "type": "array", "items": { "$ref": "types.json#/$defs/key" } },
+        "answers": {
+          "type": "object",
+          "required": [ "sent", "yes", "no" ],
+          "additionalProperties": false,
+          "properties": { "sent": { "description": "Still waiting", "$ref": "types.json#/$defs/count" }, "yes": { "$ref": "types.json#/$defs/count" }, "no": { "$ref": "types.json#/$defs/count" } }
+        },
+        "groups": {
+          "description": "By video",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "id", "name", "still", "people" ],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "types.json#/$defs/id" },
+              "name": { "$ref": "types.json#/$defs/text" },
+              "still": { "$ref": "types.json#/$defs/url" },
+              "people": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/asking" } }
+            }
+          }
+        },
+        "others": { "description": "Who else could be asked", "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/asking" } },
+        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+      }
+    },
+    "live": {
+      "title": "Running",
+      "description": "Step six. How we measure it is still to be decided.",
+      "route": "/c/:id/campaign",
+      "closes": true,
+      "type": "object",
+      "required": [ "id", "people", "countries" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "people": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "key", "who", "video" ],
+            "additionalProperties": false,
+            "properties": { "key": { "$ref": "types.json#/$defs/key" }, "who": { "$ref": "#/$defs/person" }, "video": { "$ref": "types.json#/$defs/text" } }
+          }
+        },
+        "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } }
+      }
+    },
+    "menu": {
+      "title": "Menu",
+      "description": "Opens over every page.",
+      "route": "the logo",
+      "closes": false,
+      "type": "object",
+      "required": [ "name", "team", "countries", "dark" ],
+      "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "team": { "type": "string" }, "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } }, "dark": { "type": "boolean" } }
+    },
+    "account": {
+      "title": "Your account",
+      "description": "Kept on the phone. There is no sign-in yet.",
+      "route": "/menu/account",
+      "closes": false,
+      "type": "object",
+      "required": [ "name", "team" ],
+      "additionalProperties": false,
+      "properties": { "name": { "type": "string" }, "team": { "type": "string" } }
+    },
+    "countries": {
+      "title": "Your countries",
+      "description": "Empty shows every country the campaigns are in.",
+      "route": "/menu/countries",
+      "closes": false,
+      "type": "object",
+      "required": [ "countries" ],
+      "additionalProperties": false,
+      "properties": { "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } } }
+    },
+    "connections": {
+      "title": "Connections",
+      "description": "Which services are real.",
+      "route": "/menu/connections",
+      "closes": false,
+      "type": "object",
+      "required": [ "example", "groups" ],
+      "additionalProperties": false,
+      "properties": {
+        "example": { "description": "All of them are mocks", "type": "boolean" },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [ "title", "services" ],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "$ref": "types.json#/$defs/text" },
+              "services": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [ "name", "status" ],
+                  "additionalProperties": false,
+                  "properties": { "name": { "$ref": "types.json#/$defs/text" }, "status": { "$ref": "types.json#/$defs/text" } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "description": "Which ones are on.",
+      "route": "/menu/notifications",
+      "closes": false,
+      "type": "object",
+      "required": [ "test", "yes", "trend" ],
+      "additionalProperties": false,
+      "properties": {
+        "test": { "description": "Test results are in", "type": "boolean" },
+        "yes": { "description": "A creator answers", "type": "boolean" },
+        "trend": { "description": "A new trend fits a campaign", "type": "boolean" }
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "description": "The names of the six steps.",
+      "route": "/menu/how",
+      "closes": false,
+      "type": "object",
+      "required": [ "steps" ],
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [ "id", "name" ],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "types.json#/$defs/id" }, "name": { "$ref": "types.json#/$defs/text" } }
+          }
+        }
+      }
+    },
+    "demo": {
+      "title": "About this demo",
+      "description": "What is real, and starting over.",
+      "route": "/menu/demo",
+      "closes": false,
+      "type": "object",
+      "required": [ "examples", "own" ],
+      "additionalProperties": false,
+      "properties": {
+        "examples": { "description": "The examples are there", "type": "boolean" },
+        "own": { "description": "So are campaigns of their own, which starting over deletes", "type": "boolean" }
+      }
+    },
+    "closed": {
+      "description": "What a campaign page returns when the campaign is gone or the step isn't open yet",
+      "type": "object",
+      "required": [ "missing" ],
+      "additionalProperties": false,
+      "properties": { "missing": { "description": "Where Back leads", "$ref": "types.json#/$defs/path" } }
+    },
+    "link": {
+      "type": "object",
+      "required": [ "id", "title" ],
+      "additionalProperties": false,
+      "properties": { "id": { "$ref": "types.json#/$defs/id" }, "title": { "$ref": "types.json#/$defs/text" } }
+    },
+    "todayRow": {
+      "type": "object",
+      "required": [ "id", "title", "by", "art", "step", "next", "wait", "news" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "by": { "type": "string" },
+        "art": { "$ref": "types.json#/$defs/url" },
+        "step": { "description": "Where it is in the six steps, counted from 0", "type": "integer", "minimum": 0, "maximum": 5 },
+        "next": { "description": "What the person has to do", "type": [ "string", "null" ] },
+        "wait": { "description": "What we are waiting for", "type": [ "string", "null" ] },
+        "news": { "description": "The last thing that happened, in one sentence", "type": "string" }
+      }
+    },
+    "trendFields": {
+      "type": "object",
+      "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "media" ],
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "what": { "$ref": "types.json#/$defs/text" },
+        "state": { "$ref": "types.json#/$defs/trendState" },
+        "left": { "description": "Days", "type": "number" },
+        "site": { "$ref": "types.json#/$defs/site" },
+        "person": { "description": "Someone has to be on camera", "type": "boolean" },
+        "where": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "feel": { "description": "Percent", "$ref": "types.json#/$defs/feel" },
+        "media": { "$ref": "types.json#/$defs/media" }
+      }
+    },
+    "trend": { "$ref": "#/$defs/trendFields", "unevaluatedProperties": false },
+    "oneVideo": {
+      "type": "object",
+      "required": [ "id", "name", "what", "site", "label", "language", "shots", "footage", "media", "start", "clip" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "The trend", "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "what": { "$ref": "types.json#/$defs/text" },
+        "site": { "$ref": "types.json#/$defs/site" },
+        "label": { "description": "Always on the video: made with AI", "$ref": "types.json#/$defs/text" },
+        "language": { "type": "string" },
+        "shots": { "type": "array", "minItems": 1, "items": { "$ref": "types.json#/$defs/shot" } },
+        "footage": { "$ref": "types.json#/$defs/footage" },
+        "media": { "$ref": "types.json#/$defs/media" },
+        "start": { "description": "Where the song starts, in seconds", "type": "number" },
+        "clip": { "description": "The finished file, or null while it still has to be made", "type": [ "string", "null" ] }
+      }
+    },
+    "tested": {
+      "type": "object",
+      "required": [ "id", "name", "still", "passed", "happy", "total", "feel" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "still": { "$ref": "types.json#/$defs/url" },
+        "passed": { "type": "boolean" },
+        "happy": { "$ref": "types.json#/$defs/count" },
+        "total": { "$ref": "types.json#/$defs/count" },
+        "feel": { "$ref": "types.json#/$defs/feel" }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "required": [ "id", "title", "count", "quote" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/theme" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "count": { "description": "Comments", "$ref": "types.json#/$defs/count" },
+        "quote": { "description": "One of them, in English", "$ref": "types.json#/$defs/text" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": [ "id", "ask", "is", "title", "text", "button", "to" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "ask": { "$ref": "types.json#/$defs/text" },
+        "is": { "enum": [ "done", "now", "later" ] },
+        "title": { "description": "The answer, when it is done", "type": [ "string", "null" ] },
+        "text": { "type": [ "string", "null" ] },
+        "button": { "description": "Only for the step that is now", "type": [ "string", "null" ] },
+        "to": { "description": "Where it opens", "anyOf": [ { "$ref": "types.json#/$defs/path" }, { "type": "null" } ] }
+      }
+    },
+    "person": {
+      "description": "A creator",
+      "type": "object",
+      "required": [ "id", "handle", "name", "line", "fans", "role", "city", "country", "site", "tone", "ring" ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "handle": { "$ref": "types.json#/$defs/face/properties/handle" },
+        "name": { "$ref": "types.json#/$defs/text" },
+        "line": { "$ref": "types.json#/$defs/face/properties/line" },
+        "fans": { "$ref": "types.json#/$defs/face/properties/fans" },
+        "role": { "$ref": "types.json#/$defs/text" },
+        "city": { "$ref": "types.json#/$defs/text" },
+        "country": { "$ref": "types.json#/$defs/country" },
+        "site": { "$ref": "types.json#/$defs/site" },
+        "tone": { "$ref": "types.json#/$defs/face/properties/tone" },
+        "ring": { "type": "boolean" }
+      }
+    },
+    "asking": {
+      "description": "A creator and the video that suits them",
+      "type": "object",
+      "required": [ "key", "who", "video", "answer", "text", "facts" ],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "types.json#/$defs/key" },
+        "who": { "$ref": "#/$defs/person" },
+        "video": {
+          "type": "object",
+          "required": [ "id", "name" ],
+          "additionalProperties": false,
+          "properties": { "id": { "$ref": "types.json#/$defs/id" }, "name": { "$ref": "types.json#/$defs/text" } }
+        },
+        "answer": { "description": "null when they were not asked", "anyOf": [ { "$ref": "types.json#/$defs/answer" }, { "type": "null" } ] },
+        "text": { "description": "The proposal: what was sent, what was written, or our suggestion", "type": "string" },
+        "facts": { "type": "array", "items": { "$ref": "types.json#/$defs/check" } }
+      }
+    }
+  }
+}

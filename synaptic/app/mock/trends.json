@@ -1,0 +1,230 @@
+[
+  {
+    "id": "street",
+    "name": "Wrong answers first",
+    "what": "Ask strangers a question. Show the wrong answers before the right one.",
+    "state": "growing",
+    "left": 10,
+    "site": "TikTok",
+    "person": true,
+    "where": ["UK", "ES", "RO", "IT", "PL", "HU", "IE"],
+    "feel": {"good": 71, "mixed": 8, "neutral": 17, "bad": 4},
+    "still": "street",
+    "fits": {"song": 1, "festival": 2, "product": 1, "other": 1},
+    "words": {
+      "song": ["What is this song about?", "A breakup? A cat? Taxes?", "{t}. Now listen."],
+      "festival": ["Where is this festival?", "Ibiza? Croatia? The Moon?", "{t}. {b}"],
+      "product": ["What is this for?", "Shampoo? Paint? Perfume?", "It's {t}."],
+      "other": ["Guess what this is", "A cult? A wedding? A gym?", "It's {t}."]
+    }
+  },
+  {
+    "id": "game",
+    "name": "My life as a video game",
+    "what": "Film something ordinary, then switch to a neon, open-world look.",
+    "state": "growing",
+    "left": 9,
+    "site": "TikTok",
+    "person": false,
+    "where": ["ES", "RO", "DE", "PL", "HU", "BG", "CZ"],
+    "feel": {"good": 66, "mixed": 9, "neutral": 20, "bad": 5},
+    "still": "night-drive",
+    "fits": {"song": 2, "festival": 1, "product": 2, "other": 2},
+    "words": {
+      "song": ["Mission: get home", "New song unlocked", "{t}, by {b}"],
+      "festival": ["Mission: find the beach", "New area unlocked", "{t}"],
+      "product": ["Energy: 2%", "Item found: {t}", "Energy: full"],
+      "other": ["Mission: leave the house", "New quest found", "{t}"]
+    }
+  },
+  {
+    "id": "mum",
+    "name": "My mum tries it",
+    "what": "Show it to your mum for the first time. Keep her first reaction.",
+    "state": "growing",
+    "left": 13,
+    "site": "TikTok",
+    "person": true,
+    "where": ["RO", "IT", "BG", "HU", "PL", "MD", "GR", "RS", "ES"],
+    "feel": {"good": 78, "mixed": 6, "neutral": 13, "bad": 3},
+    "still": "kitchen",
+    "fits": {"song": 2, "festival": 1, "product": 2, "other": 2},
+    "words": {
+      "song": ["My mum hears it for the first time", "She says nothing", "She asks for it again. {t}"],
+      "festival": ["Explaining a festival to my mum", "“Where do you sleep?”", "{t}"],
+      "product": ["My mum tries it", "She says nothing", "She takes mine. {t}"],
+      "other": ["Explaining {t} to my mum", "“And who pays for this?”", "She wants to come too"]
+    }
+  },
+  {
+    "id": "swap",
+    "name": "Two languages, one line",
+    "what": "Say a line in your language. A friend answers in theirs.",
+    "state": "growing",
+    "left": 12,
+    "site": "TikTok",
+    "person": true,
+    "where": ["RO", "ES", "IT", "MD", "PT", "FR"],
+    "feel": {"good": 74, "mixed": 7, "neutral": 16, "bad": 3},
+    "still": "duet",
+    "fits": {"song": 2, "festival": 1, "product": 1, "other": 1},
+    "words": {
+      "song": ["I sing it like this", "Now you, in your language", "{t}"],
+      "festival": ["How do you say “one more song”?", "Încă una! ¡Otra!", "{t}"],
+      "product": ["How do you say “my turn”?", "E rândul meu! ¡Me toca!", "{t}"],
+      "other": ["How do you say “again”?", "Încă o dată! ¡Otra vez!", "{t}"]
+    }
+  },
+  {
+    "id": "setup",
+    "name": "What you see, how I made it",
+    "what": "Cut from the finished shot to the messy setup behind it.",
+    "state": "growing",
+    "left": 14,
+    "site": "Instagram",
+    "person": true,
+    "where": ["UK", "DE", "NL", "FR", "AT", "IT", "CZ"],
+    "feel": {"good": 69, "mixed": 8, "neutral": 19, "bad": 4},
+    "still": "studio-take",
+    "fits": {"song": 2, "festival": 1, "product": 1, "other": 1},
+    "words": {
+      "song": ["What you hear", "What it looked like at 3am", "{t}, by {b}"],
+      "festival": ["What you see", "What it takes to build it", "{t}"],
+      "product": ["The ad", "How we really made it", "{t}"],
+      "other": ["What you see", "What it took to make it", "{t}"]
+    }
+  },
+  {
+    "id": "whisper",
+    "name": "Say it in a whisper",
+    "what": "Whisper what you really think. Then say it out loud.",
+    "state": "growing",
+    "left": 8,
+    "site": "Instagram",
+    "person": true,
+    "where": ["UK", "DE", "FR", "HU", "NL", "RO"],
+    "feel": {"good": 61, "mixed": 12, "neutral": 18, "bad": 9},
+    "still": "whisper",
+    "fits": {"song": 1, "festival": 0, "product": 2, "other": 2},
+    "words": {
+      "song": ["Whisper the chorus", "Now out loud", "{t}"],
+      "festival": ["Whisper the line-up", "Now shout it", "{t}"],
+      "product": ["Whisper what you think", "Now say it out loud", "{t}"],
+      "other": ["Whisper the best part", "Now say it out loud", "{t}"]
+    }
+  },
+  {
+    "id": "text",
+    "name": "The message I never sent",
+    "what": "Type a message. Delete it. Show what you sent instead.",
+    "state": "growing",
+    "left": 11,
+    "site": "YouTube",
+    "person": false,
+    "where": ["RO", "ES", "UK", "BG", "IE", "PT"],
+    "feel": {"good": 64, "mixed": 11, "neutral": 20, "bad": 5},
+    "still": "unsent-message",
+    "fits": {"song": 2, "festival": 1, "product": 0, "other": 0},
+    "words": {
+      "song": ["I typed it", "I deleted it", "So I sent {t}"],
+      "festival": ["are you coming?", "typing…", "sent: two passes to {t}"],
+      "product": ["we need to talk", "typing…", "bring {t}"],
+      "other": ["are you free tonight?", "typing…", "sent: {t}. No excuses."]
+    }
+  },
+  {
+    "id": "hours",
+    "name": "One night, hour by hour",
+    "what": "One short shot for every hour of the same night.",
+    "state": "top",
+    "left": 6,
+    "site": "Instagram",
+    "person": false,
+    "where": ["ES", "IT", "RO", "GR", "UK", "PT", "RS"],
+    "feel": {"good": 68, "mixed": 9, "neutral": 18, "bad": 5},
+    "still": "rooftop-dawn",
+    "fits": {"song": 1, "festival": 2, "product": 2, "other": 2},
+    "words": {
+      "song": ["22:00. One more listen", "02:00. Still this song", "05:00. {t}"],
+      "festival": ["22:00. Doors open", "02:00. Sand everywhere", "05:00. {t}"],
+      "product": ["07:00. No.", "09:00. {t}", "09:05. Yes."],
+      "other": ["19:00. Just a quick look.", "21:00. Still here.", "23:00. {t}. Again tomorrow?"]
+    }
+  },
+  {
+    "id": "receipt",
+    "name": "Read me the receipt",
+    "what": "Read out what a day cost, one item per cut.",
+    "state": "top",
+    "left": 5,
+    "site": "TikTok",
+    "person": false,
+    "where": ["UK", "RO", "IT", "ES", "IE", "PL", "HU"],
+    "feel": {"good": 59, "mixed": 13, "neutral": 21, "bad": 7},
+    "still": "receipt",
+    "fits": {"song": 0, "festival": 2, "product": 1, "other": 1},
+    "words": {
+      "song": ["What this song cost me", "3 nights of sleep. 1 friendship.", "{t}. Worth it."],
+      "festival": ["My summer, added up", "Pass. Bus. Tent. Sunburn.", "{t}. Worth it?"],
+      "product": ["My week, added up", "5 alarms. 4 meetings. 1 {t}.", "Best thing on the list."],
+      "other": ["My month, added up", "Rent. Coffee. More coffee.", "{t}. Worth it."]
+    }
+  },
+  {
+    "id": "trip",
+    "name": "Rate my trip",
+    "what": "Give a score to every small part of a journey.",
+    "state": "top",
+    "left": 7,
+    "site": "Instagram",
+    "person": false,
+    "where": ["UK", "ES", "DE", "FR", "HU", "AT", "NL", "BG"],
+    "feel": {"good": 63, "mixed": 10, "neutral": 22, "bad": 5},
+    "still": "train",
+    "fits": {"song": 0, "festival": 2, "product": 1, "other": 1},
+    "words": {
+      "song": ["Rating songs for a long train ride", "Sad ones: 6. Loud ones: 8.", "{t}: 10"],
+      "festival": ["Rating my trip to the sea", "Train: 7. Snacks: 9.", "{t}: 10"],
+      "product": ["Rating what I packed", "Socks: 4. Charger: 8.", "{t}: 10"],
+      "other": ["Rating my night out", "Parking: 3. Snacks: 9.", "{t}: 10"]
+    }
+  },
+  {
+    "id": "reveal",
+    "name": "Change on the drop",
+    "what": "An outfit or a room changes when the beat drops.",
+    "state": "fading",
+    "left": 2,
+    "site": "TikTok",
+    "person": true,
+    "where": ["RO", "UK", "ES", "IT", "DE", "FR", "BG", "HU", "PL", "MD", "GR", "RS", "AT", "CZ", "PT", "NL", "IE"],
+    "feel": {"good": 41, "mixed": 14, "neutral": 24, "bad": 21},
+    "still": "live-show",
+    "fits": {"song": 1, "festival": 1, "product": 0, "other": 0},
+    "words": {
+      "song": ["Before the drop", "Wait for it", "{t}"],
+      "festival": ["Monday", "Friday", "{t}"],
+      "product": ["Before", "Wait for it", "{t}"],
+      "other": ["Monday", "Wait for it", "{t}"]
+    }
+  },
+  {
+    "id": "lyric",
+    "name": "Finish the lyric",
+    "what": "Stop the song and make a friend sing the next line.",
+    "state": "fading",
+    "left": 3,
+    "site": "TikTok",
+    "person": true,
+    "where": ["RO", "MD", "BG", "ES", "IT", "UK"],
+    "feel": {"good": 46, "mixed": 12, "neutral": 23, "bad": 19},
+    "still": "karaoke",
+    "fits": {"song": 1, "festival": 0, "product": 0, "other": 0},
+    "words": {
+      "song": ["Finish this line", "No? Try again", "{t}, by {b}"],
+      "festival": ["Finish the lyric", "Louder", "{t}"],
+      "product": ["Finish the sentence", "I really need my…", "{t}"],
+      "other": ["Finish the line", "Louder", "{t}"]
+    }
+  }
+]

@@ -1,0 +1,60 @@
+# Synaptic mock
+
+A phone app for reviewing the design of the whole product, installable as a progressive web app. [DESIGN.md](../DESIGN.md) lists what is real and what is invented.
+
+## Run it
+
+Needs Node 22 and ffmpeg.
+
+    npm install
+    npm start          # http://localhost:4400
+    npm test
+
+The app runs right after a clone, but music and official pictures are not in the repo. Without them the examples have no pictures, and only campaigns with their own song can make videos.
+
+Get the pictures. They come from the two festivals' own sites, Apple Music and, for the film's poster, a news site:
+
+    sh tools/art.sh
+
+Put a track you own at `media/source.mp3`, then prepare it:
+
+    pip install numpy pillow
+    python tools/make_media.py audio
+
+The good parts of that track are listed under `moments` in `mock/track.json`. Change them when you use another track.
+
+The clips in the creator search are in `mockup/media` at the top of the repo. This copies them and joins the three that play into one film:
+
+    sh tools/wall.sh
+
+## On a phone
+
+On a computer the app shows inside a phone with the screen of an iPhone, 393 x 852. On a phone it fills the screen.
+
+`npm run link` puts the app on a public link. It needs `brew install cloudflared`, and works while the script runs and the computer is awake. Anyone with the address can open the app and add files, up to 2 GB in total. The address changes each time.
+
+Run `HOST=0.0.0.0 npm start`, then open your computer's address on port 4400 from the same Wi-Fi. There is no login, so only do this on a network you trust. On iPhone, use Share, then Add to Home Screen. Installing on Android and opening offline need an HTTPS address.
+
+## Where data lives
+
+Campaigns and decisions stay in the browser. Songs and pictures you add go to `.data/`, and finished videos to `.clips/`. Both stay on this computer. Deleting a campaign deletes its files.
+
+## Code
+
+[ARCHITECTURE.md](../ARCHITECTURE.md) explains the layers, the locked folders and how to connect a real service.
+
+| Folder | What is in it |
+| --- | --- |
+| `mock/` | All mock data, as JSON. Restart after changing it |
+| `schema/` | The shape of the data: services, pages, and what the phone keeps |
+| `server/` | `index.js` takes uploads and answers the app. `adapters/` has one file for each service |
+| `shared/` | The rules. `campaign.js` knows which step a campaign is on, `trends.js` which trends fit, `reactions.js` when a video worked, `creators.js` who gets picked. `pages.js` puts together the data of each page |
+| `src/` | The app (React). `New`, `Trends`, `Videos`, `Results` and `Creators` are the steps. `Home` is Today and the campaign page. `search.js` is the creator search animation, ported from `mockup/campaign.html` |
+| `test/` | `npm test` checks the rules, the services, the data of every page and the folder structure. It doesn't open the screens in a browser |
+| `tools/` | `art.sh` gets the pictures, `make_media.py` draws the scenes and icons, `make_map.js` makes `shared/map.json` from Natural Earth. To add a country, add it there, in `shared/labels.js` and in `schema/types.json` |
+
+The comments and the results are put together from fixed lists, so the same campaign always gives the same result.
+
+## Built with
+
+React, Vite, d3-geo, Ajv, `@napi-rs/canvas`, Phosphor icons, the Schibsted Grotesk typeface, Natural Earth map shapes and ffmpeg. The code, the drawn scenes and the mock data were made with the help of AI.

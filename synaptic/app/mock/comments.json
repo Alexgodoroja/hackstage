@@ -1,0 +1,305 @@
+{
+  "outOfTwelve": {"worked": [[8, 0, 3, 1], [7, 1, 4, 0], [7, 1, 3, 1]], "failed": [[2, 2, 4, 4], [3, 1, 3, 5], [2, 3, 2, 5]]},
+  "chance": [0, 0.4, 0.65],
+  "general": [
+    {"theme": "funny", "mood": "good", "text": "Okay this got me, I was not ready 😂"},
+    {"theme": "funny", "mood": "good", "text": "The last line made me laugh out loud"},
+    {"theme": "funny", "mood": "good", "text": "Sending this to everyone I know"},
+    {"theme": "funny", "mood": "good", "text": "Not me laughing at this on the bus"},
+    {"theme": "funny", "mood": "good", "text": "Whoever wrote the last line, well done"},
+    {"theme": "copy", "mood": "good", "text": "Doing this with my sister tonight"},
+    {"theme": "copy", "mood": "good", "text": "I'm filming mine tomorrow"},
+    {"theme": "copy", "mood": "good", "text": "My whole group chat needs to do this one"},
+    {"theme": "copy", "mood": "good", "text": "Finally one I can do without dancing"},
+    {"theme": "copy", "mood": "good", "text": "Trying this with my dad, wish me luck"},
+    {"theme": "again", "mood": "good", "text": "I've watched this four times"},
+    {"theme": "love", "mood": "good", "text": "Why is this so good"},
+    {"theme": "again", "mood": "good", "text": "Saved. Coming back to this every morning"},
+    {"theme": "again", "mood": "good", "text": "The ending though, had to play it again"},
+    {"theme": "unsure", "mood": "mixed", "text": "Funny, but what is it actually for?"},
+    {"theme": "unsure", "mood": "mixed", "text": "Love the idea, but the text goes too fast"},
+    {"theme": "fake", "mood": "mixed", "text": "Good idea, but the video looks AI-made"},
+    {"theme": "unsure", "mood": "mixed", "text": "Like it, but I had to watch twice to get it"},
+    {"theme": "other", "mood": "neutral", "text": "Who is in the video?"},
+    {"theme": "other", "mood": "neutral", "text": "Which city is this?"},
+    {"theme": "other", "mood": "neutral", "text": "Is there a longer version?"},
+    {"theme": "unsure", "mood": "neutral", "text": "Can someone explain?"},
+    {"theme": "unsure", "mood": "neutral", "text": "I don't get it"},
+    {"theme": "ad", "mood": "bad", "text": "Great, another ad"},
+    {"theme": "ad", "mood": "bad", "text": "Feels like a brand trying too hard"},
+    {"theme": "old", "mood": "bad", "text": "This trend was over last week"},
+    {"theme": "old", "mood": "bad", "text": "I've seen this a hundred times, skip"},
+    {"theme": "fake", "mood": "bad", "text": "So obviously AI, next"},
+    {"theme": "ad", "mood": "bad", "text": "You can tell they want to sell something"},
+    {"theme": "old", "mood": "bad", "text": "Please let this format rest"},
+    {"theme": "fake", "mood": "bad", "text": "The video looks fake, not for me"},
+    {"theme": "love", "mood": "good", "text": "This made my day"},
+    {"theme": "again", "mood": "good", "text": "Watched it at work, then again at home"},
+    {"theme": "copy", "mood": "good", "text": "Showing this to my flatmate, we are doing it"},
+    {"theme": "again", "mood": "good", "text": "Short and perfect, more please"},
+    {"theme": "funny", "mood": "good", "text": "I was having a bad day until this"},
+    {"theme": "copy", "mood": "good", "text": "My brother and I already planned ours"},
+    {"theme": "again", "mood": "good", "text": "Okay, following for part two"},
+    {"theme": "copy", "mood": "good", "text": "Calling it now, everyone will be doing this"},
+    {"theme": "unsure", "mood": "mixed", "text": "Good start, but the ending lost me"},
+    {"theme": "fake", "mood": "mixed", "text": "Nice, but I would like to see real people do it"},
+    {"theme": "unsure", "mood": "mixed", "text": "I like it, I just don't know what it's about"},
+    {"theme": "dull", "mood": "mixed", "text": "Almost great, a bit too long"},
+    {"theme": "ad", "mood": "mixed", "text": "Cute, but is this an ad?"},
+    {"theme": "other", "mood": "neutral", "text": "What font is that?"},
+    {"theme": "other", "mood": "neutral", "text": "Did you film this on a phone?"},
+    {"theme": "other", "mood": "neutral", "text": "Where was this filmed?"},
+    {"theme": "other", "mood": "neutral", "text": "Is there a part two?"},
+    {"theme": "other", "mood": "neutral", "text": "Which app made the text?"},
+    {"theme": "unsure", "mood": "neutral", "text": "What am I looking at?"},
+    {"theme": "unsure", "mood": "neutral", "text": "Wait, what is happening?"},
+    {"theme": "other", "mood": "neutral", "text": "First time I see this account"},
+    {"theme": "ad", "mood": "bad", "text": "Skipped after two seconds"},
+    {"theme": "ad", "mood": "bad", "text": "Why is my feed full of ads"},
+    {"theme": "old", "mood": "bad", "text": "Third one of these today"},
+    {"theme": "old", "mood": "bad", "text": "We did this one in summer already"},
+    {"theme": "fake", "mood": "bad", "text": "Nobody moves like that, it looks fake"},
+    {"theme": "ad", "mood": "bad", "text": "Just tell me what you are selling"},
+    {"theme": "old", "mood": "bad", "text": "Can we get a new idea please"},
+    {"theme": "fake", "mood": "bad", "text": "Another AI video, no thanks"},
+    {"theme": "ad", "mood": "bad", "text": "This does nothing for me"}
+  ],
+  "about": {
+    "street": [
+      {"theme": "funny", "mood": "good", "text": "The guy with the wrong answer is my hero"},
+      {"theme": "funny", "mood": "good", "text": "I said the wrong answer out loud too"},
+      {"theme": "copy", "mood": "good", "text": "Asking this at dinner tonight"},
+      {"theme": "other", "mood": "mixed", "text": "Funny, but were those real people?"},
+      {"theme": "dull", "mood": "bad", "text": "Street interviews are always staged"}
+    ],
+    "game": [
+      {"theme": "same", "mood": "good", "text": "My walk to the bus feels like this now"},
+      {"theme": "love", "mood": "good", "text": "The colours are so good"},
+      {"theme": "copy", "mood": "good", "text": "Doing my morning like this tomorrow"},
+      {"theme": "unsure", "mood": "mixed", "text": "Looks great, but I lost the story"},
+      {"theme": "dull", "mood": "bad", "text": "Not everything has to look like a video game"}
+    ],
+    "mum": [
+      {"theme": "love", "mood": "good", "text": "Her face at the end, I love her"},
+      {"theme": "love", "mood": "good", "text": "Protect this mum at all costs"},
+      {"theme": "copy", "mood": "good", "text": "My mum's turn this weekend"},
+      {"theme": "other", "mood": "mixed", "text": "Sweet, but did she really like it?"},
+      {"theme": "dull", "mood": "bad", "text": "Leave your mum out of it"}
+    ],
+    "swap": [
+      {"theme": "same", "mood": "good", "text": "My boyfriend and I speak two languages, this is us"},
+      {"theme": "love", "mood": "good", "text": "The second voice gave me chills"},
+      {"theme": "copy", "mood": "good", "text": "Doing this one with my cousin in Italy"},
+      {"theme": "unsure", "mood": "mixed", "text": "Nice, but I need subtitles"},
+      {"theme": "dull", "mood": "bad", "text": "I understood half of it"}
+    ],
+    "setup": [
+      {"theme": "love", "mood": "good", "text": "The messy version is even better"},
+      {"theme": "love", "mood": "good", "text": "I love seeing how it is made"},
+      {"theme": "copy", "mood": "good", "text": "Showing my own messy setup next"},
+      {"theme": "dull", "mood": "mixed", "text": "Cool, but show more of the process"},
+      {"theme": "dull", "mood": "bad", "text": "Too polished for a behind the scenes"}
+    ],
+    "whisper": [
+      {"theme": "funny", "mood": "good", "text": "I turned my volume up so fast"},
+      {"theme": "love", "mood": "good", "text": "The whisper, then the shout, so good"},
+      {"theme": "copy", "mood": "good", "text": "Doing this in the library, pray for me"},
+      {"theme": "unsure", "mood": "mixed", "text": "Good, but I couldn't hear the first part"},
+      {"theme": "dull", "mood": "bad", "text": "Whispering makes me uncomfortable"}
+    ],
+    "text": [
+      {"theme": "same", "mood": "good", "text": "We all have that message we didn't send"},
+      {"theme": "same", "mood": "good", "text": "This one hurt a little"},
+      {"theme": "copy", "mood": "good", "text": "Deleting mine right now"},
+      {"theme": "unsure", "mood": "mixed", "text": "I felt that, but I missed the point"},
+      {"theme": "dull", "mood": "bad", "text": "Nobody types that slowly"}
+    ],
+    "hours": [
+      {"theme": "love", "mood": "good", "text": "The five in the morning shot is beautiful"},
+      {"theme": "same", "mood": "good", "text": "This is exactly how my Saturdays go"},
+      {"theme": "copy", "mood": "good", "text": "Filming mine hour by hour this weekend"},
+      {"theme": "unsure", "mood": "mixed", "text": "Pretty, but a bit fast for me"},
+      {"theme": "old", "mood": "bad", "text": "Everyone posts this same night out"}
+    ],
+    "receipt": [
+      {"theme": "funny", "mood": "good", "text": "The last item on the list got me"},
+      {"theme": "same", "mood": "good", "text": "My receipt would be so much worse"},
+      {"theme": "copy", "mood": "good", "text": "Reading mine out tomorrow"},
+      {"theme": "unsure", "mood": "mixed", "text": "Good idea, but the numbers go by too fast"},
+      {"theme": "dull", "mood": "bad", "text": "Don't remind me what things cost"}
+    ],
+    "trip": [
+      {"theme": "funny", "mood": "good", "text": "The snack rating is correct"},
+      {"theme": "same", "mood": "good", "text": "Ten out of ten for the window seat"},
+      {"theme": "copy", "mood": "good", "text": "Rating my commute like this tomorrow"},
+      {"theme": "unsure", "mood": "mixed", "text": "Nice, but what is the score based on?"},
+      {"theme": "dull", "mood": "bad", "text": "I don't need a score for everything"}
+    ],
+    "reveal": [
+      {"theme": "love", "mood": "good", "text": "The change was so smooth"},
+      {"theme": "love", "mood": "good", "text": "Okay, that drop worked"},
+      {"theme": "copy", "mood": "good", "text": "Trying this with my sofa"},
+      {"theme": "old", "mood": "mixed", "text": "Nice cut, but I have seen better"},
+      {"theme": "old", "mood": "bad", "text": "Not another outfit change"}
+    ],
+    "lyric": [
+      {"theme": "love", "mood": "good", "text": "I got every line right"},
+      {"theme": "funny", "mood": "good", "text": "My friend failed this so badly"},
+      {"theme": "copy", "mood": "good", "text": "Testing my roommate tonight"},
+      {"theme": "dull", "mood": "mixed", "text": "Fun, but the pause is too long"},
+      {"theme": "dull", "mood": "bad", "text": "I had to turn the sound off"}
+    ]
+  },
+  "asking": {
+    "song": [
+      "What song is this?",
+      "Is this out yet?",
+      "Who sings this?",
+      "Where can I hear the full song?",
+      "Need the name of this song",
+      "Is it on Spotify?",
+      "Drop the title please",
+      "Is this a new song?",
+      "Does anyone know the artist?",
+      "Where do I find the long version?",
+      "When does it come out?",
+      "Can I save this song somewhere?"
+    ],
+    "festival": [
+      "When is this?",
+      "Where do I get a pass?",
+      "How do you get there?",
+      "Is it 18 plus?",
+      "Which festival is this?",
+      "How much is a pass?",
+      "Are there day passes?",
+      "Is there camping?",
+      "Who is playing?",
+      "Which airport is closest?",
+      "Is there still time to get a pass?",
+      "Can I come for one day?"
+    ],
+    "product": [
+      "Where can I buy this?",
+      "How much is it?",
+      "Is it in shops yet?",
+      "Do you ship it?",
+      "What is it called?",
+      "Where did you get that?",
+      "Which shops have it?",
+      "Does it come in other colours?",
+      "Can I order it online?",
+      "What does it cost?",
+      "Where can I try it?",
+      "Need this, where is it from?"
+    ],
+    "other": [
+      "What is this called?",
+      "Where can I see this?",
+      "Is it out already?",
+      "Where do I get tickets?",
+      "Is it on near me?",
+      "Who is in this?",
+      "How long is it?",
+      "Can I still go?",
+      "Where can I see the rest?",
+      "When is the next one?",
+      "Need the name of this",
+      "Is there more of it?"
+    ]
+  },
+  "local": {
+    "ES": {
+      "language": "es",
+      "comments": [
+        {"theme": "funny", "mood": "good", "text": "Me he reído más de lo que debería", "english": "I laughed more than I should have"},
+        {"theme": "copy", "mood": "good", "text": "Me lo guardo para hacerlo con mis amigas", "english": "I'm saving this to do with my friends"},
+        {"theme": "again", "mood": "good", "text": "Lo he visto tres veces seguidas", "english": "I've watched it three times in a row"},
+        {"theme": "copy", "mood": "good", "text": "Mañana lo hago con mi abuela", "english": "I'm doing this with my grandma tomorrow"},
+        {"theme": "unsure", "mood": "mixed", "text": "Mola la idea, pero no entiendo qué es", "english": "Cool idea, but I don't get what it is"},
+        {"theme": "ad", "mood": "bad", "text": "Otro anuncio más", "english": "Yet another ad"},
+        {"theme": "fake", "mood": "bad", "text": "Se nota que es IA", "english": "You can tell it's AI"},
+        {"theme": "other", "mood": "neutral", "text": "¿Quién sale en el vídeo?", "english": "Who is in the video?"}
+      ],
+      "asking": {
+        "song": {"text": "¿Cómo se llama la canción?", "english": "What's the song called?"},
+        "festival": {"text": "¿Cuándo es y cómo se llega?", "english": "When is it and how do you get there?"},
+        "product": {"text": "¿Dónde se compra?", "english": "Where can you buy it?"},
+        "other": {"text": "¿Dónde se puede ver?", "english": "Where can you see it?"}
+      }
+    },
+    "RO": {
+      "language": "ro",
+      "comments": [
+        {"theme": "copy", "mood": "good", "text": "Îl fac și eu cu fetele diseară", "english": "I'm doing it with the girls tonight"},
+        {"theme": "again", "mood": "good", "text": "M-am uitat de trei ori", "english": "I watched it three times"},
+        {"theme": "funny", "mood": "good", "text": "Finalul m-a omorât 😂", "english": "The ending killed me 😂"},
+        {"theme": "funny", "mood": "good", "text": "Am râs cu voce tare", "english": "I laughed out loud"},
+        {"theme": "copy", "mood": "good", "text": "Mâine filmăm și noi unul", "english": "We are filming one tomorrow too"},
+        {"theme": "love", "mood": "good", "text": "Asta mi-a făcut ziua", "english": "This made my day"},
+        {"theme": "again", "mood": "good", "text": "L-am salvat, e prea bun", "english": "Saved it, it is too good"},
+        {"theme": "ad", "mood": "bad", "text": "Am dat mai departe după două secunde", "english": "I scrolled past after two seconds"},
+        {"theme": "old", "mood": "bad", "text": "Am văzut asta de o sută de ori", "english": "I've seen this a hundred times"},
+        {"theme": "unsure", "mood": "mixed", "text": "Îmi place, dar merge prea repede", "english": "I like it, but it goes too fast"},
+        {"theme": "other", "mood": "neutral", "text": "Cine apare în video?", "english": "Who is in the video?"},
+        {"theme": "unsure", "mood": "mixed", "text": "E amuzant, dar n-am înțeles ce e", "english": "It's funny, but I didn't get what it is"},
+        {"theme": "ad", "mood": "bad", "text": "Iar reclamă", "english": "Ads again"},
+        {"theme": "fake", "mood": "bad", "text": "Se vede că e făcut cu AI", "english": "You can see it's made with AI"},
+        {"theme": "other", "mood": "neutral", "text": "În ce oraș e filmat?", "english": "Which city was it filmed in?"}
+      ],
+      "asking": {
+        "song": {"text": "Cum se cheamă piesa?", "english": "What's the song called?"},
+        "festival": {"text": "Când e și cum ajung?", "english": "When is it and how do I get there?"},
+        "product": {"text": "De unde se cumpără?", "english": "Where can you buy it?"},
+        "other": {"text": "Unde se poate vedea?", "english": "Where can you see it?"}
+      }
+    },
+    "IT": {
+      "language": "it",
+      "comments": [
+        {"theme": "copy", "mood": "good", "text": "Lo rifaccio con mia sorella", "english": "I'm redoing this with my sister"},
+        {"theme": "love", "mood": "good", "text": "Finale perfetto", "english": "Perfect ending"},
+        {"theme": "again", "mood": "good", "text": "Non riesco a smettere di guardarlo", "english": "I can't stop watching it"},
+        {"theme": "unsure", "mood": "mixed", "text": "Bella idea, ma il testo va troppo veloce", "english": "Nice idea, but the text goes too fast"},
+        {"theme": "ad", "mood": "bad", "text": "Ancora pubblicità", "english": "More advertising"},
+        {"theme": "fake", "mood": "bad", "text": "Si vede che è fatto con l'IA", "english": "You can see it's made with AI"}
+      ],
+      "asking": {
+        "song": {"text": "Come si chiama la canzone?", "english": "What's the song called?"},
+        "festival": {"text": "Quando è e come ci si arriva?", "english": "When is it and how do you get there?"},
+        "product": {"text": "Dove si compra?", "english": "Where can you buy it?"},
+        "other": {"text": "Dove si può vedere?", "english": "Where can you see it?"}
+      }
+    }
+  },
+  "names": {
+    "UK": ["Megan", "Owen", "Priya", "Callum", "Ellie", "Josh", "Beth", "Rhys", "Amy", "Kieran", "Holly", "Dan", "Zara", "Fraser", "Jaz", "Tom"],
+    "ES": ["Lucía", "Pablo", "Nuria", "Marta", "Iker", "Carla", "Diego", "Ane", "Rubén", "Sofía", "Paula", "Hugo", "Elena", "Javi", "Irene", "Álvaro"],
+    "RO": ["Ioana", "Mihai", "Daria", "Andreea", "Radu", "Elena", "Vlad", "Bianca", "Matei", "Ana", "Tudor", "Larisa", "Ștefan", "Oana", "Rareș", "Teodora"],
+    "IT": ["Giulia", "Luca", "Chiara", "Matteo", "Sara", "Davide", "Alice", "Marco", "Elisa", "Pietro", "Noemi", "Andrea", "Irene", "Simone", "Gaia", "Leo"],
+    "HU": ["Bence", "Lili", "Dóra", "Máté", "Zsófi", "Ádám", "Réka", "Dani", "Nóri", "Kata", "Balázs", "Eszter", "Gergő", "Anna", "Petra", "Levi"],
+    "BG": ["Mira", "Ivo", "Elena", "Georgi", "Rada", "Niki", "Desi", "Petar", "Yana", "Boris", "Vesi", "Kalin", "Tea", "Stoyan", "Mila", "Asen"],
+    "any": [
+      "Nina",
+      "Leo",
+      "Ivy",
+      "Finn",
+      "Mia",
+      "Noah",
+      "Lena",
+      "Jo",
+      "Robin",
+      "Kit",
+      "Sam",
+      "Ada",
+      "Max",
+      "Ines",
+      "Emil",
+      "Clara",
+      "Jonas",
+      "Eva",
+      "Milan",
+      "Tess"
+    ]
+  }
+}

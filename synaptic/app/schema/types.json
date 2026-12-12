@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "types.json",
+  "title": "The things Synaptic talks about",
+  "$defs": {
+    "country": { "description": "Europe only", "enum": [ "UK", "ES", "RO", "IT", "BG", "HU", "FR", "DE", "IE", "NL", "PL", "MD", "PT", "AT", "CZ", "RS", "GR" ] },
+    "brand": { "description": "What a campaign promotes. Films, shows and places are \"other\"", "enum": [ "song", "festival", "product", "other" ] },
+    "mood": { "description": "How a comment feels", "enum": [ "good", "mixed", "neutral", "bad" ] },
+    "theme": { "description": "What a comment is about. \"find\" asks where to get it", "enum": [ "copy", "funny", "again", "love", "same", "find", "unsure", "ad", "old", "dull", "fake", "other" ] },
+    "site": { "enum": [ "TikTok", "Instagram", "YouTube" ] },
+    "trendState": { "enum": [ "growing", "top", "fading" ] },
+    "answer": { "description": "\"sent\" means we are waiting", "enum": [ "sent", "yes", "no" ] },
+    "id": { "type": "string", "pattern": "^[\\w-]{1,60}$" },
+    "key": { "description": "One proposal: \"trend:creator\"", "type": "string", "pattern": "^[\\w-]+:[\\w-]+$" },
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "description": "A path on this server or a full address", "type": "string", "pattern": "^(/|https://)" },
+    "path": { "description": "A page of the app", "type": "string", "pattern": "^/" },
+    "footage": { "description": "A scene from the library (\"night-drive\"), or an upload (\"img:…\", \"vid:…\")", "type": "string", "pattern": "^([a-z-]+|(img|vid):[0-9a-f]{12})$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "feel": {
+      "description": "One number for each mood: a count of comments, or percent for a trend",
+      "type": "object",
+      "required": [ "good", "mixed", "neutral", "bad" ],
+      "additionalProperties": false,
+      "properties": { "good": { "$ref": "#/$defs/count" }, "mixed": { "$ref": "#/$defs/count" }, "neutral": { "$ref": "#/$defs/count" }, "bad": { "$ref": "#/$defs/count" } }
+    },
+    "media": {
+      "type": "object",
+      "required": [ "still", "video" ],
+      "additionalProperties": false,
+      "properties": { "still": { "$ref": "#/$defs/url" }, "video": { "description": "null for a picture", "anyOf": [ { "$ref": "#/$defs/url" }, { "type": "null" } ] } }
+    },
+    "moment": {
+      "description": "A part of the song that works in a short video",
+      "type": "object",
+      "required": [ "id", "name", "start" ],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "$ref": "#/$defs/text" }, "start": { "description": "Seconds", "type": "number", "minimum": 0 } }
+    },
+    "track": {
+      "type": "object",
+      "required": [ "duration", "moments", "peaks" ],
+      "properties": {
+        "url": { "$ref": "#/$defs/url" },
+        "duration": { "description": "Seconds", "type": "number", "exclusiveMinimum": 0 },
+        "moments": { "description": "Best one first", "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/moment" } },
+        "peaks": { "description": "How loud the song is over time, from 0 to 1", "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0, "maximum": 1 } }
+      }
+    },
+    "shot": {
+      "description": "Words on the video, and when they show, in seconds",
+      "type": "object",
+      "required": [ "from", "to", "words" ],
+      "additionalProperties": false,
+      "properties": { "from": { "type": "number" }, "to": { "type": "number" }, "words": { "type": "string", "maxLength": 90 } }
+    },
+    "comment": {
+      "type": "object",
+      "required": [ "id", "name", "source", "market", "theme", "mood", "text", "language" ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "source": { "$ref": "#/$defs/site" },
+        "market": { "description": "Where the test account is", "$ref": "#/$defs/country" },
+        "theme": { "$ref": "#/$defs/theme" },
+        "mood": { "$ref": "#/$defs/mood" },
+        "text": { "$ref": "#/$defs/text" },
+        "english": { "description": "Only when the comment is in another language", "type": [ "string", "null" ] },
+        "language": { "type": "string", "pattern": "^[a-z]{2}$" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "required": [ "name", "state", "text" ],
+      "additionalProperties": false,
+      "properties": { "name": { "$ref": "#/$defs/text" }, "state": { "description": "\"ask\" means not checked", "enum": [ "yes", "no", "ask" ] }, "text": { "$ref": "#/$defs/text" } }
+    },
+    "face": {
+      "description": "How a creator looks in a list",
+      "type": "object",
+      "required": [ "handle", "line", "fans", "tone", "ring" ],
+      "properties": {
+        "handle": { "type": "string", "pattern": "^[\\w.-]{1,60}$" },
+        "line": { "description": "What they make and where", "$ref": "#/$defs/text" },
+        "fans": { "description": "Followers, as text: 356K or 1.2M", "type": "string", "pattern": "^[\\d.]+[KM]$" },
+        "tone": { "description": "Which of the six placeholder pictures", "type": "integer", "minimum": 0, "maximum": 5 },
+        "ring": { "type": "boolean" }
+      }
+    },
+    "beat": {
+      "description": "One part of the clip to make",
+      "type": "object",
+      "required": [ "time", "text" ],
+      "additionalProperties": false,
+      "properties": { "time": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" } }
+    },
+    "clip": {
+      "description": "A creator's clip that the search reads. The three it keeps have views and a tag",
+      "type": "object",
+      "required": [ "picture", "rate", "why" ],
+      "properties": {
+        "picture": { "$ref": "#/$defs/url" },
+        "rate": { "description": "Shares for every 1,000 views", "type": "number" },
+        "why": { "$ref": "#/$defs/text" },
+        "views": { "$ref": "#/$defs/text" },
+        "tag": { "$ref": "#/$defs/text" }
+      }
+    },
+    "insight": {
+      "description": "What the search shows: twelve clips, three of them kept, and the clip to make in three parts",
+      "type": "object",
+      "required": [ "film", "clips", "brief" ],
+      "properties": {
+        "film": { "description": "The three kept clips side by side, or null", "anyOf": [ { "$ref": "#/$defs/url" }, { "type": "null" } ] },
+        "clips": { "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/clip" }, "contains": { "required": [ "views", "tag" ] }, "minContains": 3, "maxContains": 3 },
+        "brief": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/beat" } }
+      }
+    },
+    "proposal": {
+      "description": "What was sent to a creator. Examples have no text of their own",
+      "type": "object",
+      "required": [ "state" ],
+      "additionalProperties": false,
+      "properties": { "state": { "$ref": "#/$defs/answer" }, "text": { "type": "string" } }
+    },
+    "round": {
+      "description": "One test: up to four trends and their videos",
+      "type": "object",
+      "required": [ "trends", "videos", "posted", "done" ],
+      "additionalProperties": false,
+      "properties": {
+        "trends": { "type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "videos": {
+          "description": "By trend: what the person changed, and the finished file",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "words": { "type": "array", "items": { "type": "string" } },
+              "start": { "type": "number" },
+              "footage": { "$ref": "#/$defs/footage" },
+              "clip": { "type": [ "string", "null" ], "pattern": "^[0-9a-f]{14}$" }
+            }
+          }
+        },
+        "posted": { "type": "boolean" },
+        "done": { "description": "The results are in", "type": "boolean" }
+      }
+    },
+    "campaign": {
+      "description": "Everything we keep about one campaign",
+      "type": "object",
+      "required": [ "id", "brand", "title", "by", "art", "still", "countries" ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "brand": { "$ref": "#/$defs/brand" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "by": { "description": "The line under the title: the artist, or when and where", "type": "string", "maxLength": 80 },
+        "art": { "description": "A square picture, for lists", "$ref": "#/$defs/url" },
+        "still": { "description": "A wide picture, for the top of the campaign", "$ref": "#/$defs/url" },
+        "countries": { "type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": { "$ref": "#/$defs/country" } },
+        "song": { "description": "The uploaded song", "type": [ "string", "null" ], "pattern": "^[0-9a-f]{12}$" },
+        "track": { "anyOf": [ { "$ref": "#/$defs/track" }, { "type": "null" } ] },
+        "rounds": { "type": "array", "items": { "$ref": "#/$defs/round" } },
+        "flagged": { "description": "Comments marked as read wrong", "type": "array", "items": { "$ref": "#/$defs/id" } },
+        "seen": { "description": "The results were opened", "type": "boolean" },
+        "agreed": { "description": "The videos can go to creators", "type": "boolean" },
+        "found": { "description": "The creator search has played", "type": "boolean" },
+        "draft": {
+          "description": "Proposals that are still being written",
+          "type": [ "object", "null" ],
+          "properties": { "picked": { "type": "array", "items": { "$ref": "#/$defs/key" } }, "texts": { "type": "object", "additionalProperties": { "type": "string" } } }
+        },
+        "proposals": { "type": "object", "propertyNames": { "$ref": "#/$defs/key" }, "additionalProperties": { "$ref": "#/$defs/proposal" } },
+        "live": { "type": "boolean" },
+        "uploads": { "type": "array", "items": { "$ref": "#/$defs/footage" } },
+        "clips": { "description": "Files we made, so they can be deleted", "type": "array", "items": { "type": "string" } },
+        "example": { "type": "boolean" }
+      }
+    }
+  }
+}

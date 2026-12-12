@@ -1,0 +1,60 @@
+{
+  "today": "2026-12-12",
+  "campaigns": [
+    {
+      "id": "beach-please",
+      "brand": "festival",
+      "title": "Beach, Please! 2027",
+      "by": "7 to 11 July, Costinești",
+      "art": "/media/art/beach-please.jpg",
+      "countries": ["UK", "RO", "HU"],
+      "rounds": [{"trends": ["street", "trip", "reveal"], "videos": {}, "posted": true, "done": true}],
+      "still": "/media/art/beach-please-wide.jpg",
+      "example": true
+    },
+    {
+      "id": "nibiru",
+      "brand": "festival",
+      "title": "NIBIRU 2027",
+      "by": "24 June to 5 September, Costinești",
+      "art": "/media/art/nibiru.jpg",
+      "countries": ["RO", "MD", "BG"],
+      "still": "/media/art/nibiru-wide.jpg",
+      "example": true
+    },
+    {
+      "id": "morenito",
+      "brand": "song",
+      "title": "Morenito",
+      "by": "INNA",
+      "art": "/media/art/morenito.jpg",
+      "countries": ["ES", "IT", "RO"],
+      "rounds": [{"trends": ["swap", "mum", "lyric"], "videos": {}, "posted": true, "done": true}],
+      "seen": true,
+      "agreed": true,
+      "found": true,
+      "proposals": {"swap:marta": {"state": "yes"}, "swap:daria": {"state": "yes"}, "mum:giulia": {"state": "yes"}, "mum:ioana": {"state": "no"}},
+      "still": "/media/art/morenito.jpg",
+      "example": true
+    },
+    {
+      "id": "teambuilding-2",
+      "brand": "other",
+      "title": "Teambuilding 2",
+      "by": "Comedy by Vidra Productions",
+      "art": "/media/art/teambuilding-2.jpg",
+      "countries": ["RO", "MD"],
+      "rounds": [
+        {"trends": ["text", "reveal"], "videos": {}, "posted": true, "done": true},
+        {"trends": ["mum", "game"], "videos": {}, "posted": true, "done": true}
+      ],
+      "seen": true,
+      "agreed": true,
+      "found": true,
+      "proposals": {"mum:ioana": {"state": "yes"}, "mum:ion-md": {"state": "yes"}, "mum:teo": {"state": "no"}, "mum:artur-md": {"state": "yes"}},
+      "live": true,
+      "still": "/media/art/teambuilding-2-wide.jpg",
+      "example": true
+    }
+  ]
+}
