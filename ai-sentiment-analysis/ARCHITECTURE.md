@@ -31,7 +31,7 @@ Both teams see aggregate patterns and the original evidence. Individual fan prof
 
 | Component | What it does |
 | --- | --- |
-| **Source selection** | Start with official accounts and approved exports. Add independent reviews, fan discussions and comparisons with alternatives. Use HypeAuditor to find relevant creators. Their audience estimates cannot establish where a commenter lives. |
+| **Source selection** | Start with official accounts and approved exports. Add independent reviews, fan discussions and comparisons with alternatives. Find publishers through public posts and festival coverage. Record explicit travel origins separately from language. |
 | **Collection** | Reuse [AI Trend Manager](../ai-trend-manager/ARCHITECTURE.md) post IDs and links. Fetch permitted replies with their parent messages. Record collection gaps, source permissions and retention limits. |
 | **Analysis** | Match the right edition or song. For each topic, extract sentiment, stated intent, any condition and the phrase that supports it. Keep ambiguous readings open for review. |
 | **Discovery** | Track known topics and cluster uncategorized messages by meaning across languages. Show examples and counterexamples before a reviewer names a new theme. |

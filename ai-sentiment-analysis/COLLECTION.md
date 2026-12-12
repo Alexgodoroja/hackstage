@@ -21,7 +21,7 @@ The collector finishes the batch and exits 1 if any video fails or returns no te
 yt-dlp --ignore-config --flat-playlist --print '%(id)s | %(title)s' 'ytsearch10:Beach Please Romania festival travel guide'
 ```
 
-Verify the channel, edition and topic before adding IDs. Use HypeAuditor UK and Spain lists for creator discovery only. Add specific posts from Trend Manager when available.
+Verify the channel, edition and topic before adding IDs. Find UK and Spain leads through public travel guides, festival recaps and artist mentions. Add specific posts from Trend Manager when available.
 
 ## Pilot on 12 December 2026
 
