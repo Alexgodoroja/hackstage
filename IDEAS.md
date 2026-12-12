@@ -32,31 +32,29 @@ Architecture: [ai-trend-manager/ARCHITECTURE.md](ai-trend-manager/ARCHITECTURE.m
 
 ## AI Sentiment Analysis
 
-An app that reads what international fans say about a festival and helps the team decide what to do next. Beach, Please! is the first use case.
+What do fans want to do next, and what gets in their way? The app reads conversations around a festival or a release and shows the team which requests and obstacles keep coming up in each market.
 
-| | Marketing and artist teams | Ticketing and fan support |
+| | Beach, Please! | Global Records |
 | --- | --- | --- |
-| **Goal** | Understand the reaction to an announcement | Find what stops interested fans from buying |
-| **Question** | "What changed in each market, and why?" | "What do fans need to know before they book?" |
-| **Signal** | A change in how people talk about the lineup, price or experience | A recurring question or an explicit reason for waiting |
-| **Output** | A market brief with examples and a suggested response | A prioritized issue with evidence, an owner and a next step |
-| **Success** | The team can explain a change and check the original conversations | Fewer fans raise the same unresolved issue after the team acts |
+| **Goal** | Understand why interested fans hesitate to book | Decide what to test after a release |
+| **Question** | "What's holding people back?" | "What are listeners asking for?" |
+| **Signal** | A fan names a condition for buying | Fans independently ask for the same version or collaboration |
+| **Output** | A barrier, the conversations behind it and a next step for the team | A request, the markets it comes from and a small test for the artist |
+| **Success** | Fewer unresolved questions after the team acts | Fans take part in the test and return to the song |
 
-### 1. Marketing: understand the reaction
+### 1. Beach, Please!: find the barrier
 
-The team picks an artist announcement and compares the conversation before and after it in two markets. The app shows what fans are reacting to and where the evidence is thin.
+The team picks an announcement and compares markets. Two fans ask about the same shuttle, but only one says it affects their purchase.
 
-- Fans in Spain praise the new artist but complain about a clash with another set. The team checks the timetable before deciding how to respond.
-- A viral joke about the ticket price gets reposted hundreds of times. The team sees how far it spread and how many independent conversations raised the same concern.
+- "We won't book until we know how to get back after the last set." Operations checks late transport and marketing updates the travel guide.
+- "We have our passes. Is the shuttle included?" Fan support answers a ticket holder.
 
-### 2. Ticketing: find the barrier
+### 2. Global Records: find the next move
 
-A fan can love the lineup and still hesitate to buy. The app keeps those signals separate.
+The team picks a song and sees what listeners want to hear next.
 
-- "I'd fly from Manchester for this lineup, but how do I get to the festival if I land at midnight?" The fan likes the lineup. The transfer is an open question. The team checks late arrivals and updates the travel guide.
-- "We already have passes. Is the shuttle included?" Same topic, different job. This goes to fan support rather than the list of reasons people might delay buying.
-
-These are illustrative examples. The first comparison is the UK and Spain.
+- "Love this chorus" tells the artist what worked. "Can we get the chorus in Spanish?" suggests something to try.
+- If the request keeps coming up across independent threads, the artist can test a short Spanish performance before recording a full version.
 
 Architecture: [ai-sentiment-analysis/ARCHITECTURE.md](ai-sentiment-analysis/ARCHITECTURE.md)
 

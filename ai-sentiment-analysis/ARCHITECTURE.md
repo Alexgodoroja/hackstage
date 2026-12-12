@@ -1,126 +1,107 @@
 # AI Sentiment Analysis: basic architecture
 
-One set of festival conversations supports two decisions. **Reaction** shows how fans respond to an announcement. **Barriers** shows which questions or concerns stand between interest and a purchase.
+One conversation engine serves two teams. **Beach, Please!** looks for barriers to attending. **Global Records** looks for requests worth testing after a release.
 
 ```mermaid
 flowchart TD
-    S[Public posts and replies, approved exports] --> C[Conversation collector]
-    E[Festival calendar and announcements] --> C
-    C --> F[Festival and edition filter]
-    F --> D[Group duplicates and keep the original threads]
-    D --> P[Profile each opinion or question]
-    P --> DB[(Conversation database)]
-    DB --> R[Reaction by market and topic]
-    DB --> B[Questions and purchase barriers]
-    R --> V[Review evidence and coverage]
-    B --> V
-    V --> A[Assign an action to the team]
-    A --> T[Check the next comparable period]
+    A[Festival or release, markets and dates] --> B[Select relevant sources]
+    B --> C[Collect new posts and replies]
+    C --> D[Resolve the subject and group copies]
+    D --> E[Read each message in context]
+    E --> F[(Topics, intent and evidence)]
+    F --> G[Group recurring and emerging themes]
+    G --> H[Beach, Please! purchase barriers]
+    G --> I[Global Records listener requests]
+    H --> J[Review examples and assign an action]
+    I --> J
+    J --> K[Check what changed]
 ```
 
 ## Scope
 
-| | Reaction (marketing) | Barriers (ticketing and support) |
+| | Beach, Please! | Global Records |
 | --- | --- | --- |
-| **In scope** | Compare topics, sentiment and audience reactions around an event | Separate buying concerns, practical questions and issues after purchase |
-| **Out of scope** | Predicting ticket sales or booking artists from comment volume | Predicting who will buy, contacting individual fans or issuing refunds |
+| **Start with** | A festival edition and a ticket or lineup announcement | An artist, a song and its release date |
+| **Look for** | Planning, conditions for buying, reasons for dropping out | Requests for versions, collaborations and live shows |
+| **Keep separate** | Questions from existing ticket holders | Praise, jokes and reposts of the same request |
 
-Out of scope for both, for now: automatic replies, private messages, a live feed from every social network and sales attribution.
+Both teams see aggregate patterns and the original evidence. Individual fan profiles, automated replies and sales predictions are out of scope.
 
-## Shared conversation analysis
+## Shared conversation engine
 
 | Component | What it does |
 | --- | --- |
-| **Conversation collector** | Imports permitted posts and replies with their dates, source links and parent messages. Records the collection window and any gaps. |
-| **Festival and edition filter** | Uses the event name, aliases, artists, dates and thread context to separate Beach, Please! from unrelated mentions and earlier editions. |
-| **Duplicate grouping** | Groups copies of the same post. Keeps new replies and quotes that add an opinion. Tracks amplification separately. |
-| **Market assignment** | Records the market the fan is talking about and the evidence for it. A departure city can identify a travel market. Language alone cannot establish residence. Ambiguous cases stay unknown. |
-| **Conversation profiler** | Reads the original language and parent message. Splits a comment into topics, identifies the attitude toward each one and records any explicit buying intent or obstacle. Flags uncertain readings for review. |
+| **Source selection** | Start with official accounts and approved exports. Add independent reviews, fan discussions and comparisons with alternatives. Use HypeAuditor to find relevant creators. Their audience estimates cannot establish where a commenter lives. |
+| **Collection** | Reuse [AI Trend Manager](../ai-trend-manager/ARCHITECTURE.md) post IDs and links. Fetch permitted replies with their parent messages. Record collection gaps, source permissions and retention limits. |
+| **Analysis** | Match the right edition or song. For each topic, extract sentiment, stated intent, any condition and the phrase that supports it. Keep ambiguous readings open for review. |
+| **Discovery** | Track known topics and cluster uncategorized messages by meaning across languages. Show examples and counterexamples before a reviewer names a new theme. |
 
-The [AI Trend Manager](../ai-trend-manager/ARCHITECTURE.md) collector can supply post IDs, timestamps and source links where available. This app also needs the actual text and reply context. A view count or search spike alone carries no sentiment.
-
-The UK and Spain HypeAuditor Discovery exports can help find relevant creators. They contain account-level information. We still need recent festival conversations. A creator's market does not determine the market of every reply.
-
-One illustrative comment can produce several observations:
+A fan can like the lineup and still delay buying. One illustrative message produces two observations:
 
 ```json
 {
-  "text": "Love the lineup. We're flying from Manchester, but we won't buy until we know there's a way back after the last set.",
-  "language": "en",
+  "text": "Love the lineup. We're flying from Manchester but won't book until we know how to get back after the last set.",
   "market": "UK",
   "market_basis": "travel origin: Manchester",
-  "purchase_stage": "considering",
   "observations": [
-    {
-      "topic": "lineup",
-      "sentiment": "positive",
-      "evidence": "Love the lineup"
-    },
-    {
-      "topic": "return transport",
-      "sentiment": "unclear",
-      "purchase_barrier": true,
-      "evidence": "we won't buy until we know there's a way back after the last set"
-    }
+    {"topic": "lineup", "sentiment": "positive", "evidence": "Love the lineup"},
+    {"topic": "return transport", "intent": "conditional purchase", "evidence": "won't book until we know how to get back after the last set"}
   ]
 }
 ```
 
-## Reaction: for marketing
+## At scale
 
-1. **Pick the event:** choose a festival edition and a dated announcement. Start with the 24 hours before and after it.
-2. **Compare like with like:** use the same sources and market rules in both windows. Show missing coverage and unknown markets separately.
-3. **Measure each topic:** count each distinct message once per topic. Show positive, negative, mixed, neutral and unclear counts. A message can discuss several topics.
-4. **Explain the change:** show the counts behind each share, the source mix and examples that support or challenge the reading. With too little evidence, show the examples and skip the ranking.
-5. **Decide:** open the original threads and choose whether to respond, investigate or wait. A change after an announcement does not prove the announcement caused it.
+1. **Collect incrementally.** Queue jobs by source, event and time window. Save a cursor per job. Retry within source limits and upsert by source and item ID so retries cannot inflate counts.
+2. **Limit expensive analysis.** Filter unrelated material first. Group exact copies, keep replies that add an opinion and batch new or changed messages for multilingual analysis. Revisit active threads more often and sample quieter ones for missed topics.
+3. **Compare fairly.** Count each thread once per theme. Show matching threads out of all relevant threads, split by source, market and day. Track repost volume separately. Compare equal windows with the same sources and flag missing feeds.
+4. **Surface a decision.** Show what changed, supporting and conflicting examples, an owner and a suggested test. A reviewer can send a confirmed opportunity to [AI Creator Campaigns](../ai-creator-campaigns/ARCHITECTURE.md) as a local brief.
 
-## Barriers: for ticketing and support
+## Beach, Please!: from interest to attendance
 
-1. **Separate the stages:** distinguish considering, already bought, decided against buying and unknown. Keep a practical question separate from an explicit reason for delaying a purchase.
-2. **Group the issues:** for example, last-mile transport, accommodation, total trip cost, payment or ticket availability. Keep praise for the artist separate from frustration with the trip.
-3. **Prioritize:** show how many independent threads mention each barrier, how many explicitly link it to buying and whether a deadline is approaching. One large thread should be visible as one thread.
-4. **Assign:** give the team the original evidence, a suggested owner and one action. For a late shuttle, operations confirms the schedule before marketing publishes a guide.
-5. **Check again:** compare threads raising the same issue against all relevant threads in a similar window. Report both counts. If conversation volume collapses, the issue may still be unresolved.
+1. Compare the 24 hours before and after an announcement. Open a market and inspect the most frequent reasons people give for waiting.
+2. Check whether fans explicitly tie transport to buying. Route general questions to support and unresolved travel conditions to operations.
+3. After the guide changes, check whether the same issue recurs in a comparable window. Track daily ticket totals separately if available.
+
+## Global Records: from requests to a release test
+
+1. Open a song and compare what fans request across official videos and independent posts.
+2. Inspect the original replies. A Spanish lyric request can come from any country. Leave the market unknown without separate evidence.
+3. Test a short performance. Review new requests and, if available, saves and repeat listening against a comparable release window.
 
 ## Data model
 
 | Table | Holds |
 | --- | --- |
-| `festival_events` | Festival, edition, announcement, time and official link |
-| `collection_runs` | Source, query, window, coverage and import status |
-| `messages` | Source ID, thread, parent, timestamp, permitted excerpt, link and duplicate group |
-| `observations` | Message, event, language, market, market evidence, topic, sentiment, purchase stage, barrier, supporting phrase, review status |
-| `actions` | Issue, linked observations, owner, decision, due date and follow-up window |
+| `events` | Festival edition or song, aliases, announcement and date |
+| `collection_runs` | Source, window, cursor, permissions, coverage and status |
+| `messages` | Source ID, thread, parent, time, permitted excerpt, link and duplicate group |
+| `observations` | Message, event, language, market and basis, topic, sentiment, intent, condition, evidence and review status |
+| `actions` | Theme, linked observations, owner, decision and follow-up window |
 
 ## Suggested stack
 
 | Part | Choice |
 | --- | --- |
-| Web app | Next.js, with a market comparison and a thread reader |
-| Workers | Python for imports, language detection and duplicate grouping |
-| Database | Postgres with pgvector for finding similar comments |
-| Job queue | Redis, shared with AI Trend Manager if both run together |
-| Analysis | Multilingual LLM with structured output and supporting excerpts |
+| Web app | Next.js for market comparison and thread review |
+| Collection and analysis | Python workers with Redis queues |
+| Database | Postgres with pgvector for grouping related requests |
+| Language analysis | Multilingual LLM with structured output and supporting excerpts |
 
 ## First version
 
-1. **Import:** pick one Beach, Please! announcement. Load a permitted sample of English and Spanish conversations with timestamps, parent messages and source links. Show how many can actually be assigned to each market.
-2. **Reaction:** compare the two windows. Open one comment that praises the lineup and raises a separate travel concern.
-3. **Barriers:** trace one recurring issue to its threads and assign a next step. Show why a similar question from a ticket holder is handled differently.
-4. **Validate:** have bilingual reviewers label a held-out sample. Report agreement by language and topic, missed barriers, false alarms and unsupported market assignments. Compare the time to find a supported issue with manual review.
-
-If only example data is available, label the demo as illustrative and leave market conclusions open. Ticket sales data can come later as a separate comparison by market and day.
+1. Import two permitted sources for one Beach, Please! announcement and one Global Records release. Start with the UK and Spain where market evidence exists.
+2. Show one barrier and one listener request, each traceable to independent threads. If evidence is thin, show the gap.
+3. Have bilingual reviewers check unseen examples. Measure missed barriers, false alarms and time to a supported decision against manual review.
 
 ## Risks
 
-- **Sampling bias:** a loud fan community can dominate the sample. Show the sources and never present comment shares as shares of ticket buyers.
-- **Sarcasm and slang:** keep the original wording and thread available for review. Leave uncertain readings unresolved.
-- **Geography:** distinguish travel origin, residence and ticket billing country. Only compare markets defined on the same basis.
-- **Privacy and access:** use permitted sources, minimize retained text, hide identifiers in the demo and exclude contact details from discovery exports.
+- **Sampling bias:** report shares of observed threads. Silent fans and ticket buyers may have different views.
+- **Language and context:** keep the original wording, parent message and translation together. Flag sarcasm and uncertain attribution.
+- **Access:** minimize retained text, hide identifiers and remove deleted material from derived results.
 
 ## Open questions
 
-- Which announcement has enough accessible conversations in both markets? Can the team provide approved comment exports?
-- What does the reported 60% international figure measure: tickets, orders, buyers or revenue? For which edition, period and country definition?
-- Which team owns each type of issue, and what can they change before the next ticket release?
-- Can the festival share daily ticket totals by market, without personal data, to compare with the conversations?
+- Which two sources can both teams use, and what coverage do they have in each market?
+- How does the festival define international sales and the reported 60% share?
+- Which ticketing and listening metrics can the teams share by market and day?
