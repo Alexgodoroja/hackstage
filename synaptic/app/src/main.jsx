@@ -24,25 +24,25 @@ const TABS = [['/', 'Today', CalendarCheck], ['/trends', 'Trends', TrendUp], ['/
 const STEP = { trends: Choose, videos: Videos, video: Video, results: Results, result: Result, ready: Ready, search: Search, creators: Proposals, campaign: Live };
 if (!['', 'trends', 'new', 'fans', 'creators', 'c', 'menu'].includes(location.pathname.split('/')[1])) history.replaceState(null, '', '/');
 
-function route(path, started) {
+function route(path) {
   const [a, b, c, d] = path.split('/').slice(1).map(decodeURIComponent);
   if (a === 'new') return Object.hasOwn(BRANDS, b ?? '') ? <Add brand={b} /> : <New />;
   if (a === 'c') { const Step = Object.hasOwn(STEP, c ?? '') ? STEP[c] : Campaign; return <Step id={b} trend={d} />; }
   if (a === 'menu') return <MenuPage name={b} />;
-  return a === 'trends' ? <Trends /> : a === 'fans' ? <Fans /> : a === 'creators' ? <Creators /> : started ? <Today /> : <New first />;
+  return a === 'trends' ? <Trends /> : a === 'fans' ? <Fans /> : a === 'creators' ? <Creators /> : <Today />;
 }
 
 function App() {
-  const state = useStore(), { started, todo } = frame(state), [path, setPath] = useState(location.pathname), data = useData(path, state);
+  const state = useStore(), { todo } = frame(state), [path, setPath] = useState(location.pathname), data = useData(path, state);
   useEffect(() => { if (FRAMED) parent.history.replaceState(parent.history.state, '', path); }, [path]); // the address bar follows the app in the phone
   useEffect(() => { const f = () => setPath(location.pathname); addEventListener('popstate', f); addEventListener('route', f); return () => { removeEventListener('popstate', f); removeEventListener('route', f); }; }, []);
-  const top = TABS.some(([to]) => to === path && to !== '/new'), first = path === '/' && !started, full = /\/(video\/.+|search)$/.test(path);
+  const top = TABS.some(([to]) => to === path && to !== '/new'), full = /\/(video\/.+|search)$/.test(path);
   return (
     <div className="app">
       {path === '/' && <Backdrop />}
-      <main className="scroll" key={path}>{data.ready ? route(path, started) : data.problem ? <Page up={path === '/' ? null : '/'} title="We couldn't load this" sub={data.problem} dock={<button type="button" className="main" onClick={data.again}>Try again</button>} /> : <p className="loading" role="status"><CircleNotch weight="bold" className="spin" aria-hidden="true" /><span className="unseen">Loading</span></p>}</main>
+      <main className="scroll" key={path}>{data.ready ? route(path) : data.problem ? <Page up={path === '/' ? null : '/'} title="We couldn't load this" sub={data.problem} dock={<button type="button" className="main" onClick={data.again}>Try again</button>} /> : <p className="loading" role="status"><CircleNotch weight="bold" className="spin" aria-hidden="true" /><span className="unseen">Loading</span></p>}</main>
       {!full && <Menu />}
-      {top && !first && <nav className="tabs" aria-label="Main" style={{ '--at': TABS.findIndex(([to]) => to === path) }}><i className="bubble" aria-hidden="true" />{TABS.map(([to, name, Icon]) => <button type="button" key={to} className={to === '/new' ? 'plus' : ''} aria-current={to === path ? 'page' : undefined} onClick={() => to !== path && go(to, to !== '/new')}><span><Icon weight={to === '/new' ? 'bold' : to === path ? 'fill' : 'regular'} />{to === '/' && path !== '/' && todo > 0 && <b role="img" aria-label={`${todo} to do`} />}</span>{name}</button>)}</nav>}
+      {top && <nav className="tabs" aria-label="Main" style={{ '--at': TABS.findIndex(([to]) => to === path) }}><i className="bubble" aria-hidden="true" />{TABS.map(([to, name, Icon]) => <button type="button" key={to} className={to === '/new' ? 'plus' : ''} aria-current={to === path ? 'page' : undefined} onClick={() => to !== path && go(to, to !== '/new')}><span><Icon weight={to === '/new' ? 'bold' : to === path ? 'fill' : 'regular'} />{to === '/' && path !== '/' && todo > 0 && <b role="img" aria-label={`${todo} to do`} />}</span>{name}</button>)}</nav>}
     </div>
   );
 }

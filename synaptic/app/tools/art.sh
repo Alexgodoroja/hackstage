@@ -1,5 +1,6 @@
 #!/bin/sh
 # Fetches the official pictures of the example campaigns into media/art, as a square and, where there is one, a wide crop.
+# Also the covers of the songs in the search.
 # They belong to the festival, the resort, the label and the film company, so they stay out of the repo.
 cd "$(dirname "$0")/.." || exit 1
 mkdir -p media/art; tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
@@ -14,4 +15,10 @@ get inna "$(curl -sSf 'https://itunes.apple.com/lookup?id=6773384345' | grep -o 
 crop inna morenito iw:ih:0:0 1000:1000
 get film https://zilesinopti.ro/wp-content/uploads/2026/09/TB2-poster-1080x1440-copy.webp # the film's poster
 crop film teambuilding-2 1600:1600:0:60 1000:1000; crop film teambuilding-2-wide 1600:1060:0:60 1400:-2
-ls -l media/art
+# The covers for the song search: every song in mock/songs.json, by its Apple Music id.
+mkdir -p media/art/songs; all=$(grep -oE '"id":"[0-9]+"' mock/songs.json | grep -oE '[0-9]+')
+left=$(for id in $all; do [ -s "media/art/songs/$id.jpg" ] || echo "$id"; done)
+for group in $(echo $left | xargs -n 100 | tr ' ' ','); do
+  curl -sSf "https://itunes.apple.com/lookup?country=RO&id=$group" | node -e 'JSON.parse(require("fs").readFileSync(0)).results.forEach((x) => x.artworkUrl100 && console.log(`url = "${x.artworkUrl100.replace("100x100bb", "600x600bb")}"\noutput = "media/art/songs/${x.trackId}.jpg"`))' | curl -sSf --parallel --parallel-max 8 -K - || echo 'Some covers are missing. Run this again.'
+done
+echo "$(ls media/art/songs | wc -l) of $(echo "$all" | wc -l) covers"; ls -l media/art

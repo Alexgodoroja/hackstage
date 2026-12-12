@@ -48,6 +48,7 @@ const reads = {
   answers: (q) => services.creators.answers({ asked: words(q, 'asked', (x) => /^[\w-]+:[\w-]+$/.test(x), 200).map((x) => ({ trend: x.split(':')[0], who: x.split(':')[1] })) }),
   results: (q) => services.tests.results(testIn(q)),
   clips: (q) => services.clips.read(about(q)),
+  songs: (q) => { const text = (q.get('text') ?? '').trim(); return text.length <= 80 ? services.songs.search({ text }) : fail(400, 'That search is too long.'); },
 };
 
 const asQuery = (b) => new URLSearchParams(Object.entries(b).map(([k, v]) => [k, String(v)]));

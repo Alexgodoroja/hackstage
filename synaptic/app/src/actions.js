@@ -14,6 +14,7 @@ const updateRound = (id, patch) => update(id, (c) => ({ rounds: c.rounds.map((r,
 
 // Step one
 export const upload = (kind, file) => call(`upload?kind=${kind}`, file);
+export const searchSongs = (text) => ask('songs', { text });
 export function addCampaign(c) { const id = `own-${Math.random().toString(36).slice(2, 9)}`; set({ started: true, campaigns: [blank({ ...c, id }), ...get().campaigns] }); return id; }
 export async function showExamples() { const examples = await getExamples(); set({ started: true, campaigns: [...get().campaigns.filter((c) => !c.example), ...examples] }); }
 
@@ -73,4 +74,4 @@ async function remove(list) {
   if (ids.length || clips.length) await call('forget', JSON.stringify({ ids: [...new Set(ids)], clips })).catch(() => {});
 }
 export const deleteCampaign = (id) => remove([find(id)]);
-export async function startOver() { await remove(get().campaigns); set(null); }
+export async function startOver() { await remove(get().campaigns); set(null); await showExamples(); }
