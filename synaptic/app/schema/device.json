@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "properties": {
     "campaigns": { "type": "array", "items": { "$ref": "types.json#/$defs/campaign" } },
-    "started": { "description": "False until the first campaign or the examples", "type": "boolean" },
+    "started": { "description": "False until the app has been opened once. Then the examples are added", "type": "boolean" },
     "countries": { "description": "The person's own countries. Empty shows every country their campaigns are in", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
     "look": { "enum": [ "light", "dark" ] },
     "account": { "type": "object", "required": [ "name", "team" ], "additionalProperties": false, "properties": { "name": { "type": "string" }, "team": { "type": "string" } } },

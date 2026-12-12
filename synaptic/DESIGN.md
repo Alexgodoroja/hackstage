@@ -19,7 +19,7 @@ Opening a campaign shows all six steps as one list. Finished steps show their an
 
 | Place | What it holds |
 | --- | --- |
-| **Today** | Campaigns that need a decision, with the next step written on each |
+| **Today** | The active brands: campaigns that need a decision, with the next step written on each. The app always opens here, the first time with the examples |
 | **Trends** | The trend database, for your countries |
 | **Create**, in the middle | A new campaign |
 | **Fans** | Every comment on every test, by campaign, country and feeling |
@@ -77,6 +77,14 @@ Creators look the same everywhere: a round picture, the account name, what they 
 - Tapping a poster chooses it. The small "i" opens the details.
 - "Choose 3 for me" is there for anyone who doesn't want to pick.
 - Making a video shows real progress, one at a time. If it fails, the screen says why and offers to try again.
+
+## Adding a song
+
+- One screen for both ways in. The search is at the top, because most songs are already out. "Upload an unreleased song" stays at the bottom, also while searching.
+- Before anyone types, the list shows the newest song of each artist.
+- Results come while typing, best match first. Accents don't matter: "strazi" finds "străzi".
+- A chosen song brings its own name, artist and cover, so only the countries are left to check.
+- The Spotify mark is the only thing in another brand's colour.
 
 ## Campaign badges
 

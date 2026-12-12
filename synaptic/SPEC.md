@@ -21,7 +21,7 @@ flowchart LR
 
 | Step | The team decides | Synaptic does | Finished when |
 | --- | --- | --- | --- |
-| **1. Intake** | What to promote: a song, an event, a product or another brand. Which countries | Asks for a name, a line about it and a picture. For a song, also finds its strongest parts | The campaign has a name and at least one country |
+| **1. Intake** | What to promote: a song, an event, a product or another brand. Which countries | Asks for a name, a line about it and a picture. A released song comes from a Spotify search, an unreleased one from its file. Finds the strongest parts of the file | The campaign has a name and at least one country |
 | **2. Test** | Which trends to test, from a list filtered by country | Makes one AI video for each chosen trend | The team has checked the videos |
 | **3. Evaluation** | Nothing. Anyone can mark a comment as read wrong | Posts all videos on test accounts and reads every comment | At least one video worked. If none did, back to step 2 with other trends |
 | **4. Ready** | Whether to go on | Shows what people liked, in which countries, and what to avoid | The team moves on to creators |
@@ -89,6 +89,7 @@ The exact fields are in [app/schema](app/schema/types.json).
 3. **How many comments are enough?** The examples use 12 for each video, which is too few for a real decision.
 4. **What does step 6 measure?** For songs, possibly how many other people use the sound. For brands, visits or sales by country.
 5. **Who pays creators, and when?** The app only says that they are paid.
+6. **Where does the sound of a released song come from?** Spotify gives its name, artist and cover, but not a file we can cut into videos. The label's own files are the likely answer.
 
 ## Hackathon version
 
@@ -96,6 +97,6 @@ Hand-in is Sunday 13 December 2026, 10:00 Bucharest time.
 
 | Works now | Example data | Not built |
 | --- | --- | --- |
-| All steps up to a running campaign, including a second round | Trends, creators and their answers | Posting to real accounts |
-| Adding a song or a picture, and finding the strongest part of the song | Comments and how they are read. The creator search: every account, and all but three of the clips' numbers | Contacting or paying creators |
+| All steps up to a running campaign, including a second round | The Spotify search, over a saved list of real songs. Trends, creators and their answers | Posting to real accounts |
+| Opening on Today with four examples. Adding a song or a picture, and finding the strongest part of the song | Comments and how they are read. The creator search: every account, and all but three of the clips' numbers | Contacting or paying creators |
 | Making the videos as real files, and changing them | The pictures in the videos, drawn in code | Video generation with AI, ArmaTune, and step 6 |

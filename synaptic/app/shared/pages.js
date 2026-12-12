@@ -31,7 +31,7 @@ function news(c, at) {
   return [null, n ? `${plural(n, 'video is', 'videos are')} ready to check.` : `Added for ${where}.`, `We tested ${plural(n, 'video')} in ${where}.`, `${plural(good, 'video')} worked in the test.`, asked(c).length ? `You asked ${plural(asked(c).length, 'creator')}.` : `${plural(good, 'video')} can go to creators.`, ''][at];
 }
 
-export const frame = (s) => ({ started: s.started, todo: s.campaigns.filter((c) => stage(c).next).length });
+export const frame = (s) => ({ todo: s.campaigns.filter((c) => stage(c).next).length });
 
 // ---------------------------------------------------------------- the tabs
 
@@ -173,7 +173,7 @@ export const how = () => ({ steps: STEPS.map(({ id, name }) => ({ id, name })) }
 export const demo = (s) => ({ examples: s.campaigns.some((c) => c.example), own: s.campaigns.some((c) => !c.example) });
 export function connections() {
   const is = (service, name, mocked) => ({ name, status: isMock(service) ? mocked : 'Connected' }), not = (name) => ({ name, status: 'Not connected' });
-  return { example: ['trends', 'creators', 'tests', 'armatune'].every(isMock), groups: [
+  return { example: ['songs', 'trends', 'creators', 'tests', 'armatune'].every(isMock), groups: [
     { title: 'Comes with Synaptic', services: [is('trends', 'Trend database', 'Example data'), is('creators', 'Creator database', 'Example data'), is('tests', 'Test accounts', 'Not connected')] },
-    { title: 'Yours', services: ['TikTok', 'Instagram', 'YouTube'].map(not) }, { title: 'Making videos', services: [is('armatune', 'ArmaTune', 'Replaced by a stand-in')] }] };
+    { title: 'Yours', services: ['TikTok', 'Instagram', 'YouTube'].map(not) }, { title: 'Music', services: [is('songs', 'Spotify', 'Replaced by a saved list of songs')] }, { title: 'Making videos', services: [is('armatune', 'ArmaTune', 'Replaced by a stand-in')] }] };
 }
