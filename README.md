@@ -3,6 +3,8 @@
 
 **USE THE PRODUCT:** https://alternative-class-affected-shape.trycloudflare.com
 
+**WATCH THE PRESENTATION:** [SYNAPTIC.mp4](https://github.com/Alexgodoroja/hackstage/raw/main/presentation/SYNAPTIC.mp4) (2 and a half minutes, downloads 47 MB)
+
 Brands do well on domestic audiences but do not have visibility in international markets. We help them break it wide open. At home, everyone knows their name. Abroad, they're a stranger with a budget and a guess. Synaptic turns local trends into short videos, tests them cheaply and reads every comment. Weak ideas fall early. Strong ones return with proof of who cared, where and why. Then it finds the local creators who already speak to that crowd. The brand that left home a stranger arrives with local voices telling its story. Known at home. Wanted everywhere.
 
 **The app is in [`synaptic/`](synaptic/).** The other folders are the experiments that led to it.
