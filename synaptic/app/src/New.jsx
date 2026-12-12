@@ -3,10 +3,10 @@ import { ArrowRight, CaretUpDown, UploadSimple } from '@phosphor-icons/react';
 import { add, start } from '../shared/pages.js';
 import { BRANDS } from '../shared/labels.js';
 import { country, list } from '../shared/words.js';
-import { addCampaign, showExamples, upload } from './actions.js';
-import { useAct } from './data.js';
+import { addCampaign, upload } from './actions.js';
 import { get } from './state.js';
-import { Badge, CountryList, Field, go, Page, Sheet, TYPE } from './parts.jsx';
+import { Badge, CountryList, day, Field, go, Page, Sheet, TYPE } from './parts.jsx';
+import { Cover, OnSpotify, SongSearch } from './Songs.jsx';
 
 // What each type of campaign needs: one line about it, the two names to fill in, an example
 // of each, what its picture is called, and the scene we show until there is one.
@@ -18,13 +18,10 @@ const KIND = {
 };
 
 // Step one. Everything we promote is a brand, and a song is one of them.
-export function New({ first }) {
-  const [act, { busy, problem }] = useAct();
+export function New() {
   return (
-    <Page up={first ? null : '/'} step={first ? null : 1} className={first ? 'welcome' : ''} title="What do you want to promote?" sub="Synaptic tests video ideas on today's trends, then finds the creators to post the ones that work.">
+    <Page up="/" step={1} title="What do you want to promote?" sub="Synaptic tests video ideas on today's trends, then finds the creators to post the ones that work.">
       <div className="kinds">{start().brands.map((k) => { const Icon = TYPE[k]; return <button type="button" key={k} data-type={k} onClick={() => go(`/new/${k}`)}><Icon weight="duotone" /><i aria-hidden="true"><ArrowRight weight="bold" /></i><strong>{BRANDS[k]}</strong><span>{KIND[k][0]}</span></button>; })}</div>
-      {first && <button type="button" className="second wide" disabled={busy} onClick={() => act(async () => { await showExamples(); go('/', true); })}>Look at examples first</button>}
-      {problem && <p className="problem" role="alert">{problem}</p>}
     </Page>
   );
 }
@@ -39,30 +36,34 @@ export function Pick({ kind, accept, onDone, onError, className = 'second', chil
   return <><button type="button" className={className} disabled={busy} onClick={() => input.current.click()}>{busy ? <span role="status">{busyText}…</span> : children}</button><input ref={input} type="file" hidden accept={accept} onChange={send} aria-label="Choose a file" /></>;
 }
 
-// The second half of step one: the details. A song starts with its file, which fills in the rest.
+// The second half of step one: the details. A song starts on Spotify, or with its file when it isn't out yet. Both fill in the rest.
 export function Add({ brand }) {
   const [, name, line, sayName, sayLine, picture, still] = KIND[brand], isSong = brand === 'song', [first] = useState(() => add(get(), brand));
   const [song, setSong] = useState(null), [d, setD] = useState({ title: '', by: '', countries: first.countries, picture: null }), [error, setError] = useState(null), [where, setWhere] = useState(false), put = (k, v) => setD((x) => ({ ...x, [k]: v })), type = (k) => (e) => put(k, e.target.value);
   const loaded = (r, file) => { setSong(r); setD((x) => ({ ...x, title: r.title || file.name.replace(/\.[^.]+$/, '').replace(/_+/g, ' '), by: r.artist || first.artist, picture: r.id })); };
+  const found = (x) => { setError(null); setSong({ ...x, id: null, out: true }); setD((y) => ({ ...y, title: x.title.slice(0, 80), by: x.artist.slice(0, 80) })); };
   const create = () => {
-    const art = d.picture ? `/uploads/${d.picture}.jpg` : `/media/footage/${still}.jpg`;
+    const art = song?.out ? song.cover : d.picture ? `/uploads/${d.picture}.jpg` : `/media/footage/${still}.jpg`;
     const id = addCampaign({ brand, title: d.title.trim(), by: d.by.trim(), art, still: art, countries: d.countries, song: song?.id ?? null, track: song?.track ?? null, uploads: d.picture ? [`img:${d.picture}`] : [] }); go(`/c/${id}/trends`, true);
   };
   if (isSong && !song) return (
-    <Page up="/new" step={1} title="Add your song" above={<Badge type="song" />} sub="We listen for the parts that work best in a short video.">
-      <Pick kind="song" accept="audio/*,.mp3,.wav,.m4a,.flac" className="drop" onDone={loaded} onError={setError} busyText="Listening to your song"><UploadSimple weight="bold" /><strong>Choose a song</strong><span>MP3, WAV, M4A or FLAC</span></Pick>
+    <Page up="/new" step={1} title="Add your song" above={<Badge type="song" />} sub="Find it on Spotify, or upload it if it isn't out yet." dock={<><Pick kind="song" accept="audio/*,.mp3,.wav,.m4a,.flac" onDone={loaded} onError={setError} busyText="Listening to your song"><UploadSimple weight="bold" />Upload an unreleased song</Pick><p className="hint">MP3, WAV, M4A or FLAC. Only this demo uses it.</p></>}>
       {error && <p className="problem" role="alert">{error}</p>}
-      <p className="note">Only this demo uses it. Add music you are allowed to use.</p>
+      <SongSearch onPick={found} />
     </Page>
   );
   return (
     <Page up="/new" step={1} title={isSong ? 'Check the details' : `Add your ${BRANDS[brand].toLowerCase()}`} above={<Badge type={brand} />} dock={<button type="button" className="main step" disabled={!d.title.trim() || (isSong && !d.by.trim()) || !d.countries.length} onClick={create}>Choose trends</button>}>
+      {song?.out && <div className="picked"><Cover src={song.cover} big /><div><b>{song.title}</b><span>{song.artist}</span><small>Released {day(song.released, true)}</small><OnSpotify /></div></div>}
       <div className="form">
-        <Field label={name} value={d.title} maxLength={40} placeholder={sayName} onChange={type('title')} />
-        <Field label={line} value={d.by} maxLength={60} placeholder={sayLine} onChange={type('by')} />
+        {!song?.out && <>
+          <Field label={name} value={d.title} maxLength={40} placeholder={sayName} onChange={type('title')} />
+          <Field label={line} value={d.by} maxLength={60} placeholder={sayLine} onChange={type('by')} />
+        </>}
         <button type="button" className="row" onClick={() => setWhere(true)}><span><small>Countries</small><b>{d.countries.length ? list(d.countries.map(country)) : 'Choose up to three'}</b></span><CaretUpDown weight="bold" /></button>
-        <div className="row">{d.picture && <img src={`/uploads/${d.picture}.jpg`} alt={`Your ${picture.toLowerCase()}`} />}<span><small>{picture}</small><b>{d.picture ? 'Added' : 'Optional'}</b></span><Pick kind="image" accept="image/*" className="second small" busyText="Adding" onDone={(r) => put('picture', r.id)} onError={setError}>{d.picture ? 'Change' : 'Add'}</Pick></div>
+        {!song?.out && <div className="row">{d.picture && <img src={`/uploads/${d.picture}.jpg`} alt={`Your ${picture.toLowerCase()}`} />}<span><small>{picture}</small><b>{d.picture ? 'Added' : 'Optional'}</b></span><Pick kind="image" accept="image/*" className="second small" busyText="Adding" onDone={(r) => put('picture', r.id)} onError={setError}>{d.picture ? 'Change' : 'Add'}</Pick></div>}
       </div>
+      {song?.out && <button type="button" className="plain wide" onClick={() => setSong(null)}>Choose another song</button>}
       {where && <Sheet title="Which countries?" onClose={() => setWhere(false)} footer={<button type="button" className="main" onClick={() => setWhere(false)}>Done</button>}><p className="lead">Choose up to three.</p><div className="gap"><CountryList on={d.countries} max={3} onChange={(v) => put('countries', v)} /></div></Sheet>}
       {error && <p className="problem" role="alert">{error}</p>}
     </Page>

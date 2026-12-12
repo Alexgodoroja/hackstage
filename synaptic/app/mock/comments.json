@@ -65,6 +65,62 @@
     {"theme": "ad", "mood": "bad", "text": "This does nothing for me"}
   ],
   "about": {
+    "strangers": [
+      {"theme": "funny", "mood": "good", "text": "The last answer finished me"},
+      {"theme": "love", "mood": "good", "text": "I could watch strangers answer this all day"},
+      {"theme": "copy", "mood": "good", "text": "Asking my whole office this on Monday"},
+      {"theme": "other", "mood": "mixed", "text": "Great answers, but how many said no?"},
+      {"theme": "old", "mood": "bad", "text": "Another microphone in my face video"}
+    ],
+    "xmas-recipe": [
+      {"theme": "love", "mood": "good", "text": "I can smell this through the screen"},
+      {"theme": "again", "mood": "good", "text": "Watched it three times and now I need butter"},
+      {"theme": "copy", "mood": "good", "text": "Making this for my parents on the 24th"},
+      {"theme": "unsure", "mood": "mixed", "text": "Looks lovely, but how long in the oven?"},
+      {"theme": "dull", "mood": "bad", "text": "Nobody has time for this in December"}
+    ],
+    "tree": [
+      {"theme": "funny", "mood": "good", "text": "The tree fell at the best possible moment"},
+      {"theme": "same", "mood": "good", "text": "This is our living room every single year"},
+      {"theme": "copy", "mood": "good", "text": "Filming ours this weekend, wish me luck"},
+      {"theme": "unsure", "mood": "mixed", "text": "Pretty, but I wanted to see the lights go on"},
+      {"theme": "dull", "mood": "bad", "text": "One more tree and I am moving to a desert"}
+    ],
+    "on-this-day": [
+      {"theme": "same", "mood": "good", "text": "Mine from last year made me cry a bit"},
+      {"theme": "love", "mood": "good", "text": "The old date in the corner gets me every time"},
+      {"theme": "copy", "mood": "good", "text": "Going through my camera roll right now"},
+      {"theme": "unsure", "mood": "mixed", "text": "Sweet, but what changed since then?"},
+      {"theme": "old", "mood": "bad", "text": "My whole feed is old clips this week"}
+    ],
+    "office-party": [
+      {"theme": "funny", "mood": "good", "text": "The walk past reception, I felt that"},
+      {"theme": "same", "mood": "good", "text": "This was me on Friday and I have no comment"},
+      {"theme": "copy", "mood": "good", "text": "Sending this to the whole team, no context"},
+      {"theme": "other", "mood": "mixed", "text": "Funny, but is HR okay?"},
+      {"theme": "dull", "mood": "bad", "text": "This is why I never go"}
+    ],
+    "carp": [
+      {"theme": "funny", "mood": "good", "text": "I have never cared this much about a fish"},
+      {"theme": "love", "mood": "good", "text": "The anthem is better than it has any right to be"},
+      {"theme": "copy", "mood": "good", "text": "Printing the poster for my balcony"},
+      {"theme": "unsure", "mood": "mixed", "text": "I laughed, but someone please explain the bowl"},
+      {"theme": "old", "mood": "bad", "text": "Enough about the fish, it has its own fans now"}
+    ],
+    "vlogmas": [
+      {"theme": "love", "mood": "good", "text": "These make December feel slower"},
+      {"theme": "same", "mood": "good", "text": "The messy days are the best ones"},
+      {"theme": "copy", "mood": "good", "text": "Starting mine late and I do not care"},
+      {"theme": "unsure", "mood": "mixed", "text": "Cosy, but what happened to yesterday?"},
+      {"theme": "dull", "mood": "bad", "text": "Not every day needs a video"}
+    ],
+    "wrapped": [
+      {"theme": "funny", "mood": "good", "text": "Top five pub orders, I feel seen"},
+      {"theme": "same", "mood": "good", "text": "My number one would be naps"},
+      {"theme": "copy", "mood": "good", "text": "Making one for my dog"},
+      {"theme": "old", "mood": "mixed", "text": "Funny, but a week late"},
+      {"theme": "old", "mood": "bad", "text": "Please, no more wrapped"}
+    ],
     "street": [
       {"theme": "funny", "mood": "good", "text": "The guy with the wrong answer is my hero"},
       {"theme": "funny", "mood": "good", "text": "I said the wrong answer out loud too"},

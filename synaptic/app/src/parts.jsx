@@ -3,7 +3,7 @@ import { CaretLeft, Check, CheckCircle, Confetti, MusicNotes, Package, Pause, Pl
 import { BRANDS, CHOOSE, STEPS } from '../shared/labels.js';
 import { country } from '../shared/words.js';
 
-export const day = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+export const day = (date, year) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { ...(year ? { year: 'numeric' } : { weekday: 'long' }), day: 'numeric', month: 'long' });
 
 // What a campaign promotes. The same badge everywhere: an icon, the word, and its own fill.
 export const TYPE = { song: MusicNotes, event: Confetti, product: Package, other: Star };

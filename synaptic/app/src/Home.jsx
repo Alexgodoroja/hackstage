@@ -1,19 +1,17 @@
 import { CaretRight, Check, Plus } from '@phosphor-icons/react';
 import { STEPS } from '../shared/labels.js';
 import { campaign, today } from '../shared/pages.js';
-import { num } from '../shared/words.js';
 import { deleteCampaign } from './actions.js';
 import { useStore } from './state.js';
 import { Back, Badge, day, go, Missing, Page } from './parts.jsx';
 
-const COUNT = ['Nothing needs', 'One campaign needs', 'Two campaigns need', 'Three campaigns need', 'Four campaigns need', 'Five campaigns need', 'Six campaigns need'];
 const Dots = ({ at }) => <span className="dots" aria-label={`Step ${at + 1} of 6, ${STEPS[at].name}`}>{STEPS.map((s, i) => <i key={s.id} className={i < at ? 'done' : i === at ? 'now' : ''} />)}</span>;
 export function Today() {
   const { date, todo, rest, example } = today(useStore()), [top, ...more] = todo;
   if (!top && !rest.length) return <Page title="Nothing here yet" sub="Add a song, an event or a product to begin."><button type="button" className="main" onClick={() => go('/new')}><Plus weight="bold" />New campaign</button></Page>;
   return (
     <Page className="home">
-      <header className="title"><p>{day(date)}</p><h1>{COUNT[todo.length] ?? `${num(todo.length)} campaigns need`} you today</h1></header>
+      <header className="title"><p>{day(date)}</p><h1>Active brands</h1></header>
       {top && <button type="button" className="hero" onClick={() => go(`/c/${top.id}`)}><img src={top.art} alt="" /><Badge type={top.brand} /><span className="hero-text"><strong>{top.title}</strong><em>{top.by}</em><span>{top.news}</span><span className="cta">{top.next}<CaretRight weight="bold" /></span></span></button>}
       <ul className="projects">{more.map((c) => <Row key={c.id} c={c} />)}</ul>
       {rest.length > 0 && <section>{todo.length > 0 && <h2 className="section">Nothing to do here</h2>}<ul className="projects">{rest.map((c) => <Row key={c.id} c={c} />)}</ul></section>}

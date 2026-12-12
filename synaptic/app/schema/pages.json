@@ -10,10 +10,9 @@
       "route": "*",
       "closes": false,
       "type": "object",
-      "required": [ "started", "todo" ],
+      "required": [ "todo" ],
       "additionalProperties": false,
       "properties": {
-        "started": { "description": "False until the first campaign", "type": "boolean" },
         "todo": { "description": "Campaigns that need the person. More than none shows a dot on Today", "$ref": "types.json#/$defs/count" }
       }
     },
@@ -34,19 +33,29 @@
     },
     "trends": {
       "title": "Trends",
-      "description": "What is current in the countries that matter to the person, most days left first.",
+      "description": "The trends somebody measured, most days left first. Examples only show up when choosing trends for a campaign.",
       "route": "/trends",
       "pick": { "country": "A country", "site": "A site", "state": "A trend state", "person": "\"yes\" or \"no\"" },
       "closes": false,
       "type": "object",
-      "required": [ "places", "country", "trends", "waiting", "example" ],
+      "required": [ "places", "country", "trends", "waiting" ],
       "additionalProperties": false,
       "properties": {
-        "places": { "description": "Countries to filter by", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
+        "places": { "description": "Countries with measured trends", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
         "country": { "description": "The one that is chosen", "anyOf": [ { "$ref": "types.json#/$defs/country" }, { "type": "null" } ] },
         "trends": { "type": "array", "items": { "$ref": "#/$defs/trend" } },
-        "waiting": { "description": "The campaign that still has to choose trends, when there is exactly one", "anyOf": [ { "$ref": "#/$defs/link" }, { "type": "null" } ] },
-        "example": { "description": "This data is a mock, and the page says so", "type": "boolean" }
+        "waiting": {
+          "description": "The campaign that still has to choose trends, when there is exactly one",
+          "anyOf": [
+            {
+              "type": "object",
+              "required": [ "id", "title", "countries" ],
+              "additionalProperties": false,
+              "properties": { "id": { "$ref": "types.json#/$defs/id" }, "title": { "$ref": "types.json#/$defs/text" }, "countries": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } } }
+            },
+            { "type": "null" }
+          ]
+        }
       }
     },
     "fans": {
@@ -151,7 +160,7 @@
     },
     "start": {
       "title": "New campaign",
-      "description": "Step one, first half: what to promote. Also the very first page.",
+      "description": "Step one, first half: what to promote.",
       "route": "/new",
       "closes": false,
       "type": "object",
@@ -620,7 +629,7 @@
     },
     "trendFields": {
       "type": "object",
-      "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "media" ],
+      "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "media", "read" ],
       "properties": {
         "id": { "$ref": "types.json#/$defs/id" },
         "name": { "$ref": "types.json#/$defs/text" },
@@ -631,7 +640,8 @@
         "person": { "description": "Someone has to be on camera", "type": "boolean" },
         "where": { "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
         "feel": { "description": "Percent", "$ref": "types.json#/$defs/feel" },
-        "media": { "$ref": "types.json#/$defs/media" }
+        "media": { "$ref": "types.json#/$defs/media" },
+        "read": { "description": "The day we read it on the site. Null for an example", "type": [ "string", "null" ], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
       }
     },
     "trend": { "$ref": "#/$defs/trendFields", "unevaluatedProperties": false },

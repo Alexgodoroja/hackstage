@@ -12,7 +12,7 @@ Needs Node 22 and ffmpeg.
 
 The app runs right after a clone, but music and official pictures are not in the repo. Without them the examples have no pictures, and only campaigns with their own song can make videos.
 
-Get the pictures. They come from the official sites of Beach, Please! and NIBIRU, Apple Music and, for the film's poster, a news site:
+Get the pictures. They come from the official sites of Beach, Please! and NIBIRU, Apple Music and, for the film's poster, a news site. The covers for the song search come from Apple Music too, about 30 MB in all:
 
     sh tools/art.sh
 
@@ -67,8 +67,9 @@ It places `social.json`, thumbnails, avatars and short videos in `media/wall/`.
 Refresh the page to load it. Keep the bundle outside Git. Only use it on a
 trusted network since the app serves files under `media/` without a login.
 
-With no collection, the example profiles, trend templates and original
-creator search remain available. With the collection, Shuffle picks a new
+With no collection, the measured trends, the example profiles and the original
+creator search remain available. In Trends, the posts follow the trends in the
+same list. With the collection, Shuffle, or "Show other posts" in Trends, picks a new
 sample within the selected market. Formats are editorial groups. The search
 compares comments per 1,000 views across 12 TikTok posts, prioritizing the
 campaign markets and filling spare slots from other markets. Proposals and

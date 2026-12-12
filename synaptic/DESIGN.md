@@ -19,8 +19,8 @@ Opening a campaign shows all six steps as one list. Finished steps show their an
 
 | Place | What it holds |
 | --- | --- |
-| **Today** | Campaigns that need a decision, with the next step written on each |
-| **Trends** | The trend database, for your countries |
+| **Today** | The active brands: campaigns that need a decision, with the next step written on each. The app always opens here, the first time with the examples |
+| **Trends** | The trends we measured on TikTok, and posts from the private bundle, in one list |
 | **Create**, in the middle | A new campaign |
 | **Fans** | Every comment on every test, by campaign, country and feeling |
 | **Creators** | Who you asked, and the creator database |
@@ -73,10 +73,19 @@ Creators look the same everywhere: a round picture, the account name, what they 
 
 ## Trends and videos
 
+- The Trends tab shows real trends only. The invented ones show up when a campaign in another country chooses what to test.
 - Trends are posters, two in a row. Each shows its name, how many people like it, and one status: good match, growing, at the top or fading.
 - Tapping a poster chooses it. The small "i" opens the details.
 - "Choose 3 for me" is there for anyone who doesn't want to pick.
 - Making a video shows real progress, one at a time. If it fails, the screen says why and offers to try again.
+
+## Adding a song
+
+- One screen for both ways in. The search is at the top, because most songs are already out. "Upload an unreleased song" stays at the bottom, also while searching.
+- Before anyone types, the list shows the newest song of each artist.
+- Results come while typing, best match first. Accents don't matter: "strazi" finds "străzi".
+- A chosen song brings its own name, artist and cover, so only the countries are left to check.
+- The Spotify mark is the only thing in another brand's colour.
 
 ## Campaign badges
 
@@ -125,8 +134,8 @@ An S made of two separate halves, with an orange square where they meet: the gap
 
 | Real, checked 12 December 2026 | Works, but simply | Invented |
 | --- | --- | --- |
-| The four example campaigns: "Beach, Please!", NIBIRU, "Morenito" by INNA and "Teambuilding 2", with their dates and pictures | Finding the strongest part of a song: loudness only | Every trend, comment, result and creator |
+| The four example campaigns: "Beach, Please!", NIBIRU, "Morenito" by INNA and "Teambuilding 2", with their dates and pictures | Finding the strongest part of a song: loudness only | Every comment, result and creator, and the trends outside the UK and Bulgaria |
 | The three clips the creator search keeps, and their TikTok numbers | Making videos: drawn scenes, cut with ffmpeg | The other nine clips' numbers, and every reason |
-| | Picking creators: simple rules | |
+| The trends in the UK and Bulgaria: what people film, how it is doing, and how people feel about it. Days left, how well it fits a brand and the words are our judgement | Picking creators: simple rules | |
 
 Nobody behind the examples took part. The clips in the creator search are public TikToks that show real people. We haven't asked for permission to use those clips or the campaign pictures yet. The Romanian, Spanish and Italian comments need a native speaker's check.

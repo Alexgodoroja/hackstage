@@ -88,6 +88,13 @@
       }
     },
     "clips.read": { "description": "Reads the creators' clips, and says what to make.", "properties": { "in": { "$ref": "#/$defs/about" }, "out": { "$ref": "types.json#/$defs/insight" } } },
+    "songs.search": {
+      "description": "Songs that are already out, from Spotify. Best match first, at most ten. Without text: the newest ones.",
+      "properties": {
+        "in": { "type": "object", "required": [ "text" ], "properties": { "text": { "type": "string", "maxLength": 80 } } },
+        "out": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/song" } }
+      }
+    },
     "campaigns.examples": {
       "description": "Campaigns to start with, in the order of the Today page. `today` is the date they are about, or null for the real one.",
       "properties": {
@@ -178,6 +185,19 @@
         }
       ]
     },
+    "song": {
+      "type": "object",
+      "required": [ "id", "title", "artist", "cover", "seconds", "released", "explicit" ],
+      "properties": {
+        "id": { "$ref": "types.json#/$defs/id" },
+        "title": { "$ref": "types.json#/$defs/text" },
+        "artist": { "description": "Everyone on the song, as one text", "$ref": "types.json#/$defs/text" },
+        "cover": { "description": "A square picture", "$ref": "types.json#/$defs/url" },
+        "seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "released": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "explicit": { "type": "boolean" }
+      }
+    },
     "trend": {
       "type": "object",
       "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "still", "fits", "words" ],
@@ -191,6 +211,12 @@
         "person": { "description": "Someone has to be on camera", "type": "boolean" },
         "where": { "description": "Countries it is strong in", "type": "array", "items": { "$ref": "types.json#/$defs/country" } },
         "feel": { "description": "Comments under it, in percent", "$ref": "types.json#/$defs/feel" },
+        "measured": {
+          "description": "Only for a real trend: the day we counted it. The Trends tab shows these and leaves out the rest",
+          "type": "object",
+          "required": [ "on" ],
+          "properties": { "on": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
+        },
         "still": { "description": "The scene we use for it", "type": "string", "pattern": "^[a-z-]+$" },
         "fits": {
           "description": "For each kind of brand: 2 good, 1 possible, 0 poor",

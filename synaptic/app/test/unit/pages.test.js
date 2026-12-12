@@ -43,6 +43,11 @@ test('the schema and the words in the app list the same things', () => {
   for (const [name, words] of Object.entries({ country: COUNTRY, brand: BRANDS, mood: MOOD, theme: THEMES, trendState: STATES, site: Object.fromEntries(SITES.map((x) => [x, 1])) })) assert.deepEqual([...types[name].enum].sort(), Object.keys(words).sort(), name);
   assert.deepEqual([...CHOOSE].sort(), Object.keys(COUNTRY).sort());
 });
+test('the Trends tab shows the measured trends, and no examples', () => {
+  const real = trends.filter((t) => t.measured), ids = (x) => x.map((t) => t.id).sort(), tab = functions.trends(worlds.own);
+  assert.ok(real.length && real.length < trends.length); assert.deepEqual(ids(tab.trends), ids(real)); assert.ok(tab.trends.every((t) => t.read));
+  for (const x of tab.places) assert.deepEqual(ids(functions.trends(worlds.own, { country: x }).trends), ids(real.filter((t) => t.where.includes(x))), x);
+});
 test('numbers on one page add up', () => {
   for (const c of mine) { const r = functions.results(worlds.own, c.id); for (const v of [...(r.latest ?? []), ...(r.earlier ?? [])]) { assert.equal(Object.values(v.feel).reduce((a, b) => a + b), v.total); assert.equal(v.feel.good, v.happy); }
     const d = functions.ready(worlds.own, c.id); if (!d.missing) { assert.equal(d.countries.reduce((a, x) => a + x.happy, 0), d.happy); assert.equal(d.countries.reduce((a, x) => a + x.total, 0), d.total); } }

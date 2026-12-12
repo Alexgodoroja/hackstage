@@ -4,23 +4,43 @@ import { Sheet } from './parts.jsx';
 import { library, file, compact, sample } from './social.js';
 import './social.css';
 
-export function Social({ profiles = false, grid = false, market, site, countries }) {
-  const [items,setItems] = useState([]), [round,refresh] = useState(0), [open,show] = useState(null);
+// The posts of the private bundle, or none without it.
+export function usePosts() {
+  const [items,setItems] = useState([]);
   useEffect(() => { let live = true; library().then(x => { if (live) setItems(x); }); return () => { live = false; }; }, []);
+  return items;
+}
+// A new sample, as up to six groups: by account, or by what people film.
+export function groupsOf(items, countries, site, profiles) {
+  const by = new Map();
+  for (const x of sample(items, countries, site)) {
+    const key = profiles ? x.handle : x.format;
+    if (!by.has(key)) by.set(key,[]);
+    by.get(key).push(x);
+  }
+  return [...by].slice(0,6);
+}
+
+export function PostSheet({ title, posts, onClose }) {
+  const [index,next] = useState(0), post = posts[index];
+  return <Sheet title={title} onClose={onClose}>
+    <div className="source-post">
+      <video key={post.id} controls muted autoPlay playsInline loop src={file(post,'.mp4')} poster={file(post)} />
+      <div><b>@{post.handle}</b> · {post.platform} · {post.date}</div>
+      <p>{['views','likes','comments','shares'].filter(k => post[k]!=null).map(k => post[k].toLocaleString('en')+' '+k).join(' · ')}</p>
+      <p>{post.caption}</p>
+      <a href={post.url} target="_blank" rel="noreferrer">Original post ↗</a>
+      {posts.length>1 && <button className="second wide" type="button" onClick={() => next((index+1)%posts.length)}>Next post · {index+1} / {posts.length}</button>}
+    </div>
+  </Sheet>;
+}
+
+export function Social({ profiles = false, grid = false, market, site, countries }) {
+  const items = usePosts(), [round,refresh] = useState(0), [open,show] = useState(null);
   const [place, setPlace] = useState(null);
   const markets = place || market || countries?.join(',') || '';
-  const groups = useMemo(() => {
-    const picks = sample(items, markets ? markets.split(',') : [], site);
-    const by = new Map();
-    for (const x of picks) {
-      const key = profiles ? x.handle : x.format;
-      if (!by.has(key)) by.set(key,[]);
-      by.get(key).push(x);
-    }
-    return [...by].slice(0,6);
-  },[items,round,markets,site,profiles]);
+  const groups = useMemo(() => groupsOf(items, markets ? markets.split(',') : [], site, profiles),[items,round,markets,site,profiles]);
   if (!groups.length) return null;
-  const post = open?.posts[open.index];
   return <section className="social">
     <div className="social-head"><h2>{profiles ? 'Creator spotlight' : 'Formats in the feed'}</h2>
       <button type="button" aria-label="Shuffle posts" onClick={() => refresh(n => n+1)}><Shuffle size={18} weight="bold"/> Shuffle</button></div>
@@ -29,7 +49,7 @@ export function Social({ profiles = false, grid = false, market, site, countries
     <div className={grid ? 'social-row social-grid' : 'social-row'} key={round+markets+site}>
       {groups.map(([label,posts]) => {
         const x = posts[0];
-        return <button type="button" key={label} onClick={() => show({label,posts,index:0})}>
+        return <button type="button" key={label} onClick={() => show({label,posts})}>
           <img loading="lazy" src={file(x)} alt="" />
           <small>{x.platform} · {x.market}</small>
           <span>{profiles && x.avatar && <img src={file(x,'-avatar.jpg')} alt="" />}
@@ -38,15 +58,6 @@ export function Social({ profiles = false, grid = false, market, site, countries
           <Play className="social-play" weight="fill" /></button>;
       })}
     </div>
-    {post && <Sheet title={profiles ? '@'+open.label : open.label} onClose={() => show(null)}>
-      <div className="source-post">
-        <video key={post.id} controls muted autoPlay playsInline loop src={file(post,'.mp4')} poster={file(post)} />
-        <div><b>@{post.handle}</b> · {post.platform} · {post.date}</div>
-        <p>{['views','likes','comments','shares'].filter(k => post[k]!=null).map(k => post[k].toLocaleString('en')+' '+k).join(' · ')}</p>
-        <p>{post.caption}</p>
-        <a href={post.url} target="_blank" rel="noreferrer">Original post ↗</a>
-        {open.posts.length>1 && <button className="second wide" type="button" onClick={() => show({...open,index:(open.index+1)%open.posts.length})}>Next post · {open.index+1} / {open.posts.length}</button>}
-      </div>
-    </Sheet>}
+    {open && <PostSheet title={profiles ? '@'+open.label : open.label} posts={open.posts} onClose={() => show(null)} />}
   </section>;
 }

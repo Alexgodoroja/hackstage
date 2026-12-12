@@ -15,7 +15,7 @@ flowchart LR
 
 | Layer | Folder | Job |
 | --- | --- | --- |
-| **Mock data** | `mock/` | Every invented number, name and comment, as JSON |
+| **Mock data** | `mock/` | Every invented number, name and comment, as JSON. Trends with `measured` are real: it says when, where and how many posts we counted |
 | **Adapters** | `server/adapters/` | Ask one service each, a mock or a real one |
 | **Catalog** | `shared/catalog.js` | Keeps what the services sent, for the rules to use |
 | **Pages** | `shared/pages.js` | One function for each page. It returns plain data, ready to show |
@@ -27,6 +27,7 @@ A screen never reads mock data and never calls a service. It asks `shared/pages.
 
 | Service | What it does | Mock file |
 | --- | --- | --- |
+| `songs` | The Spotify search | `songs.mock.js` |
 | `trends` | The trend database | `trends.mock.js` |
 | `creators` | The creator database, sending proposals, reading answers | `creators.mock.js` |
 | `tests` | Posts videos on test accounts, returns the comments | `tests.mock.js` |
@@ -75,6 +76,12 @@ This structure is locked. `npm test` fails when a file is somewhere else, or whe
 | `media/footage/` | The drawn scenes | |
 | `test/unit/` | Tests | Everything |
 | `tools/` | Scripts that prepare pictures, sound and the map | |
+
+## Spotify
+
+A real search needs one file, `songs.live.js`, that calls Spotify's search and returns `songs.search` from `schema/services.json`. The app's key stays on the server.
+
+Spotify gives names, artists, covers and dates, not the sound. Making videos from a released song needs its file from somewhere else. Until then these songs play the stand-in track.
 
 ## ArmaTune
 
