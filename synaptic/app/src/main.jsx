@@ -9,6 +9,7 @@ import { useData } from './data.js';
 import { go, Page } from './parts.jsx';
 import { useStore } from './state.js';
 import { Campaign, Today } from './Home.jsx';
+import { Backdrop } from './Backdrop.jsx';
 import { Add, New } from './New.jsx';
 import { Choose, Trends } from './Trends.jsx';
 import { Video, Videos } from './Videos.jsx';
@@ -38,6 +39,7 @@ function App() {
   const top = TABS.some(([to]) => to === path && to !== '/new'), first = path === '/' && !started, full = /\/(video\/.+|search)$/.test(path);
   return (
     <div className="app">
+      {path === '/' && <Backdrop />}
       <main className="scroll" key={path}>{data.ready ? route(path, started) : data.problem ? <Page up={path === '/' ? null : '/'} title="We couldn't load this" sub={data.problem} dock={<button type="button" className="main" onClick={data.again}>Try again</button>} /> : <p className="loading" role="status"><CircleNotch weight="bold" className="spin" aria-hidden="true" /><span className="unseen">Loading</span></p>}</main>
       {!full && <Menu />}
       {top && !first && <nav className="tabs" aria-label="Main" style={{ '--at': TABS.findIndex(([to]) => to === path) }}><i className="bubble" aria-hidden="true" />{TABS.map(([to, name, Icon]) => <button type="button" key={to} className={to === '/new' ? 'plus' : ''} aria-current={to === path ? 'page' : undefined} onClick={() => to !== path && go(to, to !== '/new')}><span><Icon weight={to === '/new' ? 'bold' : to === path ? 'fill' : 'regular'} />{to === '/' && path !== '/' && todo > 0 && <b role="img" aria-label={`${todo} to do`} />}</span>{name}</button>)}</nav>}

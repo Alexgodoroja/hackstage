@@ -176,3 +176,19 @@ textarea { display: block; width: 100%; margin-top: 10px; padding: 14px 18px; bo
 .letter { padding: 14px 18px; border-radius: var(--r); background: var(--fill); white-space: pre-line; } .names { display: flex; flex-wrap: wrap; gap: 8px; } .names li { padding: 8px 15px; border-radius: var(--cap); background: var(--fill); font-size: 15px; font-weight: 580; } .open > svg { width: 26px; height: 26px; color: var(--soft); } .page > .open { display: flex; gap: 14px; padding: 18px 16px; border-radius: var(--r); border: 1.5px dashed var(--edge); } .page > .open p { margin-top: 3px; color: var(--soft); text-wrap: pretty; } .two.single { grid-template-columns: 1fr; }
 @media (hover: hover) { button.line:hover, .projects button:hover { background: color-mix(in srgb, var(--card) 96%, var(--text)); } }
 .menu .knob { margin-left: auto; }
+
+/* Each half includes the trailing gutter, so the loop joins exactly. */
+.campaign-backdrop {
+  position: absolute; z-index: -1; pointer-events: none; overflow: hidden;
+  inset: var(--top) 0 auto; opacity: .095; filter: grayscale(1);
+  mask-image: linear-gradient(transparent, #000 21%, #000 55%, transparent);
+}
+:root[data-look='dark'] .campaign-backdrop { opacity: .14; }
+.campaign-backdrop > div {
+  display: flex; width: max-content; padding-right: 10px; gap: 10px;
+  animation: campaign-drift 70s linear infinite;
+}
+.campaign-backdrop > div + div { margin-top: 10px; animation-direction: reverse; animation-delay: -24s; }
+.campaign-backdrop img { width: max(86px, 17vw); aspect-ratio: 86 / 128; border-radius: 14px; object-fit: cover; }
+@keyframes campaign-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .campaign-backdrop > div { animation: none; } }
