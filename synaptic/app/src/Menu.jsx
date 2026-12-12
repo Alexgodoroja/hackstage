@@ -29,8 +29,10 @@ export function Menu() {
     </div>
   );
 }
-// Two halves of an S, and the orange square that joins them. Open, they turn into a cross.
-const Logo = () => <svg viewBox="0 0 24 24" aria-hidden="true"><g className="mark-s"><path d="M16.91 5.11A5.3 5.3 0 1 0 10.01 12.01" /><path d="M7.09 18.89A5.3 5.3 0 1 0 13.99 11.99" /><rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1.1" /></g><g className="mark-x"><path d="M6 6 18 18" /><path d="M18 6 6 18" /></g></svg>;
+// A wave through three dots, inside a broken ring. Open, it turns into a cross.
+const WAVE = 'M-88.978-27.964C-83.047-36.418-77.115-43.555-71.183-48.436C-65.251-53.316-59.319-55.929-53.387-55.929C-47.455-55.929-41.523-53.316-35.591-48.436C-29.659-43.555-23.728-36.418-17.796-27.964';
+const RING = 'M-97.003-44.622A106.774 106.774 0 0 1 97.003-44.622';
+const Logo = () => <svg viewBox="-126 -126 252 252" aria-hidden="true"><g className="mark-s">{[0, 180].map((turn) => <path key={turn} className="ring" d={RING} transform={`rotate(${turn})`} />)}{[0, 180].map((turn) => <path key={turn} d={WAVE} transform={`rotate(${turn})`} />)}<circle cx="-106.774" r="18.991" /><circle r="20.26" /><circle cx="106.774" r="18.991" /></g><g className="mark-x"><path d="M-54-54 54 54" /><path d="M54-54-54 54" /></g></svg>;
 
 const Countries = ({ on, onChange }) => <><p className="lead">{on.length ? `Trends, fans and creators show only ${list(on.map(country))}.` : 'Choose the ones you care about. Until then you see every country your campaigns are in.'}</p>{on.length > 0 && <button type="button" className="second" onClick={() => onChange([])}>Show all again</button>}<CountryList on={on} onChange={onChange} /></>;
 const Switch = ({ name, on, onChange }) => <label className="toggle"><span><b>{name}</b></span><input type="checkbox" role="switch" checked={on} onChange={(e) => onChange(e.target.checked)} /></label>;
