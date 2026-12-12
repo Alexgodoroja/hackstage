@@ -1,0 +1,2 @@
+# Only the presentation is in Git LFS. The small clips elsewhere are normal files.
+presentation/*.mp4 filter=lfs diff=lfs merge=lfs -text

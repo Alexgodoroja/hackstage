@@ -1,5 +1,5 @@
 // Keeps the app itself available offline. Data comes from the server, and from the last answer when there is no connection.
-const CACHE = 'synaptic-6';
+const CACHE = 'synaptic-7';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/icon-192.png'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
