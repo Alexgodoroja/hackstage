@@ -128,7 +128,7 @@ In dark mode Song turns to Warm Bone, so it stays the strongest of the four.
 
 ## The logo
 
-An S made of two separate halves, with an orange square where they meet: the gap that a synapse bridges. It turns into a cross when the menu is open.
+An orange wave through three dots, inside a ring that is open at both sides: a signal passing from one cell to the next. It turns into a cross when the menu is open.
 
 ## What is real in the mock
 
