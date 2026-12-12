@@ -27,6 +27,12 @@ test('clips: twelve are read, three are kept, and the brief names the right link
   const want = { song: 'song link', event: 'ticket link', product: 'shop link', other: ', link last' };
   for (const brand of Object.keys(BRANDS)) { const { clips, brief } = await services.clips.read({ id: 'a', brand, countries: ['RO'] }); assert.equal(clips.filter((x) => x.views).length, 3); assert.ok(brief[2].text.includes(want[brand]), brand); }
 });
+test('songs: found by title, by artist and without accents, best match first, and never more than ten', async () => {
+  const find = async (text) => (await services.songs.search({ text })).map((x) => `${x.artist}: ${x.title}`);
+  assert.ok((await find('inna')).every((x) => x.startsWith('INNA'))); assert.equal((await find('morenito'))[0], 'INNA: Morenito'); assert.equal((await find('picatura chin'))[0], 'Irina Rimes: Picătura chinezească'); assert.equal((await find('motans minunata')).length, 1);
+  assert.equal((await find('inna')).length, 10); for (const x of ['zzzz', '???', 'inna zzzz']) assert.deepEqual(await find(x), [], x);
+  const fresh = await services.songs.search({ text: '' }), days = fresh.map((x) => x.released); assert.equal(fresh.length, 10); assert.deepEqual(days, [...days].sort().reverse()); assert.equal(new Set(fresh.map((x) => x.artist)).size, 10);
+});
 test('an answer in the wrong shape is caught, and says where', () => {
   assert.equal(wrongWith('trends', 'list', trends), null); assert.match(wrongWith('trends', 'list', [{ ...trends[0], state: 'huge' }]), /trends\.list\.0\.state .*growing/);
   assert.match(wrongWith('creators', 'answers', { 'mum:ioana': 'maybe' }), /yes, no/); assert.match(wrongWith('tests', 'results', { mum: [{}] }), /tests\.results\.mum\.0/); assert.ok(wrongWith('clips', 'read', { film: null, clips: [], brief: [] }));
@@ -40,8 +46,8 @@ before(async () => { dir = await mkdtemp(path.join(os.tmpdir(), 'synaptic-')); a
 after(async () => { app.kill(); await rm(dir, { recursive: true, force: true }); });
 const status = async (q, o) => (await fetch(url + q, o)).status, post = (q, body, headers = { 'x-synaptic': '1' }) => status(q, { method: 'POST', headers, body: JSON.stringify(body) });
 test('the server answers every question, and refuses what makes no sense', async () => {
-  for (const q of ['sources', 'library', 'examples', 'trends', 'creators?countries=RO,ES', 'scan?countries=RO&count=5', 'answers?asked=mum:ioana', 'results?id=a&brand=song&countries=RO&round=0&trends=mum', 'clips?id=a&brand=song&countries=RO']) assert.equal(await status(q), 200, q);
-  for (const q of ['creators?countries=XX', 'trends?ids=../x', 'scan?countries=RO&count=9999', 'results?id=a&brand=song&countries=RO&round=0&trends=nope', 'results?id=a', 'clips?id=a&brand=toString&countries=RO', 'answers?asked=x']) assert.equal(await status(q), 400, q);
+  for (const q of ['sources', 'library', 'examples', 'trends', 'creators?countries=RO,ES', 'scan?countries=RO&count=5', 'answers?asked=mum:ioana', 'results?id=a&brand=song&countries=RO&round=0&trends=mum', 'clips?id=a&brand=song&countries=RO', 'songs', 'songs?text=in%C4%83']) assert.equal(await status(q), 200, q);
+  for (const q of ['creators?countries=XX', 'trends?ids=../x', 'scan?countries=RO&count=9999', 'results?id=a&brand=song&countries=RO&round=0&trends=nope', 'results?id=a', 'clips?id=a&brand=toString&countries=RO', 'answers?asked=x', `songs?text=${'a'.repeat(81)}`]) assert.equal(await status(q), 400, q);
   assert.equal(await status('nothing'), 404); assert.equal(await status('constructor'), 404);
 });
 test('actions need the app, and complete input', async () => {

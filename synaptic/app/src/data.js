@@ -24,6 +24,7 @@ const basics = { name: 'basics', load: async () => {
   const [sources, library, trends, example] = await Promise.all(['sources', 'library', 'trends', 'examples'].map((x) => ask(x)));
   keep.sources(sources); keep.library(library); keep.today(example.today); keep.trends(trends); examples = example.campaigns.map(blank);
   const now = renewed(get().campaigns, examples); if (now) set({ campaigns: now });
+  if (!get().started) set({ started: true, campaigns: [...get().campaigns, ...examples] }); // the first time the app opens
 } };
 
 // What these campaigns need that isn't here yet: old trends, test results, and the creators who were asked.

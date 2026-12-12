@@ -10,10 +10,9 @@
       "route": "*",
       "closes": false,
       "type": "object",
-      "required": [ "started", "todo" ],
+      "required": [ "todo" ],
       "additionalProperties": false,
       "properties": {
-        "started": { "description": "False until the first campaign", "type": "boolean" },
         "todo": { "description": "Campaigns that need the person. More than none shows a dot on Today", "$ref": "types.json#/$defs/count" }
       }
     },
@@ -161,7 +160,7 @@
     },
     "start": {
       "title": "New campaign",
-      "description": "Step one, first half: what to promote. Also the very first page.",
+      "description": "Step one, first half: what to promote.",
       "route": "/new",
       "closes": false,
       "type": "object",
