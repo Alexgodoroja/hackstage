@@ -29,3 +29,33 @@ The artist adds a new release or a song from their catalog. The app finds the mo
 - A goofy song does not borrow a meme. Its funniest line becomes the meme: a setup anyone can film, with the lyric as the punchline.
 
 Architecture: [ai-trend-manager/ARCHITECTURE.md](ai-trend-manager/ARCHITECTURE.md)
+
+## AI Sentiment Analysis
+
+An app that reads what international fans say about a festival and helps the team decide what to do next. Beach, Please! is the first use case.
+
+| | Marketing and artist teams | Ticketing and fan support |
+| --- | --- | --- |
+| **Goal** | Understand the reaction to an announcement | Find what stops interested fans from buying |
+| **Question** | "What changed in each market, and why?" | "What do fans need to know before they book?" |
+| **Signal** | A change in how people talk about the lineup, price or experience | A recurring question or an explicit reason for waiting |
+| **Output** | A market brief with examples and a suggested response | A prioritized issue with evidence, an owner and a next step |
+| **Success** | The team can explain a change and check the original conversations | Fewer fans raise the same unresolved issue after the team acts |
+
+### 1. Marketing: understand the reaction
+
+The team picks an artist announcement and compares the conversation before and after it in two markets. The app shows what fans are reacting to and where the evidence is thin.
+
+- Fans in Spain praise the new artist but complain about a clash with another set. The team checks the timetable before deciding how to respond.
+- A viral joke about the ticket price gets reposted hundreds of times. The team sees how far it spread and how many independent conversations raised the same concern.
+
+### 2. Ticketing: find the barrier
+
+A fan can love the lineup and still hesitate to buy. The app keeps those signals separate.
+
+- "I'd fly from Manchester for this lineup, but how do I get to the festival if I land at midnight?" The fan likes the lineup. The transfer is an open question. The team checks late arrivals and updates the travel guide.
+- "We already have passes. Is the shuttle included?" Same topic, different job. This goes to fan support rather than the list of reasons people might delay buying.
+
+These are illustrative examples. The first comparison is the UK and Spain.
+
+Architecture: [ai-sentiment-analysis/ARCHITECTURE.md](ai-sentiment-analysis/ARCHITECTURE.md)
