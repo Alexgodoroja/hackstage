@@ -12,7 +12,7 @@ Needs Node 22 and ffmpeg.
 
 The app runs right after a clone, but music and official pictures are not in the repo. Without them the examples have no pictures, and only campaigns with their own song can make videos.
 
-Get the pictures. They come from the two festivals' own sites, Apple Music and, for the film's poster, a news site:
+Get the pictures. They come from the official sites of Beach, Please! and NIBIRU, Apple Music and, for the film's poster, a news site:
 
     sh tools/art.sh
 

@@ -31,9 +31,10 @@ export function stage(c) {
   return { at: 4, to: to(sent || c.found ? 'creators' : 'search'), ...(!sent ? { next: c.found ? 'Choose creators' : 'Find creators' } : waiting ? { wait: `Waiting for ${many(waiting, 'answer')}` } : yes ? { next: `${many(yes, 'creator')} said yes` } : { next: 'Ask other creators' }) };
 }
 
-// A phone can still hold examples from an older list. Returns the campaigns with the new examples in their place,
-// or null when nothing is out of date. Examples the person deleted stay deleted.
+// A phone can still hold examples from an older list. Returns the campaigns with the changed examples replaced,
+// or null when nothing is out of date. Examples the person deleted stay deleted, unless the list itself is a new one.
 export function renewed(campaigns, examples) {
-  const old = campaigns.some((c) => c.example && examples.find((x) => x.id === c.id)?.art !== c.art);
-  return old ? [...campaigns.filter((c) => !c.example), ...examples] : null;
+  const now = (c) => examples.find((x) => x.id === c.id), same = (c) => !c.example || (now(c)?.art === c.art && now(c).brand === c.brand);
+  if (campaigns.every(same)) return null;
+  return campaigns.every((c) => same(c) || now(c)) ? campaigns.map((c) => (same(c) ? c : now(c))) : [...campaigns.filter((c) => !c.example), ...examples];
 }

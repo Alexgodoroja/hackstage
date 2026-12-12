@@ -4,7 +4,7 @@
   "title": "The things Synaptic talks about",
   "$defs": {
     "country": { "description": "Europe only", "enum": [ "UK", "ES", "RO", "IT", "BG", "HU", "FR", "DE", "IE", "NL", "PL", "MD", "PT", "AT", "CZ", "RS", "GR" ] },
-    "brand": { "description": "What a campaign promotes. Films, shows and places are \"other\"", "enum": [ "song", "festival", "product", "other" ] },
+    "brand": { "description": "What a campaign promotes. An event has a date and tickets. Films, shows and places are \"other\"", "enum": [ "song", "event", "product", "other" ] },
     "mood": { "description": "How a comment feels", "enum": [ "good", "mixed", "neutral", "bad" ] },
     "theme": { "description": "What a comment is about. \"find\" asks where to get it", "enum": [ "copy", "funny", "again", "love", "same", "find", "unsure", "ad", "old", "dull", "fake", "other" ] },
     "site": { "enum": [ "TikTok", "Instagram", "YouTube" ] },

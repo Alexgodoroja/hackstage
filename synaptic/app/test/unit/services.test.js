@@ -24,7 +24,7 @@ test('creators: the list in the search is full and never repeats, even for one s
   for (const x of ids) { const except = everyone.filter((w) => w.country === x).map((w) => w.handle), { rows } = await services.creators.scan({ countries: [x], count: 110, except }); assert.equal(new Set([...except, ...rows.map((r) => r.handle)]).size, 110 + except.length, x); }
 });
 test('clips: twelve are read, three are kept, and the brief names the right link', async () => {
-  const want = { song: 'song link', festival: 'ticket link', product: 'shop link', other: ', link last' };
+  const want = { song: 'song link', event: 'ticket link', product: 'shop link', other: ', link last' };
   for (const brand of Object.keys(BRANDS)) { const { clips, brief } = await services.clips.read({ id: 'a', brand, countries: ['RO'] }); assert.equal(clips.filter((x) => x.views).length, 3); assert.ok(brief[2].text.includes(want[brand]), brand); }
 });
 test('an answer in the wrong shape is caught, and says where', () => {

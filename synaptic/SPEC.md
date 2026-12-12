@@ -1,6 +1,6 @@
 # Synaptic: product spec, version 1.0
 
-Synaptic promotes a brand with short videos. A song, a festival, a product or a team all count as brands. It tests AI-made videos on current trends first, then finds real creators to post the ideas that worked.
+Synaptic promotes a brand with short videos. A song, an event, a product or a team all count as brands. It tests AI-made videos on current trends first, then finds real creators to post the ideas that worked.
 
 [DESIGN.md](DESIGN.md) says how the app looks and behaves. [ARCHITECTURE.md](ARCHITECTURE.md) says how it is built and how to connect a real service.
 
@@ -21,7 +21,7 @@ flowchart LR
 
 | Step | The team decides | Synaptic does | Finished when |
 | --- | --- | --- | --- |
-| **1. Intake** | What to promote: a song, a festival, a product or something else. Which countries | Asks for a name, a line about it and a picture. For a song, also finds its strongest parts | The campaign has a name and at least one country |
+| **1. Intake** | What to promote: a song, an event, a product or another brand. Which countries | Asks for a name, a line about it and a picture. For a song, also finds its strongest parts | The campaign has a name and at least one country |
 | **2. Test** | Which trends to test, from a list filtered by country | Makes one AI video for each chosen trend | The team has checked the videos |
 | **3. Evaluation** | Nothing. Anyone can mark a comment as read wrong | Posts all videos on test accounts and reads every comment | At least one video worked. If none did, back to step 2 with other trends |
 | **4. Ready** | Whether to go on | Shows what people liked, in which countries, and what to avoid | The team moves on to creators |

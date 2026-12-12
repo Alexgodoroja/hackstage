@@ -12,7 +12,7 @@ import { Badge, CountryList, Field, go, Page, Sheet, TYPE } from './parts.jsx';
 // of each, what its picture is called, and the scene we show until there is one.
 const KIND = {
   song: ['A new release, or one to bring back.', 'Song', 'Artist', '', '', 'Cover'],
-  festival: ['An event with a date and tickets.', 'Name', 'When and where', 'Beach, Please!', '7 to 11 July, Costinești', 'Picture', 'live-show'],
+  event: ['Something with a date and tickets.', 'Name', 'When and where', 'Beach, Please!', '7 to 11 July, Costinești', 'Picture', 'live-show'],
   product: ['Something people can buy.', 'Name', 'Describe it in one line', 'Tram 5 Coffee', 'Cold coffee in a can', 'Picture', 'kitchen'],
   other: ['Anything else, like a film or a show.', 'Name', 'Describe it in one line', 'Night Bus Radio', 'A show for people who work late', 'Picture', 'street'],
 };

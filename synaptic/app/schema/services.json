@@ -195,13 +195,13 @@
         "fits": {
           "description": "For each kind of brand: 2 good, 1 possible, 0 poor",
           "type": "object",
-          "required": [ "song", "festival", "product", "other" ],
+          "required": [ "song", "event", "product", "other" ],
           "additionalProperties": { "enum": [ 0, 1, 2 ] }
         },
         "words": {
           "description": "What the AI video says, in three parts. {t} is the title and {b} the line under it",
           "type": "object",
-          "required": [ "song", "festival", "product", "other" ],
+          "required": [ "song", "event", "product", "other" ],
           "additionalProperties": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "types.json#/$defs/text" } }
         }
       }
