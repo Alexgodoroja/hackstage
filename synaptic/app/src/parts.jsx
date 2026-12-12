@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { CaretLeft, Check, CheckCircle, MusicNotes, Package, Pause, Play, Question, SpeakerHigh, SpeakerSlash, Star, Tent, WarningCircle, X } from '@phosphor-icons/react';
+import { CaretLeft, Check, CheckCircle, Confetti, MusicNotes, Package, Pause, Play, Question, SpeakerHigh, SpeakerSlash, Star, WarningCircle, X } from '@phosphor-icons/react';
 import { BRANDS, CHOOSE, STEPS } from '../shared/labels.js';
 import { country } from '../shared/words.js';
 
 export const day = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 
 // What a campaign promotes. The same badge everywhere: an icon, the word, and its own fill.
-export const TYPE = { song: MusicNotes, festival: Tent, product: Package, other: Star };
+export const TYPE = { song: MusicNotes, event: Confetti, product: Package, other: Star };
 export const Badge = ({ type }) => { const Icon = TYPE[type]; return <span className="badge" data-type={type}><Icon weight="fill" aria-hidden="true" />{BRANDS[type]}</span>; };
 
 // Small in-app router. Every screen has a parent, and Back always leads there. `free` screens,

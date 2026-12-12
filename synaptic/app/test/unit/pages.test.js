@@ -17,7 +17,7 @@ function page(name, ...args) { const data = functions[name](...args); if (data.m
 
 const clip = '0123456789abcd', made = (ids) => ({ ...newRound(ids), videos: { [ids[0]]: { clip, words: ['One', 'Two', 'Three'], start: 12, footage: 'vid:0123456789ab' } } }), track = { duration: 60, moments: [{ id: 'biggest', name: 'Biggest', start: 20 }], peaks: [0.1, 0.9] };
 const on = { rounds: [done(['mum', 'street', 'game'])], seen: true, agreed: true }, mine = await Promise.all([
-  own({ id: 'new' }), own({ id: 'making', rounds: [made(['mum', 'game'])], song: '0123456789ab', track, uploads: ['vid:0123456789ab', 'img:0123456789ab'] }), own({ id: 'testing', brand: 'festival', rounds: [{ ...made(['trip']), posted: true }] }),
+  own({ id: 'new' }), own({ id: 'making', rounds: [made(['mum', 'game'])], song: '0123456789ab', track, uploads: ['vid:0123456789ab', 'img:0123456789ab'] }), own({ id: 'testing', brand: 'event', rounds: [{ ...made(['trip']), posted: true }] }),
   own({ id: 'failed', rounds: [done(['reveal', 'lyric'])] }), own({ id: 'twice', brand: 'other', by: '', countries: ['UK', 'IT', 'NL'], rounds: [done(['reveal']), done(['mum', 'street', 'game', 'text'])], flagged: ['1-mum-0', '1-mum-1'] }), own({ id: 'seen', brand: 'product', rounds: on.rounds, seen: true }),
   own({ id: 'agreed', ...on }), own({ id: 'found', ...on, found: true, draft: { picked: ['mum:ioana'], texts: { 'mum:ioana': 'Hi' } } }), own({ id: 'sent', ...on, found: true, proposals: { 'mum:ioana': { state: 'sent', text: 'Hi' }, 'mum:daria': { state: 'no', text: 'Hi' } } }), own({ id: 'live', ...on, found: true, live: true, proposals: { 'mum:ioana': { state: 'yes', text: 'Hi' } } }),
 ].map(load));

@@ -165,18 +165,18 @@
       "When does it come out?",
       "Can I save this song somewhere?"
     ],
-    "festival": [
+    "event": [
       "When is this?",
-      "Where do I get a pass?",
+      "Where do I buy a ticket?",
       "How do you get there?",
       "Is it 18 plus?",
-      "Which festival is this?",
-      "How much is a pass?",
-      "Are there day passes?",
-      "Is there camping?",
-      "Who is playing?",
+      "Which event is this?",
+      "How much is a ticket?",
+      "Are there day tickets?",
+      "Is there parking?",
+      "Who is on the line-up?",
       "Which airport is closest?",
-      "Is there still time to get a pass?",
+      "Is there still time to get a ticket?",
       "Can I come for one day?"
     ],
     "product": [
@@ -223,7 +223,7 @@
       ],
       "asking": {
         "song": {"text": "¿Cómo se llama la canción?", "english": "What's the song called?"},
-        "festival": {"text": "¿Cuándo es y cómo se llega?", "english": "When is it and how do you get there?"},
+        "event": {"text": "¿Cuándo es y cómo se llega?", "english": "When is it and how do you get there?"},
         "product": {"text": "¿Dónde se compra?", "english": "Where can you buy it?"},
         "other": {"text": "¿Dónde se puede ver?", "english": "Where can you see it?"}
       }
@@ -249,7 +249,7 @@
       ],
       "asking": {
         "song": {"text": "Cum se cheamă piesa?", "english": "What's the song called?"},
-        "festival": {"text": "Când e și cum ajung?", "english": "When is it and how do I get there?"},
+        "event": {"text": "Când e și cum ajung?", "english": "When is it and how do I get there?"},
         "product": {"text": "De unde se cumpără?", "english": "Where can you buy it?"},
         "other": {"text": "Unde se poate vedea?", "english": "Where can you see it?"}
       }
@@ -266,7 +266,7 @@
       ],
       "asking": {
         "song": {"text": "Come si chiama la canzone?", "english": "What's the song called?"},
-        "festival": {"text": "Quando è e come ci si arriva?", "english": "When is it and how do you get there?"},
+        "event": {"text": "Quando è e come ci si arriva?", "english": "When is it and how do you get there?"},
         "product": {"text": "Dove si compra?", "english": "Where can you buy it?"},
         "other": {"text": "Dove si può vedere?", "english": "Where can you see it?"}
       }

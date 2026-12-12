@@ -59,12 +59,12 @@ test('the search always finds eight, the closest three first', async () => {
 test('every creator films known trends and has three facts', () => { for (const w of everyone) { assert.ok(w.makes.every(trendOf)); assert.equal(factsOf(w, w.makes[0]).length, 3); } });
 test('a proposal only says what the test showed', async () => { const c = await load(own({ rounds: [done(['mum'])] })), v = winners(c)[0], text = proposalText(c, v, everyone[0], 'Romania and Spain'); assert.ok(text.includes(`${v.good} of ${v.list.length}`) && text.includes("it's an ad") && !text.includes('—') && text.length < 1100); });
 test('the examples are in the agreed order and make sense', () => {
-  assert.deepEqual(examples.map((c) => c.title), ['Beach, Please! 2027', 'NIBIRU 2027', 'Morenito', 'Teambuilding 2']); assert.deepEqual(examples.map((c) => stage(c).at), [2, 1, 4, 5]);
+  assert.deepEqual(examples.map((c) => c.title), ['Beach, Please! 2027', 'NIBIRU 2027', 'Morenito', 'Teambuilding 2']); assert.deepEqual(examples.map((c) => stage(c).at), [2, 1, 4, 5]); assert.deepEqual(examples.map((c) => BRANDS[c.brand]), ['Event', 'Brand', 'Song', 'Brand']);
   const beach = tested(examples[0]); assert.ok(beach.some((v) => v.passed) && beach.some((v) => !v.passed));
   for (const c of examples) for (const key of Object.keys(c.proposals)) { const [v, w] = key.split(':'), who = everyone.find((x) => x.id === w); assert.ok(winners(c).some((x) => x.id === v), `${c.id} ${v}`); assert.ok(who.makes.includes(v) && c.countries.includes(who.country), key); }
 });
 test('old examples are replaced, deleted ones stay deleted, and own campaigns are never touched', () => {
   const mine = own({ id: 'own-9' }), was = { ...examples[2], id: 'gone' };
   assert.equal(renewed([mine, ...examples], examples), null); assert.equal(renewed([mine, examples[0]], examples), null); assert.equal(renewed([mine], examples), null);
-  assert.deepEqual(renewed([was, mine], examples), [mine, ...examples]); assert.deepEqual(renewed([mine, { ...examples[0], art: '/old.jpg' }], examples), [mine, ...examples]);
+  assert.deepEqual(renewed([was, mine], examples), [mine, ...examples]); assert.deepEqual(renewed([mine, { ...examples[0], art: '/old.jpg' }, examples[2]], examples), [mine, examples[0], examples[2]]); assert.deepEqual(renewed([{ ...examples[1], brand: 'event' }], examples), [examples[1]]);
 });

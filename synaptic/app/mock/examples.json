@@ -3,7 +3,7 @@
   "campaigns": [
     {
       "id": "beach-please",
-      "brand": "festival",
+      "brand": "event",
       "title": "Beach, Please! 2027",
       "by": "7 to 11 July, Costinești",
       "art": "/media/art/beach-please.jpg",
@@ -14,7 +14,7 @@
     },
     {
       "id": "nibiru",
-      "brand": "festival",
+      "brand": "other",
       "title": "NIBIRU 2027",
       "by": "24 June to 5 September, Costinești",
       "art": "/media/art/nibiru.jpg",

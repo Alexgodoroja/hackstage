@@ -10,12 +10,12 @@ try { state = { ...FIRST, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { 
 try {
   const was = JSON.parse(localStorage.getItem(OLD));
   if (was) {
-    const mine = was.projects.filter((p) => !p.example).map((p) => blank({ id: p.id, brand: p.kind === 'song' || p.kind === 'festival' ? p.kind : 'other', title: p.title, by: p.by, art: p.art, still: p.still, countries: p.countries, song: p.song, track: p.track, uploads: p.videos ?? [], clips: p.clips ?? [] }));
+    const mine = was.projects.filter((p) => !p.example).map((p) => blank({ id: p.id, brand: { song: 'song', festival: 'event' }[p.kind] ?? 'other', title: p.title, by: p.by, art: p.art, still: p.still, countries: p.countries, song: p.song, track: p.track, uploads: p.videos ?? [], clips: p.clips ?? [] }));
     state = { ...state, campaigns: [...mine, ...state.campaigns], started: state.started || mine.length > 0, countries: was.countries ?? [], account: was.account ?? state.account }; localStorage.setItem(KEY, JSON.stringify(state)); localStorage.removeItem(OLD);
   }
 } catch { /* nothing to bring along */ }
-// Songs used to be a separate kind of campaign. Now they are brands like any other.
-state = { ...state, campaigns: state.campaigns.map(({ kind, ...c }) => (kind === 'song' ? { ...c, brand: 'song' } : c)) };
+// Songs used to be a separate kind of campaign, and events were called festivals.
+state = { ...state, campaigns: state.campaigns.map(({ kind, ...c }) => ({ ...c, brand: kind === 'song' ? 'song' : c.brand === 'festival' ? 'event' : c.brand })) };
 const subs = new Set();
 const dress = () => { document.documentElement.dataset.look = state.look; document.querySelector('meta[name=theme-color]').content = state.look === 'dark' ? '#142522' : '#F5F3EE'; }; dress();
 // null starts over.

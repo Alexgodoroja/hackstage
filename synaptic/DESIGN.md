@@ -8,7 +8,7 @@ Opening a campaign shows all six steps as one list. Finished steps show their an
 
 | Step | Question on screen | The one decision |
 | --- | --- | --- |
-| Intake | What are we promoting? | A song, a festival, a product or something else, and where |
+| Intake | What are we promoting? | A song, an event, a product or another brand, and where |
 | Test | Which trends should we test? | Up to four trends |
 | Evaluation | What did people think? | None, unless nothing worked: then other trends |
 | Ready | What did we learn? | Go on to creators |
@@ -89,7 +89,7 @@ Each type of campaign has one badge: an icon, the word, and its own fill.
 | Type | Icon | Fill |
 | --- | --- | --- |
 | Song | Notes | Deep Ink |
-| Festival | Tent | Muted Sage |
+| Event | Confetti | Muted Sage |
 | Product | Box | Soft Border |
 | Brand, for anything else | Star | None, only an outline |
 

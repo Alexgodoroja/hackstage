@@ -78,7 +78,7 @@ export function campaign(s, id) {
   const c = find(s, id); if (!c) return closed();
   const st = stage(c), r = c.rounds.at(-1), all = tested(c), good = all.filter((v) => v.passed), yes = unique(asked(c, 'yes').map((x) => x.who)), base = `/c/${id}`, like = themesOf(good.flatMap((v) => v.list), 1).find((t) => t.id !== 'find'), used = unique(c.rounds.flatMap((x) => x.trends)), rounds = c.rounds.filter((x) => x.posted).length;
   const done = [
-    () => [`A ${BRANDS[c.brand].toLowerCase()}`, `For ${list(c.countries.map(inCountry))}.`],
+    () => [`${c.brand === 'event' ? 'An' : 'A'} ${BRANDS[c.brand].toLowerCase()}`, `For ${list(c.countries.map(inCountry))}.`],
     () => [plural(used.length, 'video'), `${list(used.map((t) => trendOf(t).name))}.`, `${base}/videos`],
     () => [`${good.length} of ${all.length} videos worked`, rounds > 1 ? `After ${rounds} rounds.` : 'In one round.', `${base}/results`],
     () => [like?.title ?? 'It works', `${plural(good.length, 'video')} ready.`, `${base}/ready`],
