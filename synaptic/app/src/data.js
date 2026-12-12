@@ -1,7 +1,7 @@
 // The only place where the screens get data or ask for something. It calls /api, the server asks the
 // right adapter, and what comes back is kept in shared/catalog.js, where the screens read it.
 import { useEffect, useRef, useState } from 'react';
-import { blank, renewed, tested } from '../shared/campaign.js';
+import { blank, renewed, tested, winners } from '../shared/campaign.js';
 import { allTrends, commentsOf, creatorOf, creatorsIn, insightOf, keep, testOf, trendOf } from '../shared/catalog.js';
 import { placesOf } from '../shared/pages.js';
 import { get, set } from './state.js';
@@ -22,7 +22,22 @@ const some = (what, ids, put) => ({ name: `${what} ${ids}`, load: async () => pu
 let examples = [];
 const basics = { name: 'basics', load: async () => {
   const [sources, library, trends, example] = await Promise.all(['sources', 'library', 'trends', 'examples'].map((x) => ask(x)));
+  if (sources.creators === 'mock') {
+    const load = name => fetch('/media/wall/' + name + '.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []);
+    const [list, posts] = await Promise.all(['profiles','social'].map(load));
+    if (Array.isArray(list) && Array.isArray(posts) && posts.length) keep.directory(list, posts);
+  }
   keep.sources(sources); keep.library(library); keep.today(example.today); keep.trends(trends); examples = example.campaigns.map(blank);
+  // Invalidate only pre-venue preview files. Keep user edits and posted rounds intact.
+  if (library.scenes.some(x => x.id === 'nibiru-dusk')) {
+    const campaigns = get().campaigns.map(c => {
+      if (c.id !== 'nibiru') return c;
+      return {...c, rounds:c.rounds.map(r => r.posted ? r : {...r, videos:Object.fromEntries(
+        Object.entries(r.videos).map(([id,v]) => [id, v.clip && (!v.footage || v.footage.startsWith('nibiru-')) && !v.words && !v.nibiruEdit ? {...v,clip:null} : v])
+      )})};
+    });
+    set({campaigns});
+  }
   const now = renewed(get().campaigns, examples); if (now) set({ campaigns: now });
   if (!get().started) set({ started: true, campaigns: [...get().campaigns, ...examples] }); // the first time the app opens
 } };
@@ -69,3 +84,7 @@ export function useAct() {
 
 export const loadResults = (c, n) => results(c, n).load();
 export async function getExamples() { const left = missing(examples); if (left.length) await Promise.allSettled(left.map((x) => x.load())); return examples; }
+
+import { campaignBeats as beatsOf } from '../shared/catalog.js';
+export const campaignBeats = (c,id) => beatsOf(c,id,winners(c).map(v => v.id));
+export { directory, profile, referencesFor } from '../shared/catalog.js';

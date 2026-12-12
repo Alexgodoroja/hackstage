@@ -12,7 +12,7 @@ import { WorldMap } from './Map.jsx';
 
 const ICON = { growing: TrendUp, top: ArrowLineUp, fading: TrendDown };
 export const TrendState = ({ t }) => { const Icon = ICON[t.state]; return <span className={`state ${t.state}`}><Icon weight="bold" aria-hidden="true" />{STATES[t.state]}</span>; };
-const Likes = ({ t }) => <span className="likes"><Smiley weight="fill" aria-hidden="true" />{t.feel.good}% like it</span>;
+const Likes = ({ t }) => t.evidence ? <span className="likes">{t.evidence}</span> : <span className="likes"><Smiley weight="fill" aria-hidden="true" />{t.feel.good}% like it</span>;
 
 // One row of filters: the countries, and a button for the rest.
 function Filters({ ids, on, onPick, more, onMore }) {
@@ -30,10 +30,10 @@ function TrendSheet({ t, ids, example, onClose, footer }) {
     <Sheet title={t.name} onClose={onClose} footer={footer}>
       <div className="frame"><video src={f.video} poster={f.still} muted loop playsInline autoPlay aria-label={`Example of ${t.name}`} /></div>
       <p className="lead">{t.what}</p>
-      <dl><div><dt>Now</dt><dd>{STATES[t.state]}<small>{t.state === 'fading' ? `Probably over in ${t.left} days` : `About ${t.left} days left`}</small></dd></div><div><dt>Where</dt><dd>{t.site}<small>{t.person ? 'Someone has to be on camera' : 'Nobody has to be on camera'}</small></dd></div></dl>
+      {t.evidence ? <p className="note">{t.evidence} · {t.site} concept</p> : <><dl><div><dt>Now</dt><dd>{STATES[t.state]}<small>{t.state === 'fading' ? `Probably over in ${t.left} days` : `About ${t.left} days left`}</small></dd></div><div><dt>Where</dt><dd>{t.site}<small>{t.person ? 'Someone has to be on camera' : 'Nobody has to be on camera'}</small></dd></div></dl>
       <h3>How people feel about it</h3><div className="feel">{Object.keys(MOOD).map((m) => <div key={m}><span>{MOOD[m]}</span><i><em className={`is-${m}`} style={{ width: `${t.feel[m]}%` }} /></i><b>{t.feel[m]}%</b></div>)}</div>
       {here.length > 0 && <><h3>Strong in</h3><WorldMap places={here.map((id) => ({ id, hot: true }))} height={200} label={list(here.map(country))} /></>}
-      <p className="note">{more > 0 && `Also strong in ${plural(more, `${here.length ? 'other ' : ''}country`, `${here.length ? 'other ' : ''}countries`)}. `}{t.read ? `Read from ${t.site} on ${new Date(`${t.read}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. The days left are our estimate.` : example && 'Example data.'}</p>
+      <p className="note">{more > 0 && `Also strong in ${plural(more, `${here.length ? 'other ' : ''}country`, `${here.length ? 'other ' : ''}countries`)}. `}{t.read ? `Read from ${t.site} on ${new Date(`${t.read}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. The days left are our estimate.` : example && 'Example data.'}</p></>}
     </Sheet>
   );
 }
@@ -69,7 +69,7 @@ export function Choose({ id }) {
     <Page up={`/c/${id}`} step={2} title="Which trends should we test?" sub={n > 1 ? `Round ${n}. Choose different ones this time.` : 'Choose up to four. We make a video for each.'}
       dock={picked.length ? <button type="button" className="main step" onClick={make}>Make {plural(picked.length, 'video')}</button> : <button type="button" className="main" disabled={!suggested.length} onClick={() => setPicked(suggested)}>Choose {suggested.length || 3} for me</button>}>
       <Filters ids={countries.length > 1 ? countries : []} on={on} onPick={setOn} more={more} onMore={setMore} />
-      <Social market={on} countries={countries} site={more.site} />
+      {!found.some(t => t.evidence) && <Social market={on} countries={countries} site={more.site} />}
       {found.length ? <ul className="posters">{found.map((t) => { const old = t.tested, is = picked.includes(t.id); return (
         <li key={t.id}><button type="button" className="poster" aria-pressed={is} disabled={old || (!is && picked.length >= MAX)} onClick={() => toggle(t.id)}><img src={t.media.still} alt="" /><span><strong>{t.name}</strong>{old ? <small>Already tested</small> : <><Likes t={t} />{t.match ? <span className="state match"><Check weight="bold" aria-hidden="true" />Good match</span> : <TrendState t={t} />}</>}</span>{is && <i className="tick"><Check weight="bold" /></i>}</button>
           <button type="button" className="round info" onClick={() => setOpen(t)} aria-label={`About ${t.name}`}><Info weight="bold" /></button></li>); })}</ul> : <p className="empty">No trend matches these filters.</p>}

@@ -1,3 +1,5 @@
+import { referencesFor } from './data.js';
+import { Social } from './Social.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle, CircleNotch, DownloadSimple, Play, Plus, Stop } from '@phosphor-icons/react';
 import { video, videos } from '../shared/pages.js';
@@ -10,7 +12,8 @@ import { Pick } from './New.jsx';
 
 // Step two, second half: the videos are made one by one, then you check them.
 export function Videos({ id }) {
-  const d = videos(useStore(), id), [error, setError] = useState(null), [turn, setTurn] = useState(0), [act, sending] = useAct();
+  const state = useStore(), brand = state.campaigns.find(c => c.id === id)?.brand;
+  const d = videos(state, id), [error, setError] = useState(null), [turn, setTurn] = useState(0), [act, sending] = useAct();
   useEffect(() => {
     if (d.missing || d.posted) return undefined; let on = true; setError(null);
     makeVideos(id, () => on).catch((e) => on && setError(e.message)); return () => { on = false; };
@@ -25,7 +28,9 @@ export function Videos({ id }) {
     </Page>
   );
   return (
-    <Page up={d.posted ? `/c/${id}` : `/c/${id}/trends`} step={2} title={d.posted ? 'The videos we tested' : 'Check your videos'} sub={d.posted ? null : 'Tap one to watch it or change the words.'} dock={d.posted ? null : <><p>They go on our test accounts in {at}, marked as made with AI.</p>{sending.problem && <p className="problem" role="alert">{sending.problem}</p>}<button type="button" className="main step" disabled={sending.busy} onClick={test}>Test {plural(n, 'video')}</button></>}>
+    <Page className="video-review" up={d.posted ? `/c/${id}` : `/c/${id}/trends`} step={2} title={d.posted ? 'The videos we tested' : 'Check your videos'} sub={d.posted ? null : 'Tap one to watch it or change the words.'} dock={d.posted ? null : <><p>They go on our test accounts in {at}, marked as made with AI.</p>{sending.problem && <p className="problem" role="alert">{sending.problem}</p>}<button type="button" className="main step" disabled={sending.busy} onClick={test}>Test {plural(n, 'video')}</button></>}>
+      <Social heading="Creative references" countries={d.countries} brand={brand} reviewed={referencesFor(state.campaigns.find(c => c.id === id))} />
+      <h2 className="section">Campaign videos</h2>
       <ul className="posters">{d.videos.map((v) => <li key={v.id}><button type="button" className="poster play" onClick={() => go(`/c/${id}/video/${v.id}`)}><img src={v.media.still} alt="" /><em>{v.shots[0].words}</em><span><strong>{v.name}</strong></span><i><Play weight="fill" /></i></button></li>)}</ul>
     </Page>
   );
