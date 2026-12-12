@@ -1,3 +1,4 @@
+import { Social } from './Social.jsx';
 import { useState } from 'react';
 import { ArrowLineUp, Check, Info, SlidersHorizontal, Smiley, TrendDown, TrendUp } from '@phosphor-icons/react';
 import { MOOD, SITES, STATES } from '../shared/labels.js';
@@ -40,7 +41,9 @@ function TrendSheet({ t, ids, example, onClose, footer }) {
 export function Trends() {
   const [at, setAt] = useParam('in'), [more, setMore] = useState(NONE), [open, setOpen] = useState(null), { places: ids, country: on, trends: found, waiting, example } = trends(useStore(), { country: at, ...more });
   return (
-    <Page className="home" title="Trends right now" sub={on ? `Strong in ${country(on)}.` : 'What people in your countries are making.'}>
+    <Page className="home" title="Trends right now" sub="Explore posts and pick a format to test.">
+      <Social grid />
+      <h2 className="section">Campaign templates</h2>
       <Filters ids={ids} on={on} onPick={setAt} more={more} onMore={setMore} />
       {found.length ? <ul className="posters">{found.map((t) => <li key={t.id}><button type="button" className="poster" onClick={() => setOpen(t)}><img src={t.media.still} alt="" /><span><strong>{t.name}</strong><Likes t={t} /><TrendState t={t} /></span></button></li>)}</ul> : <p className="empty">No trend matches these filters.</p>}
       {open && <TrendSheet t={open} ids={ids} example={example} onClose={() => setOpen(null)} footer={<button type="button" className="main step" onClick={() => go(waiting ? `/c/${waiting.id}/trends?with=${open.id}` : '/new')}>{waiting ? `Test it for ${waiting.title}` : 'Start a campaign'}</button>} />}
@@ -60,6 +63,7 @@ export function Choose({ id }) {
     <Page up={`/c/${id}`} step={2} title="Which trends should we test?" sub={n > 1 ? `Round ${n}. Choose different ones this time.` : 'Choose up to four. We make a video for each.'}
       dock={picked.length ? <button type="button" className="main step" onClick={make}>Make {plural(picked.length, 'video')}</button> : <button type="button" className="main" disabled={!suggested.length} onClick={() => setPicked(suggested)}>Choose {suggested.length || 3} for me</button>}>
       <Filters ids={countries.length > 1 ? countries : []} on={on} onPick={setOn} more={more} onMore={setMore} />
+      <Social market={on} countries={countries} site={more.site} />
       {found.length ? <ul className="posters">{found.map((t) => { const old = t.tested, is = picked.includes(t.id); return (
         <li key={t.id}><button type="button" className="poster" aria-pressed={is} disabled={old || (!is && picked.length >= MAX)} onClick={() => toggle(t.id)}><img src={t.media.still} alt="" /><span><strong>{t.name}</strong>{old ? <small>Already tested</small> : <><Likes t={t} />{t.match ? <span className="state match"><Check weight="bold" aria-hidden="true" />Good match</span> : <TrendState t={t} />}</>}</span>{is && <i className="tick"><Check weight="bold" /></i>}</button>
           <button type="button" className="round info" onClick={() => setOpen(t)} aria-label={`About ${t.name}`}><Info weight="bold" /></button></li>); })}</ul> : <p className="empty">No trend matches these filters.</p>}

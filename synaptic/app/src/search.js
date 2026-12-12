@@ -26,7 +26,8 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
   const tw = (ms, fn, ease = (t) => t) => ok(new Promise((r) => { const t0 = performance.now(); (function f() { if (!live) return r(); const t = fast ? 1 : Math.min(1, (performance.now() - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(f) : r(); })(); }));
   const an = (el, kf, ms, o = {}) => el.animate(kf, { duration: ms, fill: 'both', easing: EASE, ...o, ...(fast && { duration: 0, delay: 0 }) }).finished.catch(() => {});
   const tick = (...a) => fast || blip(...a);
-  const av = (x) => `<i class="av tone${x.tone}${x.ring ? ' ring' : ''}"><i class="ck">${CHECK}</i></i>`;
+  const metric = wall[0].video ? 'comments / 1K views' : 'shares / 1K views';
+  const av = (x) => `<i class="av tone${x.tone}${x.ring ? ' ring' : ''}">${x.avatar ? `<img src="${x.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : ''}<i class="ck">${CHECK}</i></i>`;
 
   S.innerHTML = `<div class="scan"><div class="col">${rows.map((r, i) => `<div class="row" style="--i:${i}">${av(r)}<span><b>@${r.handle}</b><small>${r.line}</small></span><em>${r.fans}</em></div>`).join('')}</div></div>
  <div class="layer"></div>
@@ -82,13 +83,13 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     await W(660 + 7 * 35 + 140); scan.remove(); dock.remove(); await ok(Promise.race([pictures, W(3000)])); // a slow connection gets a moment more
 
     // 3. twelve of their clips fill a wall; each is read in turn, with the reasoning written under it
-    status('Watching their clips', '12 clips'); bar(0.55);
+    status(wall[0].video ? 'Comparing TikTok posts' : 'Watching their clips', '12 clips'); bar(0.55);
     const at = (s) => `translate(${12 + (s % 6) * 62}px,${120 + Math.floor(s / 6) * 93}px) scale(${56 / 106})`;
     const cards = wall.map((c, s) => { const el = add(`<div class="card-in" style="transform:${at(s)}"><img src="${c.picture}" alt="">${c.views ? `<em class="vw">${c.views} views</em>` : ''}<b class="rt">${c.rate.toFixed(1)}</b><i class="ok">${CHECK}</i></div>`);
       an(el, { opacity: [0, 1], translate: ['0 14px', '0 0'] }, 400, { delay: s * 40 }); return el; });
     await W(11 * 40 + 400 + 150);
     status('Reading the numbers'); bar(0.8, 4);
-    const think = add('<div class="focus"><img alt=""><b></b><small>shares / 1K views</small><p></p><em></em></div>'), [fi, fb, , fp, fv] = think.children;
+    const think = add(`<div class="focus"><img alt=""><b></b><small>${metric}</small><p></p><em></em></div>`), [fi, fb, , fp, fv] = think.children;
     rise(think);
     for (const [s, c] of wall.entries()) {
       const el = cards[s]; el.classList.add('at'); an(el.querySelector('.rt'), { opacity: [0, 1], transform: ['translateY(8px) scale(.8)', 'none'] }, 260);
@@ -101,7 +102,7 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     await W(450);
 
     // 4. the three kept grow and play; their numbers count up, each with the reason it was kept
-    status('Working out why they work', '3 clips kept'); bar(0.9);
+    status(wall[0].video ? 'Most comments per 1K views' : 'Working out why they work', '3 clips kept'); bar(0.9);
     an(think, { opacity: [1, 0], transform: ['none', 'translateY(8px)'] }, 220, { easing: 'ease-in' });
     const kept = wall.flatMap((c, s) => (c.views ? [s] : []));
     wall.forEach((c, s) => c.views || an(cards[s], { opacity: [0.3, 0], translate: ['0 0', '0 10px'] }, 300, { easing: 'ease-out' }));
@@ -110,11 +111,19 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
       an(el.querySelector('.rt'), { opacity: [1, 0] }, 200, { delay: j * 60 });
       an(el.querySelector('.vw'), { opacity: [0, 1] }, 300, { delay: j * 60 + 440 });
     });
+    if (!quick && wall[0].video) for (const s of kept) {
+      const v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true;
+      v.src = wall[s].video;
+      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+      cards[s].querySelector('img').after(v);
+      v.play().catch(() => v.remove());
+    }
     const playing = film?.play().then(() => true, () => false);
     await W(720 + 120 + 100); think.remove();
     playing?.then((on) => { if (on && live) { film.classList.add('on'); kept.forEach((k) => cards[k].classList.add('live')); } }); // if it can't play, the pictures stay
     await ok(Promise.all(kept.map(async (s, j) => {
-      const el = add(`<div class="stat" style="left:${BX[j]}px"><b>0.0</b><small>shares / 1K views</small><i><u></u></i></div>`), b = el.firstElementChild, u = el.querySelector('u');
+      const el = add(`<div class="stat" style="left:${BX[j]}px"><b>0.0</b><small>${metric}</small><i><u></u></i></div>`), b = el.firstElementChild, u = el.querySelector('u');
       an(el, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, 360, { delay: j * 120 });
       await W(j * 120); await tw(800, (p) => { b.textContent = (wall[s].rate * p).toFixed(1); u.style.transform = `scaleX(${(p * wall[s].rate) / wall[kept[0]].rate})`; }, outCubic);
     })));

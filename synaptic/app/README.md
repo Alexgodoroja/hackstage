@@ -58,3 +58,18 @@ The comments and the results are put together from fixed lists, so the same camp
 ## Built with
 
 React, Vite, d3-geo, Ajv, `@napi-rs/canvas`, Phosphor icons, the Schibsted Grotesk typeface, Natural Earth map shapes and ffmpeg. The code, the drawn scenes and the mock data were made with the help of AI.
+
+## Optional social previews
+
+Trends and Creators can show a small local collection of public posts. From
+`synaptic/app`, unpack the private preview bundle with `unzip synaptic-social.zip`.
+It places `social.json`, thumbnails, avatars and short videos in `media/wall/`.
+Refresh the page to load it. Keep the bundle outside Git. Only use it on a
+trusted network since the app serves files under `media/` without a login.
+
+With no collection, the example profiles, trend templates and original
+creator search remain available. With the collection, Shuffle picks a new
+sample within the selected market. Formats are editorial groups. The search
+compares comments per 1,000 views across 12 TikTok posts, prioritizing the
+campaign markets and filling spare slots from other markets. Proposals and
+campaign results still use simulated data.

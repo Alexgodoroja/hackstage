@@ -1,3 +1,4 @@
+import { Social } from './Social.jsx';
 import { useState } from 'react';
 import { CaretRight, Check, CheckCircle, Clock, Question, XCircle } from '@phosphor-icons/react';
 import { creators, live, proposals } from '../shared/pages.js';
@@ -62,7 +63,8 @@ export function Creators() {
     <Page className="home" title="Creators" sub={next.length ? `${list(next.map((c) => c.title))} ${next.length === 1 ? 'needs' : 'need'} creators.` : null}>
       {next.map((c) => <button type="button" key={c.id} className="main step" onClick={() => go(c.to)}>{c.next} for {c.title}</button>)}
       {mine.length > 0 && <section><h2 className="section first">In your campaigns</h2><ul className="stack">{mine.map((c) => <li key={c.id}><button type="button" className="line" onClick={() => go(c.to)}><img src={c.art} alt="" /><span><b>{c.title}</b>{Object.entries(c.answers).filter(([, n]) => n).map(([k, n]) => <Answer key={k} state={k} n={n} />)}</span><CaretRight weight="bold" /></button></li>)}</ul></section>}
-      <section><h2 className="section">Find someone</h2>{ids.length > 1 && <div className="filter flush" role="group" aria-label="Show only">{[null, ...ids].map((x) => <button type="button" key={x ?? 'all'} aria-pressed={on === x} onClick={() => { setPlace(x); setMax(8); }}>{x ? country(x) : 'All'}</button>)}</div>}
+      <Social profiles grid />
+      <section><h2 className="section">Example profiles</h2>{ids.length > 1 && <div className="filter flush" role="group" aria-label="Show only">{[null, ...ids].map((x) => <button type="button" key={x ?? 'all'} aria-pressed={on === x} onClick={() => { setPlace(x); setMax(8); }}>{x ? country(x) : 'All'}</button>)}</div>}
         <ul className="people card gap">{all.slice(0, max).map((x) => <li key={x.who.id}><Creator who={x.who} onClick={() => setOpen(x)} /></li>)}</ul></section>
       {all.length > max && <button type="button" className="second wide" onClick={() => setMax(max + 8)}>Show more</button>}
       {example && <p className="note">Example creators. Synaptic has not contacted anyone.</p>}

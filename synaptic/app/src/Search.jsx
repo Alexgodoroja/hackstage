@@ -1,3 +1,4 @@
+import { library, references } from './social.js';
 import { useEffect, useRef, useState } from 'react';
 import { search } from '../shared/pages.js';
 import { foundCreators, scanCreators } from './actions.js';
@@ -15,7 +16,7 @@ export function Search({ id }) {
     // Almost the right size counts as the right size, so text stays sharp.
     const fit = () => { const a = box.current, fits = Math.min(a.clientWidth / 390, a.clientHeight / 760), s = Math.abs(fits - 1) < 0.03 && fits >= 1 ? 1 : fits; stage.current.style.transform = `translate(${(a.clientWidth - 390 * s) / 2}px, 0) scale(${s})`; const h = Math.round(a.clientHeight / s); stage.current.style.setProperty('--h', `${h}px`); return h; };
     wake(); fit();
-    scanCreators(d.countries, picks, ROWS, SLOTS).then(({ total, rows }) => { if (here) show.current = play(stage.current, { height: fit(), title, art, rows, picks, total, film, wall: clips, brief, example, to: picks.slice(0, d.closest), button: 'Choose who to ask', quick: matchMedia('(prefers-reduced-motion: reduce)').matches }); }).catch((e) => here && setProblem(e.message));
+    Promise.all([scanCreators(d.countries, picks, ROWS, SLOTS), library()]).then(([{ total, rows }, items]) => { if (here) show.current = play(stage.current, { height: fit(), title, art, picks, total, film, wall: clips, ...references(items, d.countries, rows, SLOTS), brief, example, to: picks.slice(0, d.closest), button: 'Choose who to ask', quick: matchMedia('(prefers-reduced-motion: reduce)').matches }); }).catch((e) => here && setProblem(e.message));
     const ro = new ResizeObserver(fit); ro.observe(box.current);
     return () => { here = false; ro.disconnect(); show.current?.stop(); show.current = null; };
   }, [id, ready, problem]);
