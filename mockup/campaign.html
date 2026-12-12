@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campaigns</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#111;--mut:#6e6e73;--line:#e5e5ea;--fill:#f2f2f7;--blue:#007aff;--ease:cubic-bezier(.23,1,.32,1);--sheet:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#fff;color:var(--ink);font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.app{max-width:430px;height:100%;margin:0 auto;position:relative;overflow:hidden;background:#000}
+@media(min-width:500px){body{background:var(--fill)}}
+.scr{position:absolute;inset:0;overflow-y:auto;background:#fff;transition:transform .32s var(--ease),border-radius .32s var(--ease)}
+
+/* home */
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.4px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transition:transform .16s ease-out}
+.plus svg{width:18px;height:18px;stroke:#fff;stroke-width:2.4;stroke-linecap:round;fill:none}
+.plus:active,.camp:active,.ev:active,.cta:active,.go:active{transform:scale(.97)}
+.camp{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;text-align:left;transition:transform .16s ease-out}
+.camp img,.camp .ic{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;font-size:17px}
+.camp span{flex:1;min-width:0}
+.camp b{display:block;font-weight:600;letter-spacing:-.2px}
+.camp small{font-size:13px;color:var(--mut)}
+.camp em{font-style:normal;font-size:13px;color:var(--blue)}
+.ic{display:grid;place-items:center;color:#fff;font-weight:700;font-style:normal;background:linear-gradient(135deg,hsl(var(--h) 90% 60%),hsl(calc(var(--h) + 50) 90% 46%))}
+
+/* sheet */
+.dim{position:absolute;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .35s;z-index:2}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:3;background:#fff;border-radius:18px 18px 0 0;padding:8px 0 calc(20px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .5s var(--sheet)}
+.sheet::before{content:'';display:block;width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 14px}
+.sheet h2{font-size:22px;font-weight:700;letter-spacing:-.3px;padding:0 16px}
+.sheet p{font-size:15px;color:var(--mut);padding:2px 16px 10px}
+.app.s .sheet{transform:none}
+.app.s .dim{opacity:1;pointer-events:auto}
+.app.s #home{transform:scale(.93) translateY(10px);border-radius:16px}
+.ev{display:flex;align-items:center;gap:12px;width:100%;padding:9px 16px;text-align:left;transition:transform .16s ease-out}
+.ev .ic{width:44px;height:44px;border-radius:11px;font-size:14px;flex:none}
+.ev span{flex:1;min-width:0}
+.ev b{display:block;font-weight:600;letter-spacing:-.2px}
+.ev small{font-size:13px;color:var(--mut)}
+.rad{width:24px;height:24px;border-radius:50%;border:1.5px solid #c7c7cc;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.rad svg,.ck svg,.ok svg{width:12px;height:12px;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.rad svg{transform:scale(.3);opacity:0;transition:transform .3s var(--pop),opacity .15s}
+.ev.on .rad{background:var(--blue);border-color:var(--blue)}
+.ev.on .rad svg{transform:none;opacity:1}
+.cta{display:block;width:calc(100% - 32px);margin:12px 16px 0;height:50px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;transition:transform .16s ease-out,opacity .2s}
+.cta:disabled{opacity:.35}
+
+/* the run: a 390 x 760 stage scaled to the phone */
+#run{overflow:hidden;transform:translateX(100%);z-index:4}
+.app.r #run{transform:none}
+.app.r #home{transform:translateX(-25%)}
+.stage{position:absolute;left:0;top:0;width:390px;height:760px;transform-origin:0 0}
+.stage>*,.layer>*{position:absolute}
+.layer{left:0;top:0;width:390px;height:760px}
+.hd{left:0;top:0;width:390px;height:56px;z-index:2}
+.bk{position:absolute;left:4px;top:8px;width:36px;height:40px;display:grid;place-items:center}
+.bk svg{width:12px;height:20px;stroke:var(--blue);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hd .ic{position:absolute;left:42px;top:12px;width:32px;height:32px;border-radius:9px;font-size:11px}
+.hd b{position:absolute;left:84px;top:9px;font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap}
+.st{position:absolute;left:84px;top:29px;font-size:13px;color:var(--mut);white-space:nowrap;display:flex;gap:6px}
+.st em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.shim{background:linear-gradient(90deg,var(--mut) 30%,#d1d1d6 50%,var(--mut) 70%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 1.5s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.bar{position:absolute;left:0;bottom:0;width:390px;height:2px;background:var(--line);transition:opacity .5s}
+.bar i{position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;transform:scaleX(0);transition:transform 1s var(--ease)}
+
+/* 1-2: the creator list, the picks, the dock they land in */
+.scan{left:0;top:58px;width:390px;height:702px;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 10px,#000 calc(100% - 70px),#0000);mask:linear-gradient(#0000,#000 10px,#000 calc(100% - 70px),#0000)}
+.col{padding-top:2px;will-change:transform}
+.row{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;position:relative}
+.row:nth-child(-n+13){animation:rin .35s var(--ease) both;animation-delay:calc(var(--i)*22ms)}
+@keyframes rin{from{opacity:0;transform:translateY(12px)}}
+.row::before{content:'';position:absolute;inset:3px 8px;border-radius:12px;background:#007aff14;opacity:0;transition:opacity .25s}
+.row.pick::before{opacity:1}
+.row span{flex:1;min-width:0;position:relative}
+.row b{display:block;font-size:16px;font-weight:600;letter-spacing:-.2px}
+.row small{font-size:13px;color:var(--mut)}
+.row em{font-style:normal;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;position:relative}
+.av{display:block;width:40px;height:40px;border-radius:50%;flex:none;position:relative;transition:box-shadow .25s;
+ background:radial-gradient(circle at 50% 40%,#fff7 0 16%,#0000 17%),radial-gradient(ellipse 34% 26% at 50% 88%,#fff7 0 98%,#0000),radial-gradient(circle at 26% 22%,hsl(var(--h) 95% 74%),#0000 58%),radial-gradient(circle at 80% 74%,hsl(calc(var(--h) + 60) 92% 58%),#0000 62%),hsl(calc(var(--h) + 150) 72% 54%)}
+.av.ring::after{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#feda75);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 calc(100% - 1.5px));transition:opacity .2s}
+.pick .av{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--blue)}
+.chip .av,.to .av{box-shadow:0 0 0 2px #fff}
+.pick .av::after{opacity:0}
+.ck{position:absolute;right:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:var(--blue);border:2px solid #fff;display:grid;place-items:center;transform:scale(0);transition:transform .32s var(--pop)}
+.pick .ck,.chip .ck{transform:none}
+.chip{left:0;top:0;transform-origin:0 0;z-index:1}
+.dock{left:49px;top:692px;width:292px;height:52px;border-radius:26px;background:#fffffff2;border:1px solid var(--line);box-shadow:0 10px 30px #0000001f}
+
+/* 3: the clip wall and the reasoning under it */
+.card{left:0;top:0;width:106px;height:165px;border-radius:14px;overflow:hidden;background:var(--fill);transform-origin:0 0;transition:box-shadow .2s}
+.card.at,.card.kp{box-shadow:0 0 0 5px var(--blue)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card video{opacity:0;transition:opacity .4s}
+.card video.on{opacity:1}
+.card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0000,#0009)}
+.rt,.vw{position:absolute;left:10px;bottom:9px;z-index:1;color:#fff;font-style:normal;font-weight:700;opacity:0}
+.rt{font-size:26px;letter-spacing:-.5px}
+.vw{font-size:12px;font-weight:600}
+.ok{position:absolute;right:8px;top:8px;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--pop)}
+.ok svg{width:16px;height:16px}
+.card.kp .ok{transform:none}
+.focus{left:16px;top:320px;width:358px;height:236px}
+.focus>*{position:absolute;left:170px}
+.focus img{left:0;top:0;width:150px;height:236px;border-radius:16px;object-fit:cover}
+.focus b{left:167px;top:4px;font-size:54px;font-weight:700;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}
+.focus small{top:62px;font-size:12px;color:var(--mut)}
+.focus p{top:94px;width:186px;font-size:18px;font-weight:600;letter-spacing:-.3px;line-height:1.25}
+.focus em{top:200px;height:28px;padding:0 13px;border-radius:14px;font-style:normal;font-size:13px;font-weight:600;line-height:28px;background:var(--fill);color:var(--mut)}
+.focus em.k{background:var(--blue);color:#fff}
+
+/* 4-5: the numbers, the reason tags, the clip to make */
+.stat{top:293px;width:106px}
+.stat b{display:block;font-size:28px;font-weight:700;letter-spacing:-.8px;line-height:1.05;font-variant-numeric:tabular-nums}
+.stat small{display:block;font-size:11px;color:var(--mut);margin-top:1px}
+.stat i{display:block;height:3px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+.stat u{display:block;height:100%;border-radius:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.tag{top:352px;height:24px;padding:0 10px;border-radius:12px;background:#007aff1a;color:var(--blue);font-size:12px;font-weight:600;line-height:24px;white-space:nowrap;transform-origin:0 50%}
+.lbl{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.bp{left:16px;top:390px;width:358px;height:288px;border-radius:16px;background:var(--fill)}
+.pv{left:30px;top:424px;width:112px;height:174px;border-radius:12px;object-fit:cover;transform-origin:0 0;transition:opacity .5s}
+.rail{left:149px;top:428px;width:2px;height:166px;border-radius:1px;background:#d1d1d6;overflow:hidden}
+.rail i{position:absolute;inset:0;background:var(--blue);transform-origin:50% 0;transform:scaleY(0);transition:transform .5s var(--ease)}
+.beat{left:162px;width:200px;opacity:.4;transition:opacity .4s}
+.beat.on{opacity:1}
+.beat small{display:block;font-size:11px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.beat b{display:block;font-size:14px;font-weight:600;letter-spacing:-.2px;line-height:1.2}
+.to{left:30px;top:610px;width:330px;height:56px;border-top:1px solid #d1d1d6;display:flex;align-items:center}
+.to .av{width:30px;height:30px;margin-right:-8px}
+.to span{margin-left:16px;min-width:0}
+.to small{display:block;font-size:11px;color:var(--mut)}
+.to b{display:block;font-size:12px;letter-spacing:-.2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go{left:16px;top:694px;width:358px;height:46px;border-radius:12px;background:var(--blue);color:#fff;font-size:16px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="scr" id="home"></div>
+  <div class="dim" id="dim" data-close></div>
+  <div class="sheet" id="sheet"></div>
+  <div class="scr" id="run"><div class="stage" id="stage"></div></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="0" y="-3%" width="100%" height="106%"><feGaussianBlur id="mbk" stdDeviation="0 0"/></filter></svg>
+<script>
+// A mock loading sequence: every creator, username and line below is invented, and so are the wall's
+// extra clips and their numbers. The three kept clips carry the numbers index.html shows
+// (public TikTok metadata, 11 Dec 2026).
+const EVENTS=[
+ {n:'Beach, Please! 2027',d:'7–11 July · Costinești',t:'BP',h:20},
+ {n:'Nibiru Summer Opening',d:'1 May · Costinești',t:'NB',h:265},
+ {n:'Nigga Please! Festival',d:'14–16 August · Bucharest',t:'NP',h:330},
+ {n:'Stardust Nights',d:'20 September · Cluj',t:'SN',h:200}];
+const CAMPS=[
+ {n:'Beach, Please! 2027',d:'3 creators · 2 clips out',tag:'Live',img:'beachplease_7717333716225346838'},
+ {n:'Nibiru Summer Opening',d:'4 creators · scripts sent',tag:'Draft',img:'nibiru_7713662843790298390'}];
+const CREATORS=[ // the eight picked, in the order they land in the dock
+ {u:'andra.wav',s:'Dance · Bucharest',f:'412K',h:300},
+ {u:'vlad.onbeat',s:'Comedy · Cluj',f:'188K',h:205},
+ {u:'teo.exe',s:'Sketches · Iași',f:'96K',h:35},
+ {u:'bianca.mp4',s:'Street interviews · Bucharest',f:'254K',h:150},
+ {u:'rares_irl',s:'Festival vlogs · Constanța',f:'73K',h:255},
+ {u:'mara.fm',s:'DJ sets · Timișoara',f:'131K',h:100},
+ {u:'luca_2k',s:'Music · Brașov',f:'67K',h:340},
+ {u:'ilinca.raw',s:'Fashion · Bucharest',f:'309K',h:180}];
+const STOPS=[[45,[1,4,6,9]],[98,[2,3,7,10]]]; // the list stops twice: the row on top, and the rows picked there
+const WALL=[ // twelve clips, six by two; `v` marks the three kept, which have a video and a reason tag
+ {f:'wall_1',rate:4.2,why:'The offer is in the first second.'},
+ {f:'nibiru_7713662843790298390',rate:42.9,why:'One move, 14 seconds. Anyone can copy it.',v:'2.1M',tag:'Copyable move'},
+ {f:'wall_2',rate:6.8,why:'Good crowd, nothing to copy.'},
+ {f:'nibiru_7712939074910276886',rate:10.5,why:'62 seconds. Loses them at 15.'},
+ {f:'wall_3',rate:2.9,why:'Logo first, joke never.'},
+ {f:'beachplease_7717333716225346838',rate:36.2,why:'Joke first, offer last. People send it.',v:'295K',tag:'Joke first'},
+ {f:'wall_4',rate:8.1,why:'Trend audio, already old.'},
+ {f:'nibiru_7716593614641548566',rate:3.9,why:'The joke is built on the offer.'},
+ {f:'wall_5',rate:5.5,why:'Nice edit, nobody replies.'},
+ {f:'nibiru_7717735631408925974',rate:17.5,why:'Answers a comment. People pass it on.',v:'627K',tag:'Talks back'},
+ {f:'wall_6',rate:7.3,why:'Same idea as the dance, weaker.'},
+ {f:'wall_7',rate:1.8,why:'It sounds like an ad.'}];
+const BEATS=[['0–3s','Open on a move anyone can copy'],['3–10s','Land the joke before any offer'],['10–14s','Close on a reply, ticket link last']];
+const BRIEF=[0,1,3]; // the creators the brief goes to
+const TOTAL=12480,ROWH=56,SHOWN=12,BX=[18,142,266]; // BX: the lefts of the three kept cards
+const EASE='cubic-bezier(.23,1,.32,1)',POP='cubic-bezier(.34,1.56,.64,1)',BLUR=!/iP(hone|ad|od)/.test(navigator.userAgent);
+const CHECK='<svg viewBox="0 0 12 12"><path d="M2.6 6.4 5 8.7l4.4-5.3"/></svg>';
+const $=s=>document.querySelector(s);
+const an=(el,kf,ms,o={})=>el.animate(kf,{duration:ms,fill:'both',easing:EASE,...o}).finished;
+const outCubic=t=>1-(1-t)**3;
+let ac; // a short tick, and a tap on phones that vibrate, at each pick; sound starts with the Continue tap
+const blip=(f,d=.07)=>{navigator.vibrate?.(8);if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+ o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+
+function rows(){ // 110 invented accounts; the picked eight sit where the list stops
+ let s=7;const r=()=>(s=(s*1664525+1013904223)>>>0)/2**32,p=a=>a[Math.floor(r()*a.length)];
+ const A=['andrei','ioana','mihai','bianca','rares','teo','dani','alexia','luca','sara','radu','mara','tudor','ilinca','david','ema','stefan','kira','matei','irina','cezar','daria','paul','anca','robi','denisa','iulia','sebi','carla','vlad'],
+  B=['','.exe','_ro','.tv','x','_official','.wav','onthebeat','.mp4','_irl','dances','.jpg','zz','.fm','daily','_2k','.raw','.cluj','','_'],
+  C=['Dance','Comedy','Music','Lifestyle','Festival vlogs','Street interviews','DJ sets','Fashion','Sketches'],
+  D=['Bucharest','Cluj','Constanța','Iași','Timișoara','Brașov','Sofia','Budapest','London'];
+ const list=Array.from({length:110},()=>({u:p(A)+p(B),s:p(C)+' · '+p(D),f:r()<.2?(1+r()*2).toFixed(1)+'M':Math.round(8+r()*900)+'K',h:Math.round(r()*360),ring:r()<.4}));
+ let n=0;STOPS.forEach(([top,ks])=>ks.forEach(k=>{list[top+k]={...CREATORS[n],ring:n%2==0};n++}));
+ return list}
+const ROWS=rows();
+
+function home(fresh){
+ $('#home').innerHTML=`<div class="top"><h1>Campaigns</h1><button class="plus" data-new aria-label="New campaign"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg></button></div>
+ ${CAMPS.map(c=>`<button class="camp">${c.img?`<img src="media/${c.img}.jpg" alt="">`:`<i class="ic" style="--h:${c.h}">${c.t}</i>`}<span><b>${c.n}</b><small>${c.d}</small></span><em>${c.tag}</em></button>`).join('')}`;
+ if(fresh)an($('.camp'),{opacity:[0,1],transform:['translateY(-10px)','none']},500,{delay:260})}
+let chosen=-1;
+function sheet(){
+ $('#sheet').innerHTML=`<h2>New campaign</h2><p>Which event is it for?</p>
+ ${EVENTS.map((e,i)=>`<button class="ev${i===chosen?' on':''}" data-e="${i}"><i class="ic" style="--h:${e.h}">${e.t}</i><span><b>${e.n}</b><small>${e.d}</small></span><i class="rad">${CHECK}</i></button>`).join('')}
+ <button class="cta" data-go ${chosen<0?'disabled':''}>Continue</button>`}
+function fit(){const a=$('#app'),s=Math.min(a.clientWidth/390,a.clientHeight/760);
+ $('#stage').style.transform=`translate(${(a.clientWidth-390*s)/2}px,0) scale(${s})`}
+addEventListener('resize',fit);
+
+let run=0;
+async function play(ev){
+ const id=++run,ok=async p=>{const v=await p;if(id!==run)throw 0;return v},
+  W=ms=>ok(new Promise(r=>setTimeout(r,ms))),
+  tw=(ms,fn,ease=t=>t)=>ok(new Promise(r=>{const t0=performance.now();(function f(){if(id!==run)return r();const t=Math.min(1,(performance.now()-t0)/ms);fn(ease(t));t<1?requestAnimationFrame(f):r()})()}));
+ const S=$('#stage');
+ S.innerHTML=`<div class="scan"><div class="col">${ROWS.map((r,i)=>`<div class="row" style="--i:${i}"><i class="av${r.ring?' ring':''}" style="--h:${r.h}"><i class="ck">${CHECK}</i></i><span><b>@${r.u}</b><small>${r.s}</small></span><em>${r.f}</em></div>`).join('')}</div></div>
+ <div class="layer"></div>
+ <div class="hd"><button class="bk" data-home aria-label="Back"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></svg></button><i class="ic" style="--h:${ev.h}">${ev.t}</i><b>${ev.n}</b><span class="st"><span class="shim">Scanning creators</span><em>0</em></span><i class="bar"><i></i></i></div>`;
+ fit();
+ const q=s=>S.querySelector(s),layer=q('.layer'),st=q('.st'),barEl=q('.bar i');
+ const add=(html,into=layer)=>{into.insertAdjacentHTML('beforeend',html);return into.lastElementChild};
+ const rise=(el,o={})=>an(el,{opacity:[0,1],transform:['translateY(12px)','none']},420,o);
+ const bar=(p,s=1)=>{barEl.style.transitionDuration=s+'s';barEl.style.transform=`scaleX(${p})`};
+ const status=async(t,n='',shim=true)=>{await an(st,{opacity:[1,0],transform:['none','translateY(-5px)'],filter:['blur(0)','blur(3px)']},140,{easing:'ease-in'});if(id!==run)return;
+  st.firstElementChild.textContent=t;st.firstElementChild.className=shim?'shim':'';st.lastElementChild.textContent=n;
+  an(st,{opacity:[0,1],transform:['translateY(5px)','none'],filter:['blur(3px)','blur(0)']},240)};
+
+ // 1-2. the blank page fills from the top and flicks through the creators; it stops twice,
+ //      and each time four of them are picked and drop into the dock
+ await W(420);
+ const scan=q('.scan'),col=q('.col'),num=q('.st em'),chips=[],dockAt=n=>`translateX(${59+n*34}px) scale(.8)`;
+ let y0=0,last=0,seen=0,dock;
+ bar(.4,6);
+ for(const[top,ks] of STOPS){
+  const y1=top*ROWH,a=y0,c0=seen,c1=Math.round(TOTAL*top/STOPS.at(-1)[0]);
+  if(BLUR)scan.style.filter='url(#mb)';
+  await tw(a?1400:1800,p=>{const y=a+p*(y1-a),b=Math.min(12,(y-last)*.16);last=y;
+   col.style.transform=`translateY(${-y}px)`;num.textContent=Math.round(c0+p*(c1-c0)).toLocaleString('en');
+   if(BLUR)$('#mbk').setAttribute('stdDeviation',`0 ${b<.4?0:b.toFixed(1)}`)},t=>1-(1-t**1.5)**4);
+  scan.style.filter='';y0=y1;seen=c1;
+  await W(220);
+  const picked=ks.map(k=>col.children[top+k]);
+  for(const r of picked){r.classList.add('pick');blip(1100);an(r.querySelector('.av'),{transform:['scale(1)','scale(1.16)','scale(1)']},340);await W(120)}
+  if(!dock)an(dock=add('<div class="dock"></div>'),{opacity:[0,1],transform:['translateY(20px) scale(.92)','none']},420);
+  await W(280);
+  ks.forEach((k,i)=>{const n=chips.length,y=60+k*ROWH+8,o={delay:i*60},
+    chip=add(`<div class="chip"><i class="av" style="--h:${CREATORS[n].h}"><i class="ck">${CHECK}</i></i></div>`);
+   chips.push(chip);picked[i].querySelector('.av').style.visibility='hidden';an(picked[i],{opacity:[1,0]},300,o);
+   an(chip,{translate:[`0 ${y}px`,'0 702px']},620,{...o,easing:'cubic-bezier(.5,0,.3,1)'}); // y eases in and out, x leads: an arc
+   an(chip,{transform:['translateX(16px) scale(1)',dockAt(n)]},620,{...o,easing:'cubic-bezier(.2,.7,.2,1)'});
+   an(chip.querySelector('.ck'),{transform:['scale(1)','scale(0)']},220,{delay:i*60+320,easing:'ease-in'})});
+  await W(620+3*60+60)}
+ status('Picked the ones that fit',`8 of ${TOTAL.toLocaleString('en')}`);
+ await W(300);
+ [...col.children].slice(-SHOWN).forEach(r=>an(r,{opacity:0},220,{easing:'ease-out'}));
+ an(dock,{opacity:[1,0],transform:['none','scale(.92)']},260,{easing:'ease-out'});
+ chips.forEach((c,n)=>{const o={delay:n*35};
+  an(c,{translate:['0 702px','0 66px']},660,{...o,easing:'cubic-bezier(.4,0,.1,1)'});
+  an(c,{transform:[dockAt(n),`translateX(${13+n*46}px) scale(1)`]},660,{...o,easing:'cubic-bezier(.2,.7,.2,1)'})});
+ await W(660+7*35+140);scan.remove();dock.remove();
+
+ // 3. twelve of their clips fill a wall; each is read in turn, with the reasoning written under it
+ status('Watching their clips','12 clips');bar(.55);
+ const at=s=>`translate(${12+s%6*62}px,${120+Math.floor(s/6)*93}px) scale(${56/106})`,
+  cards=WALL.map((c,s)=>{const el=add(`<div class="card" style="transform:${at(s)}"><img src="media/${c.f}.jpg" alt="">${c.v?`<video muted loop playsinline preload="none"></video><em class="vw">${c.v} views</em>`:''}<b class="rt">${c.rate.toFixed(1)}</b><i class="ok">${CHECK}</i></div>`);
+   an(el,{opacity:[0,1],translate:['0 14px','0 0']},400,{delay:s*40});return el});
+ await W(11*40+400+150);
+ status('Reading the numbers');bar(.8,4);
+ const think=add('<div class="focus"><img alt=""><b></b><small>shares / 1K views</small><p></p><em></em></div>'),[fi,fb,,fp,fv]=think.children;
+ rise(think);
+ for(const[s,c] of WALL.entries()){const el=cards[s];
+  el.classList.add('at');an(el.querySelector('.rt'),{opacity:[0,1],transform:['translateY(8px) scale(.8)','none']},260);
+  fi.src=`media/${c.f}.jpg`;fb.textContent=c.rate.toFixed(1);fp.textContent=c.why;fv.textContent=c.v?'Keep':'Skip';fv.className=c.v?'k':'';
+  an(fi,{opacity:[.3,1],transform:['scale(.96)','none']},240);[fb,fp,fv].forEach((e,k)=>an(e,{opacity:[0,1],transform:['translateY(6px)','none']},220,{delay:k*30}));
+  if(c.v)blip(1500);
+  await W(c.v?560:330);
+  el.classList.remove('at');c.v?el.classList.add('kp'):an(el,{opacity:[1,.3]},260,{easing:'ease-out'})}
+ await W(450);
+
+ // 4. the three kept grow and play; their numbers count up, each with the reason it was kept
+ status('Working out why they work','3 clips kept');bar(.9);
+ an(think,{opacity:[1,0],transform:['none','translateY(8px)']},220,{easing:'ease-in'});
+ const kept=WALL.flatMap((c,s)=>c.v?[s]:[]);
+ WALL.forEach((c,s)=>c.v||an(cards[s],{opacity:0,translate:['0 0','0 10px']},300,{easing:'ease-out'}));
+ kept.forEach((s,j)=>{const el=cards[s],v=el.querySelector('video');el.classList.remove('kp');
+  an(el,{transform:[at(s),`translate(${BX[j]}px,120px) scale(1)`]},720,{delay:j*60,easing:'cubic-bezier(.22,1,.36,1)'});
+  an(el.querySelector('.rt'),{opacity:[1,0]},200,{delay:j*60});
+  an(el.querySelector('.vw'),{opacity:[0,1]},300,{delay:j*60+440});
+  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.src=`media/${WALL[s].f}.mp4`;v.play().catch(()=>{})});
+ await W(720+120+100);think.remove();
+ await ok(Promise.all(kept.map(async(s,j)=>{const el=add(`<div class="stat" style="left:${BX[j]}px"><b>0.0</b><small>shares / 1K views</small><i><u></u></i></div>`),b=el.firstElementChild,u=el.querySelector('u');
+  an(el,{opacity:[0,1],transform:['translateY(8px)','none']},360,{delay:j*120});
+  await W(j*120);await tw(800,p=>{b.textContent=(WALL[s].rate*p).toFixed(1);u.style.transform=`scaleX(${p*WALL[s].rate/WALL[kept[0]].rate})`},outCubic)})));
+ kept.forEach((s,j)=>an(add(`<span class="tag" style="left:${BX[j]}px">${WALL[s].tag}</span>`),{opacity:[0,1],transform:['scale(.7)','scale(1)']},380,{delay:j*110,easing:POP}));
+ await W(2*110+500);
+
+ // 5. the three clips fold into the one to make: a preview that cycles through its three beats
+ status('Writing the clip to make');bar(.97);
+ rise(add('<div class="bp"></div>'));rise(add('<span class="lbl" style="left:30px;top:402px">The clip to make</span>'));
+ const pvs=kept.map((s,j)=>{const g=add(`<img class="pv" src="media/${WALL[s].f}.jpg" alt="" style="z-index:${3-j}">`);
+  an(g,{transform:[`translate(${BX[j]-30}px,-304px) scale(${106/112},${165/174})`,'none']},700,{delay:150+j*110,easing:'cubic-bezier(.4,0,.1,1)'});return g});
+ const rail=add('<i class="rail"><i></i></i>');an(rail,{opacity:[0,1]},400,{delay:500});
+ const beats=BEATS.map(([t,b],n)=>{const el=add(`<div class="beat" style="top:${426+n*58}px"><small>${t}</small><b>${b}</b></div>`);
+  an(el,{opacity:[0,.4],transform:['translateX(10px)','none']},360,{delay:560+n*150,fill:'backwards'});return el});
+ rise(add(`<div class="to">${BRIEF.map(i=>`<i class="av" style="--h:${CREATORS[i].h}"></i>`).join('')}<span><small>The brief goes to</small><b>${BRIEF.map(i=>'@'+CREATORS[i].u).join(', ')}</b></span></div>`),{delay:1000});
+ await W(1250);
+ let on=0;const tick=()=>{pvs.forEach((g,j)=>g.style.opacity=j===on?1:0);beats.forEach((b,j)=>b.classList.toggle('on',j===on));rail.firstElementChild.style.transform=`scaleY(${(on+1)/3})`;on=(on+1)%3};
+ tick();const loop=setInterval(()=>id===run&&S.contains(rail)?tick():clearInterval(loop),1500);
+ an(add('<button class="go" data-done>Create campaign</button>'),{opacity:[0,1],transform:['translateY(14px) scale(.96)','none']},460,{delay:200});
+ status('Ready','8 creators · 3 clips',false);bar(1,.6);blip(1320,.12);setTimeout(()=>id===run&&blip(1760,.2),110);
+ await W(900);q('.bar').style.opacity=0}
+
+function leave(){const id=++run;$('#app').classList.remove('r');setTimeout(()=>{if(id===run)$('#stage').innerHTML=''},360)}
+document.addEventListener('click',e=>{const t=s=>e.target.closest(s),app=$('#app');
+ if(t('[data-new]')){chosen=-1;sheet();return app.classList.add('s')}
+ if(t('[data-close]'))return app.classList.remove('s');
+ const ev=t('[data-e]');if(ev){chosen=+ev.dataset.e;document.querySelectorAll('.ev').forEach(b=>b.classList.toggle('on',b===ev));return $('[data-go]').disabled=false}
+ if(t('[data-go]')){const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=ac||new AC();ac.resume()}app.classList.remove('s');app.classList.add('r');return play(EVENTS[chosen]).catch(x=>{if(x)throw x})}
+ if(t('[data-home]'))return leave();
+ if(t('[data-done]')){const v=EVENTS[chosen];CAMPS.unshift({n:v.n,d:'8 creators · 3 clips to copy',tag:'New',t:v.t,h:v.h});home(true);leave()}});
+home();fit();
+if(location.hash==='#new')setTimeout(()=>$('[data-new]').click(),350);
+</script>
+</body>
+</html>
