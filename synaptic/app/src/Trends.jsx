@@ -1,5 +1,6 @@
-import { Social } from './Social.jsx';
-import { useState } from 'react';
+import { groupsOf, PostSheet, Social, usePosts } from './Social.jsx';
+import { compact, file } from './social.js';
+import { useMemo, useState } from 'react';
 import { ArrowLineUp, Check, Info, SlidersHorizontal, Smiley, TrendDown, TrendUp } from '@phosphor-icons/react';
 import { MOOD, SITES, STATES } from '../shared/labels.js';
 import { choose, trends } from '../shared/pages.js';
@@ -32,21 +33,26 @@ function TrendSheet({ t, ids, example, onClose, footer }) {
       <dl><div><dt>Now</dt><dd>{STATES[t.state]}<small>{t.state === 'fading' ? `Probably over in ${t.left} days` : `About ${t.left} days left`}</small></dd></div><div><dt>Where</dt><dd>{t.site}<small>{t.person ? 'Someone has to be on camera' : 'Nobody has to be on camera'}</small></dd></div></dl>
       <h3>How people feel about it</h3><div className="feel">{Object.keys(MOOD).map((m) => <div key={m}><span>{MOOD[m]}</span><i><em className={`is-${m}`} style={{ width: `${t.feel[m]}%` }} /></i><b>{t.feel[m]}%</b></div>)}</div>
       {here.length > 0 && <><h3>Strong in</h3><WorldMap places={here.map((id) => ({ id, hot: true }))} height={200} label={list(here.map(country))} /></>}
-      <p className="note">{more > 0 && `Also strong in ${plural(more, `${here.length ? 'other ' : ''}country`, `${here.length ? 'other ' : ''}countries`)}. `}{example && 'Example data.'}</p>
+      <p className="note">{more > 0 && `Also strong in ${plural(more, `${here.length ? 'other ' : ''}country`, `${here.length ? 'other ' : ''}countries`)}. `}{t.read ? `Read from ${t.site} on ${new Date(`${t.read}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. The days left are our estimate.` : example && 'Example data.'}</p>
     </Sheet>
   );
 }
 
-// The Trends tab: everything in the trend database, for the countries you care about.
+// The Trends tab: the trends we measured, then posts from the private bundle, in one list.
 export function Trends() {
-  const [at, setAt] = useParam('in'), [more, setMore] = useState(NONE), [open, setOpen] = useState(null), { places: ids, country: on, trends: found, waiting, example } = trends(useStore(), { country: at, ...more });
+  const [at, setAt] = useParam('in'), [more, setMore] = useState(NONE), [open, setOpen] = useState(null), [round, shuffle] = useState(0), s = useStore(), { places, waiting } = trends(s), posts = usePosts();
+  const ids = [...new Set([...places, ...posts.map((x) => x.market)])], on = ids.includes(at) ? at : null, { trends: found } = trends(s, { country: on, ...more }), vague = more.state || more.person; // a post doesn't say these
+  const groups = useMemo(() => (vague ? [] : groupsOf(posts, on ? [on] : [], more.site)), [posts, on, more.site, vague, round]), fits = open?.where && waiting?.countries.some((x) => open.where.includes(x));
   return (
-    <Page className="home" title="Trends right now" sub="Explore posts and pick a format to test.">
-      <Social grid />
-      <h2 className="section">Campaign templates</h2>
+    <Page className="home" title="Trends right now" sub={posts.length ? 'Real trends and posts. Pick one to test.' : 'Real trends from TikTok. Pick one to test.'}>
       <Filters ids={ids} on={on} onPick={setAt} more={more} onMore={setMore} />
-      {found.length ? <ul className="posters">{found.map((t) => <li key={t.id}><button type="button" className="poster" onClick={() => setOpen(t)}><img src={t.media.still} alt="" /><span><strong>{t.name}</strong><Likes t={t} /><TrendState t={t} /></span></button></li>)}</ul> : <p className="empty">No trend matches these filters.</p>}
-      {open && <TrendSheet t={open} ids={ids} example={example} onClose={() => setOpen(null)} footer={<button type="button" className="main step" onClick={() => go(waiting ? `/c/${waiting.id}/trends?with=${open.id}` : '/new')}>{waiting ? `Test it for ${waiting.title}` : 'Start a campaign'}</button>} />}
+      {found.length + groups.length ? <ul className="posters">
+        {found.map((t) => <li key={t.id}><button type="button" className="poster" onClick={() => setOpen(t)}><img src={t.media.still} alt="" /><span><strong>{t.name}</strong><Likes t={t} /><TrendState t={t} /></span></button></li>)}
+        {groups.map(([name, [x, ...rest]]) => <li key={`posts ${name}`}><button type="button" className="poster" onClick={() => setOpen({ name, posts: [x, ...rest] })}><img loading="lazy" src={file(x)} alt="" /><span><strong>{name}</strong><small>{x.platform}, {country(x.market)}</small><small>{rest.length ? plural(rest.length + 1, 'post') : x.views ? `${compact(x.views)} views` : `${compact(x.likes)} likes`}</small></span></button></li>)}
+      </ul> : <p className="empty">No trend matches these filters.</p>}
+      {groups.length > 0 && <button type="button" className="second wide gap" onClick={() => shuffle(round + 1)}>Show other posts</button>}
+      {open?.posts && <PostSheet title={open.name} posts={open.posts} onClose={() => setOpen(null)} />}
+      {open?.where && <TrendSheet t={open} ids={open.where} onClose={() => setOpen(null)} footer={<button type="button" className="main step" onClick={() => go(fits ? `/c/${waiting.id}/trends?with=${open.id}` : '/new')}>{fits ? `Test it for ${waiting.title}` : 'Start a campaign'}</button>} />}
     </Page>
   );
 }

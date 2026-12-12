@@ -4,7 +4,7 @@
 import { asked, stage, tested, tried, winners } from './campaign.js';
 import { creatorOf, creatorsIn, insightOf, isMock, mediaOf, now, scenes, standInTrack, trendOf } from './catalog.js';
 import { CLOSEST, factsOf, followers, lineOf, PICKED, proposalText, shortlist } from './creators.js';
-import { BRANDS, CHOOSE, MOOD, STEPS } from './labels.js';
+import { BRANDS, CHOOSE, COUNTRY, MOOD, STEPS } from './labels.js';
 import { THEMES, themesOf } from './reactions.js';
 import { fitOf, trendsFor, videoFor } from './trends.js';
 import { inCountry, list, plural } from './words.js';
@@ -18,7 +18,7 @@ const unique = (a) => [...new Set(a)];
 const feelOf = (comments) => Object.fromEntries(Object.keys(MOOD).map((m) => [m, comments.filter((x) => x.mood === m).length]));
 const themes = (found) => found.map((t) => ({ id: t.id, title: t.title, count: t.comments.length, quote: t.comments[0].english ?? t.comments[0].text }));
 const person = (w) => ({ id: w.id, handle: w.handle, name: w.name, line: lineOf(w), fans: followers(w), role: w.role, city: w.city, country: w.country, site: w.site, tone: w.tone, ring: w.ring });
-const trendCard = (t) => ({ id: t.id, name: t.name, what: t.what, state: t.state, left: t.left, site: t.site, person: t.person, where: t.where, feel: t.feel, media: mediaOf(t.still) });
+const trendCard = (t) => ({ id: t.id, name: t.name, what: t.what, state: t.state, left: t.left, site: t.site, person: t.person, where: t.where, feel: t.feel, media: mediaOf(t.still), read: t.measured?.on ?? null });
 const trackOf = (c) => ({ ...standInTrack(), ...c.track, url: c.song ? `/uploads/${c.song}.m4a` : standInTrack().url });
 const result = (v) => ({ id: v.id, name: v.trend.name, still: mediaOf(v.footage).still, passed: v.passed, happy: v.good, total: v.list.length, feel: feelOf(v.list) });
 export const videoOf = (c, id, saved = {}) => { const v = videoFor(c, id, saved); return { id, name: v.trend.name, what: v.trend.what, site: v.trend.site, label: v.label, language: v.language, shots: v.shots, footage: v.footage, media: mediaOf(v.footage), start: v.start ?? trackOf(c).moments[0].start, clip: saved.clip ?? null }; };
@@ -42,8 +42,8 @@ export function today(s) {
 
 // pick: { country, site, state, person }
 export function trends(s, { country, ...pick } = {}) {
-  const places = s.countries.length ? s.countries : unique([...s.campaigns.flatMap((c) => c.countries), 'RO']), on = places.includes(country) ? country : null, ready = s.campaigns.filter((c) => stage(c).at === 1 && !c.rounds.length);
-  return { places, country: on, trends: trendsFor({ country: on, ...pick }, { brand: 'song', countries: places }).sort((a, b) => b.left - a.left).map(trendCard), waiting: ready.length === 1 ? { id: ready[0].id, title: ready[0].title } : null, example: isMock('trends') };
+  const real = trendsFor(pick).filter((t) => t.measured), on = known(COUNTRY, country), ready = s.campaigns.filter((c) => stage(c).at === 1 && !c.rounds.length);
+  return { places: unique(trendsFor().filter((t) => t.measured).flatMap((t) => t.where)), country: on, trends: real.filter((t) => !on || t.where.includes(on)).map(trendCard), waiting: ready.length === 1 ? { id: ready[0].id, title: ready[0].title, countries: ready[0].countries } : null };
 }
 
 // pick: { country, mood, campaign }

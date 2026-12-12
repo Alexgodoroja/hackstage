@@ -97,6 +97,6 @@ Hand-in is Sunday 13 December 2026, 10:00 Bucharest time.
 
 | Works now | Example data | Not built |
 | --- | --- | --- |
-| All steps up to a running campaign, including a second round | The Spotify search, over a saved list of real songs. Trends, creators and their answers | Posting to real accounts |
+| All steps up to a running campaign, including a second round | The Spotify search, over a saved list of real songs. Trends outside the UK and Bulgaria, creators and their answers | Posting to real accounts |
 | Opening on Today with four examples. Adding a song or a picture, and finding the strongest part of the song | Comments and how they are read. The creator search: every account, and all but three of the clips' numbers | Contacting or paying creators |
 | Making the videos as real files, and changing them | The pictures in the videos, drawn in code | Video generation with AI, ArmaTune, and step 6 |

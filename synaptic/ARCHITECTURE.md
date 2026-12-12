@@ -15,7 +15,7 @@ flowchart LR
 
 | Layer | Folder | Job |
 | --- | --- | --- |
-| **Mock data** | `mock/` | Every invented number, name and comment, as JSON |
+| **Mock data** | `mock/` | Every invented number, name and comment, as JSON. Trends with `measured` are real: it says when, where and how many posts we counted |
 | **Adapters** | `server/adapters/` | Ask one service each, a mock or a real one |
 | **Catalog** | `shared/catalog.js` | Keeps what the services sent, for the rules to use |
 | **Pages** | `shared/pages.js` | One function for each page. It returns plain data, ready to show |

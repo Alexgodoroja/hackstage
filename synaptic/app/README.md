@@ -67,8 +67,9 @@ It places `social.json`, thumbnails, avatars and short videos in `media/wall/`.
 Refresh the page to load it. Keep the bundle outside Git. Only use it on a
 trusted network since the app serves files under `media/` without a login.
 
-With no collection, the example profiles, trend templates and original
-creator search remain available. With the collection, Shuffle picks a new
+With no collection, the measured trends, the example profiles and the original
+creator search remain available. In Trends, the posts follow the trends in the
+same list. With the collection, Shuffle, or "Show other posts" in Trends, picks a new
 sample within the selected market. Formats are editorial groups. The search
 compares comments per 1,000 views across 12 TikTok posts, prioritizing the
 campaign markets and filling spare slots from other markets. Proposals and

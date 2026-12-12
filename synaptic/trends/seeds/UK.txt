@@ -1,0 +1,23 @@
+# Hashtags people use to say "UK", not to join a trend. They lead to the first creators
+# and are never counted as trends themselves.
+uk uktiktok tiktokuk british britishtiktok unitedkingdom greatbritain england english fypuk ukfyp
+london londonlife londontiktok manchester birmingham liverpool leeds sheffield newcastle bristol nottingham
+leicester essex kent yorkshire scotland scottish scottishtiktok glasgow edinburgh wales welsh welshtiktok
+cardiff northernireland belfast ireland irish scouse geordie
+ukcomedy britishcomedy britishhumour ukmeme ukmemes ukrap ukdrill ukmusic grime ukfood ukfoodie ukcreator
+ukcontentcreator ukinfluencer ukmum mumsoftiktokuk ukdad ukteacher ukstudent ukuni ukfashion ukbeauty
+britishgirl ukgirl ukboy britishfood ukfarming britishfarmer ukcars ukgym ukcouple ukfamily ukhomes
+uktrend trendinguk viraluk ukviral uklife britishculture
+portsmouth southampton brighton hull sunderland middlesbrough coventry derby wolverhampton stokeontrent plymouth
+cornwall devon norfolk norwich suffolk surrey sussex oxford cambridge bath swansea newport aberdeen dundee inverness
+derry blackpool bolton wigan preston bradford doncaster lancashire cheshire somerset dorset hampshire lincoln luton
+miltonkeynes readinguk bournemouth exeter gloucester peterborough ipswich huddersfield wakefield barnsley rotherham
+eastlondon southlondon northlondon westlondon eastend brummie cockney essexgirl northerngirl northern scottishcomedy
+welshcomedy irishcomedy glasgowtiktok manchestertiktok liverpooltiktok birminghamtiktok leedstiktok newcastletiktok
+lakedistrict peakdistrict isleofwight scottishhighlands countryside ukcountryside londonfood manchesterfood
+
+# These lead to local creators too, but can also be trends, so they do count (+).
++greggs +tesco +primark +aldiuk +asda +sainsburys +bootsuk +wetherspoons +nandos +mealdeal +sundayroast
++loveisland +strictly +imaceleb +eastenders +coronationstreet +emmerdale +gogglebox +traitorsuk +bakeoff +doctorwho
++nhs +nursesoftiktokuk +ukpolitics +westminster +facup +championship +efl +manutd +liverpoolfc +arsenal +chelseafc
++celticfc +rangersfc +wrexham +sixnations +darts +ukgarage +donk +grimemusic +afroswing +charityshop +vinteduk

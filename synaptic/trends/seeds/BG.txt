@@ -1,0 +1,21 @@
+# Hashtags people use to say "Bulgaria", not to join a trend. They lead to the first
+# creators and are never counted as trends themselves.
+българия bulgaria bg bgtiktok бгтикток tiktokbulgaria tiktokbg bulgariatiktok българскитикток bgtiktoker
+българи българин българка българче bulgarian bulgarians bulgariangirl bulgarianboy bulgariantiktok bulgarian_tiktok
+софия sofia пловдив plovdiv варна varna бургас burgas русе ruse старазагора starazagora плевен pleven
+слънчевбряг sunnybeach банско bansko велинград благоевград blagoevgrad хасково haskovo шумен велико_търново
+забг bgvideo bgvideos бг забавно смях смешно bgfun bghumor българскихумор bgmeme bgmemes бгмийм
+чалга chalga bgmusic българскамузика bgrap бграп попфолк bgfolk bglife bgpage fypbg fypbulgaria fypбг
+любов живот семейство музика зата bgtrend bgtiktokers bulgariatrend българскитиктокъри
+добрич dobrich сливен sliven перник pernik ямбол yambol пазарджик pazardzhik враца vratsa габрово gabrovo видин vidin
+монтана кърджали kardzhali смолян smolyan силистра silistra търговище разград razgrad ловеч lovech кюстендил kyustendil
+асеновград asenovgrad казанлък kazanlak созопол sozopol несебър nesebar поморие pomorie боровец borovets пампорово
+родопи rodopi пирин pirin рила rila витоша vitosha студентскиград studentskigrad младост люлин велико_търново
+великотърново velikotarnovo черноморие blacksea bulgarianfood българскакухня bulgarianmusic bulgarianboys
+българияназапад българивчужбина българивлондон българивгермания
+
+# These lead to local creators too, but can also be trends, so they do count (+).
++левски +цска +ботевпловдив +лудогорец +ергенът +фермата +игринаволята +мастършеф +гласътнабългария +бигбрадър
++народнамузика +хоро +баница +ракия +шопскасалата +лютеница +нова +бтв +азис +галена +емануела +анелия +преслава
++десислава +илиян +криско +молец +фики +джена +софимаринова +студентскипразник +бал +абитуриенти
++майки +бебе +учител +училище +матура +шофьор +трафик +рецепта +риболов +лов +село +баба
