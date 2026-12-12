@@ -90,6 +90,8 @@ A fan can like the lineup and still delay buying. One illustrative message produ
 
 ## First version
 
+See the [collection pilot](COLLECTION.md) for a runnable YouTube sample, live coverage and thread review.
+
 1. Import two permitted sources for one Beach, Please! announcement and one Global Records release. Start with the UK and Spain where market evidence exists.
 2. Show one barrier and one listener request, each traceable to independent threads. If evidence is thin, show the gap.
 3. Have bilingual reviewers check unseen examples. Measure missed barriers, false alarms and time to a supported decision against manual review.
