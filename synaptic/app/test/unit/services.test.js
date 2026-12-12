@@ -16,9 +16,9 @@ test('trends: every one is complete, and can be asked for by id', async () => {
   assert.equal(new Set(trends.map((t) => t.id)).size, trends.length); for (const t of trends) assert.equal(Object.values(t.feel).reduce((a, b) => a + b), 100, t.id);
   assert.deepEqual((await services.trends.list({ ids: ['mum', 'nobody'] })).map((t) => t.id), ['mum']);
 });
-test('creators: every country has eight, who film every trend that can work', async () => {
+test('creators: every country has eight, who film every trend that can work there', async () => {
   for (const k of ['id', 'handle']) assert.equal(new Set(everyone.map((w) => w[k])).size, everyone.length);
-  for (const x of ids) { const here = await services.creators.list({ countries: [x] }); assert.equal(here.length, PICKED, x); for (const t of trends) if (t.state !== 'fading') assert.ok(here.some((w) => w.makes.includes(t.id)), `${x} ${t.id}`); }
+  for (const x of ids) { const here = await services.creators.list({ countries: [x] }); assert.equal(here.length, PICKED, x); for (const t of trends) if (t.state !== 'fading' && t.where.includes(x)) assert.ok(here.some((w) => w.makes.includes(t.id)), `${x} ${t.id}`); }
 });
 test('creators: the list in the search is full and never repeats, even for one small country', async () => {
   for (const x of ids) { const except = everyone.filter((w) => w.country === x).map((w) => w.handle), { rows } = await services.creators.scan({ countries: [x], count: 110, except }); assert.equal(new Set([...except, ...rows.map((r) => r.handle)]).size, 110 + except.length, x); }
