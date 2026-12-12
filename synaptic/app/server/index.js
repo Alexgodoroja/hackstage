@@ -1,11 +1,13 @@
 import { randomBytes } from 'node:crypto';
 import { createReadStream, createWriteStream, existsSync } from 'node:fs';
-import { mkdir, readdir, rm, stat } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import { gzip } from 'node:zlib';
 import { BRANDS, COUNTRY } from '../shared/labels.js';
 import { connect } from './adapters/index.js';
 
@@ -93,10 +95,17 @@ async function body(req, most = 20000) {
   try { const v = JSON.parse(s || '{}'); return v && typeof v === 'object' ? v : {}; } catch { return fail(400, 'That is not valid JSON.'); }
 }
 
+// The app's own code goes out compressed, about a third of its size. Each file is compressed once.
+const small = new Map(), compress = (file, { mtimeMs }) => { const key = `${file} ${mtimeMs}`; if (!small.has(key)) small.set(key, readFile(file).then((x) => promisify(gzip)(x, { level: 9 }))); return small.get(key); };
+
 async function sendFile(req, res, dir, rel, cache) {
   const file = path.resolve(dir, rel); if (!file.startsWith(dir + path.sep)) fail(404, 'Not found.');
   const info = await stat(file).catch(() => null); if (!info?.isFile() || !TYPES[path.extname(file)]) fail(404, 'Not found.');
   const headers = { 'content-type': TYPES[path.extname(file)], 'accept-ranges': 'bytes', 'cache-control': cache, 'x-content-type-options': 'nosniff' }, m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+  if (dir === DIRS.dist && /\.(js|css|html)$/.test(file) && !m) {
+    headers.vary = 'accept-encoding';
+    if (/\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) { const body = await compress(file, info); res.writeHead(200, { ...headers, 'accept-ranges': 'none', 'content-encoding': 'gzip', 'content-length': body.length }); return res.end(req.method === 'HEAD' ? undefined : body); }
+  }
   let start = 0, end = info.size - 1, code = 200;
   if (m && (m[1] || m[2])) {
     if (m[1]) { start = +m[1]; if (m[2]) end = Math.min(end, +m[2]); } else start = Math.max(0, info.size - +m[2]);
