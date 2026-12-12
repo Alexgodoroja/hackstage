@@ -1,4 +1,6 @@
 # Synaptic
+<img width="1290" height="476" alt="IMG_1287" src="https://github.com/user-attachments/assets/db22b6e1-2798-46a6-b566-b93bff62b768" />
+
 
 Synaptic is our app for HACKSTAGE. It tests AI-made videos for a song, an event, a product or another brand on current trends, reads what people say about them in each country, then finds real creators to post the ideas that worked.
 
