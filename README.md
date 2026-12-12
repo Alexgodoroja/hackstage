@@ -1,5 +1,7 @@
 # Synaptic
 
+**USE THE PRODUCT:** https://alternative-class-affected-shape.trycloudflare.com
+
 Synaptic is our app for HACKSTAGE. It tests AI-made videos for a song, an event, a product or another brand on current trends, reads what people say about them in each country, then finds real creators to post the ideas that worked.
 
 **The app is in [`synaptic/`](synaptic/).** The other folders are the experiments that led to it.
