@@ -78,6 +78,23 @@ Creators look the same everywhere: a round picture, the account name, what they 
 - "Choose 3 for me" is there for anyone who doesn't want to pick.
 - Making a video shows real progress, one at a time. If it fails, the screen says why and offers to try again.
 
+## Campaign badges
+
+Each type of campaign has one badge: an icon, the word, and its own fill.
+
+- On Today it sits at the top right of the card, in line with the name, so it never makes the card taller.
+- When creating a campaign, the four types are tiles, two by two. Each tile is its badge made large.
+- After choosing, the badge stays above the title.
+
+| Type | Icon | Fill |
+| --- | --- | --- |
+| Song | Notes | Deep Ink |
+| Festival | Tent | Muted Sage |
+| Product | Box | Soft Border |
+| Brand, for anything else | Star | None, only an outline |
+
+In dark mode Song turns to Warm Bone, so it stays the strongest of the four.
+
 ## Map
 
 - It draws only the countries in use, and zooms until they fill the space. One country means one shape. Europe only.

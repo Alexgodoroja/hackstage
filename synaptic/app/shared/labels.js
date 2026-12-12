@@ -22,5 +22,5 @@ export const STEPS = [
   { id: 'proposals', name: 'Proposals', ask: 'Who should post it?' },
   { id: 'campaign', name: 'Campaign', ask: 'How did the campaign do?' },
 ];
-// Everything we promote is a brand, songs included.
-export const BRANDS = { song: 'Song', festival: 'Festival', product: 'Product', other: 'Something else' };
+// The types of campaign, as the badge says them. "other" is for anything that isn't one of the first three.
+export const BRANDS = { song: 'Song', festival: 'Festival', product: 'Product', other: 'Brand' };

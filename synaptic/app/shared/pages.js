@@ -36,7 +36,7 @@ export const frame = (s) => ({ started: s.started, todo: s.campaigns.filter((c) 
 // ---------------------------------------------------------------- the tabs
 
 export function today(s) {
-  const all = s.campaigns.map((c) => { const { at, next = null, wait = null } = stage(c); return { id: c.id, title: c.title, by: c.by, art: c.art, step: at, next, wait, news: news(c, at) }; }), date = now(), two = (n) => String(n).padStart(2, '0');
+  const all = s.campaigns.map((c) => { const { at, next = null, wait = null } = stage(c); return { id: c.id, brand: c.brand, title: c.title, by: c.by, art: c.art, step: at, next, wait, news: news(c, at) }; }), date = now(), two = (n) => String(n).padStart(2, '0');
   return { date: `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`, todo: all.filter((x) => x.next), rest: all.filter((x) => !x.next), example: s.campaigns.some((c) => c.example) };
 }
 
@@ -68,7 +68,7 @@ export function creators(s, pick = {}) {
 
 // ---------------------------------------------------------------- step one
 
-export const start = () => ({ brands: Object.entries(BRANDS).map(([id, name]) => ({ id, name })) });
+export const start = () => ({ brands: Object.keys(BRANDS) });
 export const add = (s, brand) => { const mine = s.countries.filter((x) => CHOOSE.includes(x)); return { brand, artist: s.account.name, countries: mine.length ? mine.slice(0, 3) : ['RO'] }; };
 
 // ---------------------------------------------------------------- one campaign
@@ -78,7 +78,7 @@ export function campaign(s, id) {
   const c = find(s, id); if (!c) return closed();
   const st = stage(c), r = c.rounds.at(-1), all = tested(c), good = all.filter((v) => v.passed), yes = unique(asked(c, 'yes').map((x) => x.who)), base = `/c/${id}`, like = themesOf(good.flatMap((v) => v.list), 1).find((t) => t.id !== 'find'), used = unique(c.rounds.flatMap((x) => x.trends)), rounds = c.rounds.filter((x) => x.posted).length;
   const done = [
-    () => [c.brand === 'other' ? 'A brand' : `A ${BRANDS[c.brand].toLowerCase()}`, `For ${list(c.countries.map(inCountry))}.`],
+    () => [`A ${BRANDS[c.brand].toLowerCase()}`, `For ${list(c.countries.map(inCountry))}.`],
     () => [plural(used.length, 'video'), `${list(used.map((t) => trendOf(t).name))}.`, `${base}/videos`],
     () => [`${good.length} of ${all.length} videos worked`, rounds > 1 ? `After ${rounds} rounds.` : 'In one round.', `${base}/results`],
     () => [like?.title ?? 'It works', `${plural(good.length, 'video')} ready.`, `${base}/ready`],

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { CaretLeft, Check, CheckCircle, Pause, Play, Question, SpeakerHigh, SpeakerSlash, WarningCircle, X } from '@phosphor-icons/react';
-import { CHOOSE, STEPS } from '../shared/labels.js';
+import { CaretLeft, Check, CheckCircle, MusicNotes, Package, Pause, Play, Question, SpeakerHigh, SpeakerSlash, Star, Tent, WarningCircle, X } from '@phosphor-icons/react';
+import { BRANDS, CHOOSE, STEPS } from '../shared/labels.js';
 import { country } from '../shared/words.js';
 
 export const day = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+// What a campaign promotes. The same badge everywhere: an icon, the word, and its own fill.
+export const TYPE = { song: MusicNotes, festival: Tent, product: Package, other: Star };
+export const Badge = ({ type }) => { const Icon = TYPE[type]; return <span className="badge" data-type={type}><Icon weight="fill" aria-hidden="true" />{BRANDS[type]}</span>; };
 
 // Small in-app router. Every screen has a parent, and Back always leads there. `free` screens,
 // such as the menu pages and a video, return to wherever they were opened from.
@@ -11,12 +15,12 @@ export function go(to, replace) { history[replace ? 'replaceState' : 'pushState'
 export function back(parent, free) { const from = history.state?.from; if (from && (free || from === parent)) history.back(); else go(parent, true); }
 export const Back = ({ to, close, free }) => <button type="button" className="round" onClick={() => back(to, free)} aria-label={close ? 'Close' : 'Back'}>{close ? <X weight="bold" /> : <CaretLeft weight="bold" />}</button>;
 // `step` shows where this screen sits in the six steps, counted from 1.
-export const Page = ({ up, free, step, title, sub, children, dock, className = '' }) => {
+export const Page = ({ up, free, step, title, sub, above, children, dock, className = '' }) => {
   // When the same screen moves on, for example from waiting to results, start at the top again.
   const ref = useRef(null), was = useRef(title); useEffect(() => { if (was.current !== title) ref.current.closest('.scroll')?.scrollTo(0, 0); was.current = title; }, [title]);
   return <div ref={ref} className={`page ${dock ? 'docked' : ''} ${className}`}>
     {up && <div className="bar"><Back to={up} free={free} />{step && <div className="at"><small>Step {step} of 6</small><b>{STEPS[step - 1].name}</b></div>}</div>}
-    {title && <header className="title"><h1>{title}</h1>{sub && <p>{sub}</p>}</header>}
+    {title && <header className="title">{above}<h1>{title}</h1>{sub && <p>{sub}</p>}</header>}
     {children}{dock && <footer className="dock">{dock}</footer>}
   </div>;
 };
