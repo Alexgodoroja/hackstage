@@ -2,7 +2,7 @@
 <img width="569" height="110" alt="IMG_1287" src="https://github.com/user-attachments/assets/5fa88469-3ed3-4ca2-8f7e-c120aad2b810" />
 
 
-Synaptic is our app for HACKSTAGE. It tests AI-made videos for a song, an event, a product or another brand on current trends, reads what people say about them in each country, then finds real creators to post the ideas that worked.
+Brands do well on domestic audiences but do not have visibility in international markets. We help them break it wide open. At home, everyone knows their name. Abroad, they're a stranger with a budget and a guess. Synaptic turns local trends into short videos, tests them cheaply and reads every comment. Weak ideas fall early. Strong ones return with proof of who cared, where and why. Then it finds the local creators who already speak to that crowd. The brand that left home a stranger arrives with local voices telling its story. Known at home. Wanted everywhere.
 
 **The app is in [`synaptic/`](synaptic/).** The other folders are the experiments that led to it.
 
