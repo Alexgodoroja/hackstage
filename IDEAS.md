@@ -59,3 +59,19 @@ A fan can love the lineup and still hesitate to buy. The app keeps those signals
 These are illustrative examples. The first comparison is the UK and Spain.
 
 Architecture: [ai-sentiment-analysis/ARCHITECTURE.md](ai-sentiment-analysis/ARCHITECTURE.md)
+
+## AI Creator Campaigns
+
+A brand picks a campaign and its target countries. The app checks how people respond to local creators and drafts a post for each selected partner.
+
+| | Creator selection | Content production |
+| --- | --- | --- |
+| **Question** | Who fits this campaign in this country today? | What should that creator post? |
+| **Output** | A shortlist with evidence, conflicts and gaps | A local mockup, script, caption and link |
+| **Success** | A reviewer can explain the choice | The creator can film the idea and the brand can measure the response |
+
+An artist's explicit clip might suit a late-night festival. An all-ages sponsor could ask for a different cut. Keep the decision tied to the brief and date.
+
+For Beach, Please!, try a road-trip playlist in Bulgaria, a beat challenge in Hungary and a street quiz in the UK.
+
+[Architecture](ai-creator-campaigns/ARCHITECTURE.md) · [Beach, Please! creator drafts](ai-creator-campaigns/BEACH-PLEASE.md)
