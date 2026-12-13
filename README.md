@@ -5,7 +5,7 @@
 
 <img width="569" height="110" alt="IMG_1287" src="https://github.com/user-attachments/assets/5fa88469-3ed3-4ca2-8f7e-c120aad2b810" />
 
-**USE THE PRODUCT:** https://alternative-class-affected-shape.trycloudflare.com
+**USE THE PRODUCT:** https://synaptic-production.up.railway.app
 
 **WATCH THE PRESENTATION:** [SYNAPTIC.mp4](https://github.com/Alexgodoroja/hackstage/raw/main/presentation/SYNAPTIC.mp4) (2 and a half minutes, downloads 47 MB)
 
