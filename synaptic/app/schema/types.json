@@ -139,6 +139,7 @@
               "words": { "type": "array", "items": { "type": "string" } },
               "start": { "type": "number" },
               "footage": { "$ref": "#/$defs/footage" },
+              "nibiruEdit": { "type": "boolean" },
               "clip": { "type": [ "string", "null" ], "pattern": "^[0-9a-f]{14}$" }
             }
           }

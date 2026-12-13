@@ -1,5 +1,21 @@
 // What the services have sent so far. The rules in this folder and the screens read it here, and
 // never know where it came from. Only src/data.js and the tests put things in.
+import { isNibiru, editFor, validReference } from './nibiru.js';
+import { profiles, matches, person, forVideo } from './curation.js';
+export const profile = id => creatorOf(id)?.avatar ? creatorOf(id) : null;
+export const campaignBeats = (c,id,winning) => {
+  const who = matches(c, roster()).find(w => w.id === id);
+  return who && forVideo(c, who, who.makes.find(x => winning.includes(x))).beats.slice(0,isNibiru(c) ? 3 : 2);
+};
+export const directory = () => roster().map(person);
+export const referencesFor = c => {
+  const selected = c.rounds.at(-1)?.trends ?? [];
+  if (isNibiru(c)) return selected.map(editFor).filter(x => validReference(x, referencePost(x?.ref))).map(x => x.ref);
+  return roster().length ? matches(c, roster()).filter(w => w.makes.some(id => selected.includes(id))).map(w => w.post.id) : null;
+};
+let accounts = [], postsById = new Map();
+export const referencePost = id => postsById.get(id);
+export const roster = () => accounts;
 const lists = new Map(), people = new Map(), results = new Map(), insights = new Map();
 let trends = [], library = { scenes: [], track: null }, sources = {}, today = null;
 
@@ -14,6 +30,7 @@ export const keep = {
   library: (x) => { library = x; },
   sources: (x) => { sources = x; },
   today: (x) => { today = x; },
+  directory: (list, posts) => { postsById = new Map(posts.map(x => [x.id,x])); accounts = profiles(list, posts); keep.people(accounts); },
   people: (list) => list.forEach((x) => people.set(x.id, x)),
   creators: (countries, list) => { lists.set(place(countries), list); keep.people(list); },
   results: (test, comments) => { results.set(nameOf(test), comments); },

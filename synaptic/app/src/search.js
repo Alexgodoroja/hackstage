@@ -1,8 +1,8 @@
 // The creator search, from mockup/campaign.html: the list flicks past and stops twice to pick
-// eight creators, their clips fill a wall and are read one by one, and the three best turn into
+// up to eight creators, their clips fill a wall and are read one by one, and the three best turn into
 // the clip to make. Same steps as the mockup. Runs on a stage 390 wide and at least 760 high.
 // To stay smooth, whole layers move and fade, never many rows at once, and the list passes less than half a row per frame.
-const ROWH = 56, BX = [18, 142, 266]; // BX: the lefts of the three kept cards
+const ROWH = 56;
 const STOPS = [[20, [1, 4, 6, 9]], [43, [2, 3, 7, 10]]]; // the row on top at each stop, and the rows picked there
 const EASE = 'cubic-bezier(.23,1,.32,1)', POP = 'cubic-bezier(.34,1.56,.64,1)', FLICK = 'cubic-bezier(.3,.15,.15,1)';
 const CHECK = '<svg viewBox="0 0 12 12"><path d="M2.6 6.4 5 8.7l4.4-5.3"/></svg>';
@@ -26,7 +26,10 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
   const tw = (ms, fn, ease = (t) => t) => ok(new Promise((r) => { const t0 = performance.now(); (function f() { if (!live) return r(); const t = fast ? 1 : Math.min(1, (performance.now() - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(f) : r(); })(); }));
   const an = (el, kf, ms, o = {}) => el.animate(kf, { duration: ms, fill: 'both', easing: EASE, ...o, ...(fast && { duration: 0, delay: 0 }) }).finished.catch(() => {});
   const tick = (...a) => fast || blip(...a);
-  const metric = wall[0].video ? 'comments / 1K views' : 'shares / 1K views';
+  const nKept = wall.filter(c => c.views).length;
+  const BX = [18, 142, 266].map(x => x + (3-nKept)*62);
+  const real = !!wall[0].video, digits = real ? 0 : 1;
+  const metric = real ? 'comments' : 'shares / 1K views';
   const av = (x) => `<i class="av tone${x.tone}${x.ring ? ' ring' : ''}">${x.avatar ? `<img src="${x.avatar}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : ''}<i class="ck">${CHECK}</i></i>`;
 
   S.innerHTML = `<div class="scan"><div class="col">${rows.map((r, i) => `<div class="row" style="--i:${i}">${av(r)}<span><b>@${r.handle}</b><small>${r.line}</small></span><em>${r.fans}</em></div>`).join('')}</div></div>
@@ -52,10 +55,11 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     // 1-2. the blank page fills from the top and flicks through the creators; it stops twice,
     //      and each time four of them are picked and drop into the dock
     await W(420);
-    const scan = q('.scan'), col = q('.col'), num = q('.st em'), chips = [], dockAt = (n) => `translateX(${59 + n * 34}px) scale(.8)`;
+    const scan = q('.scan'), col = q('.col'), num = q('.st em'), chips = [], dockAt = (n) => `translateX(${59 + (8-picks.length)*17 + n * 34}px) scale(.8)`;
     let y0 = 0, seen = 0, dock;
     bar(0.4, 6);
-    for (const [top, ks] of STOPS) {
+    for (const [top, group] of STOPS) {
+      const ks = group.filter(k => SLOTS.indexOf(top+k) < picks.length);
       const y1 = top * ROWH, c0 = seen, c1 = Math.round((total * top) / STOPS.at(-1)[0]);
       an(col, { transform: [`translateY(${-y0}px)`, `translateY(${-y1}px)`] }, 1800, { easing: FLICK });
       await tw(1800, (p) => { num.textContent = count(c0 + p * (c1 - c0)); }, outCubic); y0 = y1; seen = c1;
@@ -79,13 +83,13 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     an(dock, { opacity: [1, 0], transform: ['none', 'scale(.92)'] }, 260, { easing: 'ease-out' });
     chips.forEach((c, n) => { const o = { delay: n * 35 };
       an(c, { translate: [dockY, '0 66px'] }, 660, { ...o, easing: 'cubic-bezier(.4,0,.1,1)' });
-      an(c, { transform: [dockAt(n), `translateX(${13 + n * 46}px) scale(1)`] }, 660, { ...o, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+      an(c, { transform: [dockAt(n), `translateX(${13 + (8-picks.length)*23 + n * 46}px) scale(1)`] }, 660, { ...o, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
     await W(660 + 7 * 35 + 140); scan.remove(); dock.remove(); await ok(Promise.race([pictures, W(3000)])); // a slow connection gets a moment more
 
-    // 3. twelve of their clips fill a wall; each is read in turn, with the reasoning written under it
-    status(wall[0].video ? 'Comparing TikTok posts' : 'Watching their clips', '12 clips'); bar(0.55);
-    const at = (s) => `translate(${12 + (s % 6) * 62}px,${120 + Math.floor(s / 6) * 93}px) scale(${56 / 106})`;
-    const cards = wall.map((c, s) => { const el = add(`<div class="card-in" style="transform:${at(s)}"><img src="${c.picture}" alt="">${c.views ? `<em class="vw">${c.views} views</em>` : ''}<b class="rt">${c.rate.toFixed(1)}</b><i class="ok">${CHECK}</i></div>`);
+    // 3. their clips fill a wall; each is read in turn, with the reasoning written under it
+    status(wall[0].video ? 'Reviewing creative references' : 'Watching their clips', wall.length + (wall.length === 1 ? " clip" : " clips")); bar(0.55);
+    const at = (s) => `translate(${12 + (6 - Math.min(6,wall.length))*31 + (s % 6) * 62}px,${120 + Math.floor(s / 6) * 93}px) scale(${56 / 106})`;
+    const cards = wall.map((c, s) => { const el = add(`<div class="card-in" style="transform:${at(s)}"><img src="${c.picture}" alt="">${c.views ? `<em class="vw">${real ? c.platform : c.views + ' views'}</em>` : ''}<b class="rt">${c.rate.toFixed(digits)}</b><i class="ok">${CHECK}</i></div>`);
       an(el, { opacity: [0, 1], translate: ['0 14px', '0 0'] }, 400, { delay: s * 40 }); return el; });
     await W(11 * 40 + 400 + 150);
     status('Reading the numbers'); bar(0.8, 4);
@@ -93,7 +97,7 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     rise(think);
     for (const [s, c] of wall.entries()) {
       const el = cards[s]; el.classList.add('at'); an(el.querySelector('.rt'), { opacity: [0, 1], transform: ['translateY(8px) scale(.8)', 'none'] }, 260);
-      fi.src = c.picture; fb.textContent = c.rate.toFixed(1); fp.textContent = c.why; fv.textContent = c.views ? 'Keep' : 'Skip'; fv.className = c.views ? 'k' : '';
+      fi.src = c.picture; fb.textContent = c.rate.toFixed(digits); fp.textContent = c.why; fv.textContent = c.views ? 'Keep' : 'Skip'; fv.className = c.views ? 'k' : '';
       an(fi, { opacity: [0.3, 1], transform: ['scale(.96)', 'none'] }, 240); [fb, fp, fv].forEach((e, k) => an(e, { opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, 220, { delay: k * 30 }));
       if (c.views) tick(1500);
       await W(c.views ? 560 : 330);
@@ -102,7 +106,7 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     await W(450);
 
     // 4. the three kept grow and play; their numbers count up, each with the reason it was kept
-    status(wall[0].video ? 'Most comments per 1K views' : 'Working out why they work', '3 clips kept'); bar(0.9);
+    status(wall[0].video ? 'Selected formats' : 'Working out why they work', nKept + (nKept === 1 ? ' clip kept' : ' clips kept')); bar(0.9);
     an(think, { opacity: [1, 0], transform: ['none', 'translateY(8px)'] }, 220, { easing: 'ease-in' });
     const kept = wall.flatMap((c, s) => (c.views ? [s] : []));
     wall.forEach((c, s) => c.views || an(cards[s], { opacity: [0.3, 0], translate: ['0 0', '0 10px'] }, 300, { easing: 'ease-out' }));
@@ -125,9 +129,9 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     await ok(Promise.all(kept.map(async (s, j) => {
       const el = add(`<div class="stat" style="left:${BX[j]}px"><b>0.0</b><small>${metric}</small><i><u></u></i></div>`), b = el.firstElementChild, u = el.querySelector('u');
       an(el, { opacity: [0, 1], transform: ['translateY(8px)', 'none'] }, 360, { delay: j * 120 });
-      await W(j * 120); await tw(800, (p) => { b.textContent = (wall[s].rate * p).toFixed(1); u.style.transform = `scaleX(${(p * wall[s].rate) / wall[kept[0]].rate})`; }, outCubic);
+      await W(j * 120); await tw(800, (p) => { b.textContent = (wall[s].rate * p).toFixed(digits); u.style.transform = `scaleX(${(p * wall[s].rate) / Math.max(1, ...kept.map(k => wall[k].rate))})`; }, outCubic);
     })));
-    kept.forEach((s, j) => an(add(`<span class="tag" style="left:${BX[j]}px">${wall[s].tag}</span>`), { opacity: [0, 1], transform: ['scale(.7)', 'scale(1)'] }, 380, { delay: j * 110, easing: POP }));
+    kept.forEach((s, j) => { const tag = add(`<span class="tag" style="left:${BX[j]}px"></span>`); tag.textContent = wall[s].tag; an(tag, { opacity: [0, 1], transform: ['scale(.7)', 'scale(1)'] }, 380, { delay: j * 110, easing: POP }); });
     await W(2 * 110 + 500);
 
     // 5. the three clips fold into the one to make: a preview that cycles through its three beats
@@ -138,12 +142,25 @@ export function play(S, { height, title, art, rows, picks, total, film: joined, 
     const rail = add('<i class="rail"><i></i></i>'); an(rail, { opacity: [0, 1] }, 400, { delay: 500 });
     const beats = brief.map((x, n) => { const el = add(`<div class="beat" style="top:${426 + n * 58}px"><small>${x.time}</small><b>${x.text}</b></div>`);
       an(el, { opacity: [0, 0.4], transform: ['translateX(10px)', 'none'] }, 360, { delay: 560 + n * 150, fill: 'backwards' }); return el; });
-    rise(add(`<div class="to">${to.map((x) => av({ ...x, ring: false })).join('')}<span><small>The brief goes to</small><b>${to.map((x) => `@${x.handle}`).join(', ')}</b></span></div>`), { delay: 1000 });
+    rise(add(`<div class="to">${to.map((x) => av({ ...x, ring: false })).join('')}<span><small>Suggested creators</small><b>${to.map((x) => `@${x.handle}`).join(', ')}</b></span></div>`), { delay: 1000 });
     await W(1250);
-    let on = 0; const turn = () => { pvs.forEach((g, j) => { g.style.opacity = j === on ? 1 : 0; }); beats.forEach((b, j) => b.classList.toggle('on', quick || j === on)); rail.firstElementChild.style.transform = `scaleY(${quick ? 1 : (on + 1) / 3})`; on = (on + 1) % 3; };
+    let on = 0, current = 0;
+    const turn = () => {
+      const index = real ? current : on;
+      pvs.forEach((g, j) => { g.style.opacity = j === index ? 1 : 0; });
+      const clip = wall[kept[index]];
+      if (real) q('.lbl').textContent = clip.why;
+      beats.forEach((b, j) => {
+        if (clip?.beats?.[j]) b.querySelector('b').textContent = clip.beats[j];
+        b.classList.toggle('on', quick || j === on);
+      });
+      rail.firstElementChild.style.transform = `scaleY(${quick ? 1 : (on + 1) / 3})`;
+      on = (on + 1) % 3;
+      if (!on) current = (current + 1) % pvs.length;
+    };
     turn(); if (!quick) loop = setInterval(turn, 1500);
     const go = add('<button type="button" class="go step" data-done></button>'); go.textContent = button; an(go, { opacity: [0, 1], transform: ['translateY(14px) scale(.96)', 'none'] }, 460, { delay: 200 });
-    status('Ready', `${picks.length} creators · 3 clips`, false); bar(1, 0.6); q('.skip').remove(); tick(1320, 0.12); setTimeout(() => live && tick(1760, 0.2), 110); onReady?.();
+    status('Ready', `${picks.length} creator${picks.length === 1 ? "" : "s"} · ${nKept} clip${nKept === 1 ? "" : "s"}`, false); bar(1, 0.6); q('.skip').remove(); tick(1320, 0.12); setTimeout(() => live && tick(1760, 0.2), 110); onReady?.();
     await W(900); q('.bar').style.opacity = 0;
   }
   run().catch((e) => { if (e !== gone) throw e; });

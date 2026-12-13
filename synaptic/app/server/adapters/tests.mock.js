@@ -1,5 +1,6 @@
 // Stands in for the test accounts: what people say under the videos. The comments are invented,
 // and always the same for the same test.
+import { isNibiru, treatments } from '../../shared/nibiru.js';
 import { fitOf } from '../../shared/trends.js';
 import { mock } from './mock.js';
 
@@ -25,10 +26,10 @@ export default function tests() {
         const plan = [...Array(g).fill('good'), ...Array(m).fill('mixed'), ...Array(o).fill('neutral'), ...Array(b).fill('bad')]; let find = good ? 3 : 1;
         out[id] = plan.map((mood, i) => {
           const market = countries[(i + Math.floor(i / countries.length)) % countries.length], here = local[market], at = Math.floor(rnd() * 40), asks = mood === 'neutral' && find > 0, feels = (l) => l.filter((x) => x.mood === mood); if (asks) find--;
-          const bank = asks ? [...(here ? [here.asking[kind]] : []), ...turn(asking[kind], at).map((text) => ({ text }))].map((x) => ({ theme: 'find', ...x })) : [feels(here?.comments ?? []), feels(about[id]), feels(general)].flatMap((l, k) => (l.length ? turn(l, k === 1 ? i : at) : []));
+          const bank = asks ? [...(here ? [here.asking[kind]] : []), ...turn(asking[kind], at).map((text) => ({ text }))].map((x) => ({ theme: 'find', ...x })) : [feels(here?.comments ?? []), feels(isNibiru(test) && treatments[id] ? [] : about[id]), feels(general)].flatMap((l, k) => (l.length ? turn(l, k === 1 ? i : at) : []));
           const pick = bank.find((x) => !used.has(x.text)) ?? bank[at % bank.length]; used.add(pick.text);
           const pool = names[market] ?? names.any; let name; for (let k = 0; k < 200; k++) { name = `${pool[Math.floor(rnd() * pool.length)]} ${'ABCDEFGHILMNPRSTVZ'[Math.floor(rnd() * 18)]}.`; if (!taken.has(name)) break; } taken.add(name);
-          return { id: `${round}-${id}-${i}`, name, source: t.site, market, theme: pick.theme, mood, text: pick.text, english: pick.english ?? null, language: pick.english ? here.language : 'en', order: rnd() };
+          return { id: `${round}-${id}-${i}`, name, source: isNibiru(test) && treatments[id] ? 'TikTok' : t.site, market, theme: pick.theme, mood, text: pick.text, english: pick.english ?? null, language: pick.english ? here.language : 'en', order: rnd() };
         }).sort((x, y) => x.order - y.order);
       }
       return out;

@@ -2,11 +2,12 @@
 // person picked on the page, and returns plain data in the shape schema/pages.json describes.
 // The screens in src/ draw this and nothing else, so they never know where the data came from.
 import { asked, stage, tested, tried, winners } from './campaign.js';
-import { creatorOf, creatorsIn, insightOf, isMock, mediaOf, now, scenes, standInTrack, trendOf } from './catalog.js';
-import { CLOSEST, factsOf, followers, lineOf, PICKED, proposalText, shortlist } from './creators.js';
+import { matches, closing, person } from './curation.js';
+import { roster, creatorOf, creatorsIn, insightOf, isMock, mediaOf, now, scenes, standInTrack, trendOf } from './catalog.js';
+import { CLOSEST, factsOf, PICKED, proposalText, shortlist } from './creators.js';
 import { BRANDS, CHOOSE, COUNTRY, MOOD, STEPS } from './labels.js';
 import { THEMES, themesOf } from './reactions.js';
-import { fitOf, trendsFor, videoFor } from './trends.js';
+import { campaignTrend, curated, fitOf, trendsFor, videoFor } from './trends.js';
 import { inCountry, list, plural } from './words.js';
 
 const find = (s, id) => s.campaigns.find((c) => c.id === id);
@@ -17,8 +18,7 @@ const unique = (a) => [...new Set(a)];
 
 const feelOf = (comments) => Object.fromEntries(Object.keys(MOOD).map((m) => [m, comments.filter((x) => x.mood === m).length]));
 const themes = (found) => found.map((t) => ({ id: t.id, title: t.title, count: t.comments.length, quote: t.comments[0].english ?? t.comments[0].text }));
-const person = (w) => ({ id: w.id, handle: w.handle, name: w.name, line: lineOf(w), fans: followers(w), role: w.role, city: w.city, country: w.country, site: w.site, tone: w.tone, ring: w.ring });
-const trendCard = (t) => ({ id: t.id, name: t.name, what: t.what, state: t.state, left: t.left, site: t.site, person: t.person, where: t.where, feel: t.feel, media: mediaOf(t.still), read: t.measured?.on ?? null });
+const trendCard = (t) => ({ ...(t.evidence ? {evidence:t.evidence} : {}), id: t.id, name: t.name, what: t.what, state: t.state, left: t.left, site: t.site, person: t.person, where: t.where, feel: t.feel, media: t.preview ?? mediaOf(t.still), read:t.measured?.on ?? null });
 const trackOf = (c) => ({ ...standInTrack(), ...c.track, url: c.song ? `/uploads/${c.song}.m4a` : standInTrack().url });
 const result = (v) => ({ id: v.id, name: v.trend.name, still: mediaOf(v.footage).still, passed: v.passed, happy: v.good, total: v.list.length, feel: feelOf(v.list) });
 export const videoOf = (c, id, saved = {}) => { const v = videoFor(c, id, saved); return { id, name: v.trend.name, what: v.trend.what, site: v.trend.site, label: v.label, language: v.language, shots: v.shots, footage: v.footage, media: mediaOf(v.footage), start: v.start ?? trackOf(c).moments[0].start, clip: saved.clip ?? null }; };
@@ -42,7 +42,7 @@ export function today(s) {
 
 // pick: { country, site, state, person }
 export function trends(s, { country, ...pick } = {}) {
-  const real = trendsFor(pick).filter((t) => t.measured), on = known(COUNTRY, country), ready = s.campaigns.filter((c) => stage(c).at === 1 && !c.rounds.length);
+  const real = country === 'Global' ? [] : trendsFor(pick).filter((t) => t.measured), on = known(COUNTRY, country), ready = s.campaigns.filter((c) => stage(c).at === 1 && !c.rounds.length);
   return { places: unique(trendsFor().filter((t) => t.measured).flatMap((t) => t.where)), country: on, trends: real.filter((t) => !on || t.where.includes(on)).map(trendCard), waiting: ready.length === 1 ? { id: ready[0].id, title: ready[0].title, countries: ready[0].countries } : null };
 }
 
@@ -58,11 +58,11 @@ export function fans(s, pick = {}) {
 
 // pick: { country }
 export function creators(s, pick = {}) {
-  const places = placesOf(s), country = places.includes(pick.country) ? pick.country : null, count = (c) => Object.fromEntries(['sent', 'yes', 'no'].map((k) => [k, asked(c, k).length]));
+  const places = roster().length ? unique(roster().map(x => x.country)) : placesOf(s), country = places.includes(pick.country) ? pick.country : null, count = (c) => Object.fromEntries(['sent', 'yes', 'no'].map((k) => [k, asked(c, k).length]));
   return {
     needs: s.campaigns.filter((c) => stage(c).at === 4 && !asked(c).length).map((c) => ({ id: c.id, title: c.title, next: stage(c).next, to: stage(c).to })),
     asked: s.campaigns.filter((c) => asked(c).length).map((c) => ({ id: c.id, title: c.title, art: c.art, to: `/c/${c.id}/${c.live ? 'campaign' : 'creators'}`, answers: count(c) })),
-    places, country, people: creatorsIn(places).filter((w) => !country || w.country === country).map((w) => ({ who: person(w), trends: w.makes.map(trendOf).filter(Boolean).map((t) => t.name), facts: factsOf(w) })), example: isMock('creators'),
+    places, country, people: (roster().length ? roster() : creatorsIn(places)).filter((w) => !country || w.country === country).map((w) => ({ who: person(w), trends: w.makes.map(trendOf).filter(Boolean).map((t) => t.name), facts: factsOf(w) })), example: !roster().length && isMock('creators'),
   };
 }
 
@@ -79,14 +79,14 @@ export function campaign(s, id) {
   const st = stage(c), r = c.rounds.at(-1), all = tested(c), good = all.filter((v) => v.passed), yes = unique(asked(c, 'yes').map((x) => x.who)), base = `/c/${id}`, like = themesOf(good.flatMap((v) => v.list), 1).find((t) => t.id !== 'find'), used = unique(c.rounds.flatMap((x) => x.trends)), rounds = c.rounds.filter((x) => x.posted).length;
   const done = [
     () => [`${c.brand === 'event' ? 'An' : 'A'} ${BRANDS[c.brand].toLowerCase()}`, `For ${list(c.countries.map(inCountry))}.`],
-    () => [plural(used.length, 'video'), `${list(used.map((t) => trendOf(t).name))}.`, `${base}/videos`],
+    () => [plural(used.length, 'video'), `${list(used.map((t) => campaignTrend(c,trendOf(t)).name))}.`, `${base}/videos`],
     () => [`${good.length} of ${all.length} videos worked`, rounds > 1 ? `After ${rounds} rounds.` : 'In one round.', `${base}/results`],
     () => [like?.title ?? 'It works', `${plural(good.length, 'video')} ready.`, `${base}/ready`],
     () => [plural(yes.length, 'creator'), `${list(yes.map((x) => creatorOf(x).name))}.`, `${base}/creators`],
   ];
   const here = [null, r ? [`${plural(r.trends.length, 'video is', 'videos are')} ready. Watch them before we test them.`, 'Check the videos'] : ['We make one video for each trend you choose.', 'Choose trends'],
     !r?.done ? [`${plural(r?.trends.length ?? 0, 'video is', 'videos are')} on our test accounts.`, 'See the test'] : st.failed ? ['None of the videos worked. Different trends can change that.', 'See what happened'] : ['The results are in.', 'See the results'],
-    ['See what people liked, where, and what to avoid.', 'See what works'], asked(c).length ? [st.wait ? `${st.wait}.` : `${st.next}.`, st.wait ? 'See the proposals' : 'See the answers'] : c.found ? ['We found eight creators who fit.', 'Choose who to ask'] : ['We look for people who already film this kind of video.', 'Find creators'], ['The creators are making their videos.', 'See the campaign']];
+    ['See what people liked, where, and what to avoid.', 'See what works'], asked(c).length ? [st.wait ? `${st.wait}.` : `${st.next}.`, st.wait ? 'See the proposals' : 'See the answers'] : c.found ? ['Review the creator matches.', 'Choose who to ask'] : ['We look for people who already film this kind of video.', 'Find creators'], ['The creators are making their videos.', 'See the campaign']];
   const steps = STEPS.map(({ id: step, ask }, i) => {
     if (i === st.at) return { id: step, ask, is: 'now', title: null, text: here[i][0], button: here[i][1], to: st.to };
     if (i > st.at) return { id: step, ask, is: 'later', title: null, text: null, button: null, to: null };
@@ -99,8 +99,25 @@ export function campaign(s, id) {
 export function choose(s, id, { first, ...pick } = {}) {
   const c = find(s, id); if (!c) return closed();
   const r = c.rounds.at(-1), used = tried(c); if (c.live || stage(c).at > 4 || Object.keys(c.proposals).length || (r?.posted && !r.done)) return closed(c);
-  const all = trendsFor(pick, c), found = [...all.filter((t) => !used.includes(t.id)), ...all.filter((t) => used.includes(t.id))];
-  return { id, countries: c.countries, round: c.rounds.filter((x) => x.posted).length + 1, picked: r && !r.posted ? r.trends : trendOf(first) ? [first] : [], suggested: trendsFor({}, c).filter((t) => !used.includes(t.id) && t.state !== 'fading').slice(0, 3).map((t) => t.id), trends: found.map((t) => ({ ...trendCard(t), match: fitOf(c, t) === 2, tested: used.includes(t.id) })), example: isMock('trends') };
+  const cast = matches(c, roster());
+  const eligible = [...cast.map(w => w.makes[0]), ...cast.flatMap(w => w.makes.slice(1))];
+  const requested = trendOf(first);
+  const withMeasured = filter => {
+    const list = trendsFor(filter, c);
+    if (curated(c) && requested?.measured && trendsFor(filter, {countries:c.countries}).includes(requested)) list.unshift(requested);
+    return list;
+  };
+  const all = withMeasured(pick), found = [...all.filter((t) => !used.includes(t.id)), ...all.filter((t) => used.includes(t.id))];
+  const options = curated(c) ? all : trendsFor({}, c);
+  const suggested = options.filter(t => !used.includes(t.id) && (curated(c) ||
+    (t.state !== 'fading' && (!eligible.length || eligible.includes(t.id)))))
+    .sort((a,b) => curated(c) ? 0 : eligible.indexOf(a.id) - eligible.indexOf(b.id)).slice(0,3).map(t => t.id);
+  const available = withMeasured({}).map(t => t.id);
+  const picked = r && !r.posted ? r.trends : trendOf(first) ? [first] : [];
+  return { id, countries:c.countries, round:c.rounds.filter(x => x.posted).length + 1,
+    picked:curated(c) ? picked.filter(t => available.includes(t)) : picked, suggested,
+    trends:found.map(t => ({...trendCard(t), match:!!t.evidence || (eligible.length ? eligible.includes(t.id) : fitOf(c,t) === 2), tested:used.includes(t.id)})),
+    example:isMock('trends') };
 }
 
 // Step two, second half. `clip` is the finished file, or null while it still has to be made.
@@ -145,7 +162,11 @@ export function ready(s, id) {
 // Between steps four and five: the search for creators.
 export function search(s, id) {
   const c = find(s, id); if (!c?.agreed || !winners(c).length) return closed(c);
-  return { id, title: c.title, art: c.art, countries: c.countries, picks: shortlist(c, winners(c)).slice(0, PICKED).map(({ who }) => person(who)), closest: CLOSEST, ...insightOf(c), example: isMock('clips') };
+  const selected = shortlist(c, winners(c)).slice(0, PICKED);
+  const picks = selected.map(({ who }) => person(who));
+  const lead = selected[0]?.who, insight = insightOf(c);
+  const brief = lead?.post ? insight.brief.map((x,i) => ({...x, text: i === 2 && !curated(c) ? closing(c) : lead.beats[i]})) : insight.brief;
+  return { id, title: c.title, art: c.art, countries: c.countries, picks, closest: Math.min(CLOSEST,picks.length), ...insight, brief, example: isMock('clips') };
 }
 
 // Step five: one proposal for each creator. `key` is "trend:creator".
@@ -160,7 +181,7 @@ export function proposals(s, id) {
 // Step six: who is making the videos. How we measure it is still to be decided.
 export function live(s, id) {
   const c = find(s, id); if (!c?.live) return closed(c); const yes = asked(c, 'yes');
-  return { id, people: yes.map((x) => ({ key: x.key, who: person(creatorOf(x.who)), video: trendOf(x.video).name })), countries: unique(yes.map((x) => creatorOf(x.who).country)) };
+  return { id, people: yes.map((x) => ({ key: x.key, who: person(creatorOf(x.who)), video: campaignTrend(c,trendOf(x.video)).name })), countries: unique(yes.map((x) => creatorOf(x.who).country)) };
 }
 
 // ---------------------------------------------------------------- the menu

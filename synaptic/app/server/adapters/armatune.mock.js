@@ -5,10 +5,11 @@ import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+import { link, mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { CLIP, listen } from './listen.js';
+import { treatments } from '../../shared/nibiru.js';
 import { mock } from './mock.js';
 
 const W = 540, H = 960, RATE = 8000;
@@ -30,7 +31,37 @@ const ff = (args, collect) => run('ffmpeg', ['-nostdin', '-y', '-v', 'error', ..
 const probe = async (file) => { try { return JSON.parse(await run('ffprobe', ['-v', 'error', ...SAFE, '-show_entries', 'format=duration:format_tags=title,artist:stream=codec_type,codec_name', '-of', 'json', file], true)); } catch (e) { if (e instanceof MediaError) throw e; return { streams: [], format: {} }; } };
 const tagOf = (tags = {}, k) => String(Object.entries(tags).find(([n]) => n.toLowerCase() === k)?.[1] ?? '').trim().slice(0, 80);
 
-export default function armatune({ uploads, clips }) {
+// An original eight-bar house loop for checkouts without a licensed backing track.
+async function demoTrack(media, duration) {
+  const rate = 32000, beat = 60 / 117.1, tau = 2 * Math.PI;
+  const samples = new Int16Array(Math.round(32 * beat * rate));
+  const wave = (hz, t) => Math.sin(tau * hz * t);
+  const chords = [[110, 261.63, 329.63, 392], [87.31, 220, 261.63, 329.63],
+    [130.81, 246.94, 329.63, 392], [98, 220, 293.66, 392]];
+  let noise = 17;
+  for (let i = 0; i < samples.length; i++) {
+    const pos = i / rate / beat, t = (pos % 1) * beat, off = t - beat / 2;
+    const chord = chords[Math.floor(pos / 8)];
+    noise = (noise * 16807) % 2147483647;
+    const hiss = noise / 1073741824 - 1;
+    const kick = .54 * Math.sin(tau * (51*t + 1.8*(1-Math.exp(-45*t)))) * Math.exp(-10*t);
+    const clap = Math.floor(pos)%2 ? .18*hiss*Math.exp(-19*t) : 0;
+    const bass = .32*wave(chord[0]/2,t)*Math.sin(Math.PI*t/beat);
+    const stab = off < 0 ? 0 : (.14*hiss*Math.exp(-45*off) +
+      chord.slice(1).reduce((s,hz) => s+.08*wave(hz,off),0)*Math.exp(-10*off));
+    const u = (pos % .5)*beat;
+    const lead = .11*wave(2*chord[[1,3,2,1,2,3,1,2][Math.floor(pos*2)%8]],u)*Math.exp(-15*u);
+    samples[i] = Math.round(30000*Math.tanh(kick+clap+bass+stab+lead));
+  }
+  const raw = path.join(media, '.loop-'+process.pid+'.pcm'), out = raw+'.m4a';
+  try {
+    await writeFile(raw, samples);
+    await ff(['-stream_loop','-1','-f','s16le','-ar',String(rate),'-ac','1','-i',raw,'-t',String(duration),'-c:a','aac','-b:a','112k','-movflags','+faststart',out]);
+    await link(out,path.join(media,'track.m4a')).catch(e => { if (e.code !== 'EEXIST') throw e; });
+  } finally { await Promise.all([raw,out].map(f => rm(f,{force:true}))); }
+}
+
+export default function armatune({ uploads, clips, media }) {
   // A song with no cover gets one drawn from its own sound, with the part we would use in orange.
   async function drawCover(file, { peaks, moments: [best], duration }) {
     const c = createCanvas(900, 900), g = c.getContext('2d'); g.fillStyle = '#233832'; g.fillRect(0, 0, 900, 900);
@@ -98,6 +129,18 @@ export default function armatune({ uploads, clips }) {
     } finally { await Promise.all([...pngs, tmp].map((f) => rm(f, { force: true }))); }
     return id;
   }
-  const library = async () => ({ scenes: mock('scenes'), track: mock('track') });
+  let preparing;
+  const library = async () => {
+    const track = mock('track');
+    if (media && !existsSync(path.join(media, 'track.m4a'))) {
+      preparing ??= demoTrack(media, track.duration).finally(() => { preparing = null; });
+      await preparing;
+    }
+    const venues = Object.values(treatments).filter(x => media && ['jpg','mp4'].every(ext =>
+      existsSync(path.join(media,'wall',x.source+'.'+ext)))).map(x => ({
+        id:x.source, name:x.name, still:'/media/wall/'+x.source+'.jpg', video:'/media/wall/'+x.source+'.mp4'
+      }));
+    return { scenes: [...mock('scenes'), ...venues], track };
+  };
   return { addSong, addFootage, makeClip, library };
 }

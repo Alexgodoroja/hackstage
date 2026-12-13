@@ -1,4 +1,8 @@
-# Synaptic
+<h1>
+  <a href="https://github.com/Alexgodoroja/hackstage/raw/main/presentation/SYNAPTIC.mp4"><img src="presentation/preview.gif" width="100%" alt="Watch the Synaptic presentation" /></a>
+  Synaptic
+</h1>
+
 <img width="569" height="110" alt="IMG_1287" src="https://github.com/user-attachments/assets/5fa88469-3ed3-4ca2-8f7e-c120aad2b810" />
 
 **USE THE PRODUCT:** https://alternative-class-affected-shape.trycloudflare.com

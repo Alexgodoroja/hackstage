@@ -631,6 +631,7 @@
       "type": "object",
       "required": [ "id", "name", "what", "state", "left", "site", "person", "where", "feel", "media", "read" ],
       "properties": {
+        "evidence": { "type": "string" },
         "id": { "$ref": "types.json#/$defs/id" },
         "name": { "$ref": "types.json#/$defs/text" },
         "what": { "$ref": "types.json#/$defs/text" },

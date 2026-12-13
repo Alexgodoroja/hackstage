@@ -21,7 +21,11 @@ export async function showExamples() { const examples = await getExamples(); set
 // Step two
 export const chooseTrends = (id, trends) => update(id, (c) => {
   const r = c.rounds.at(-1), old = r && !r.posted ? r.videos : {};
-  return { rounds: [...c.rounds.filter((x) => x.posted), newRound(trends, Object.fromEntries(trends.filter((t) => old[t]).map((t) => [t, old[t]])))], seen: false, agreed: false, found: false, draft: null };
+  const retained = trends.filter(t => old[t]).map(t => {
+    const saved = old[t];
+    return [t, id === 'nibiru' ? {...saved, clip:null} : saved];
+  });
+  return { rounds: [...c.rounds.filter((x) => x.posted), newRound(trends, Object.fromEntries(retained))], seen: false, agreed: false, found: false, draft: null };
 });
 export const changeVideo = (id, trend, patch) => updateRound(id, (r) => ({ videos: { ...r.videos, [trend]: { ...r.videos[trend], ...patch } } }));
 export const dropVideo = (id, trend) => updateRound(id, (r) => ({ trends: r.trends.filter((t) => t !== trend) }));
@@ -35,7 +39,9 @@ export async function makeClip(id, v) {
 export async function makeVideos(id, go) {
   for (const t of find(id)?.rounds.at(-1).trends ?? []) {
     const c = find(id), saved = c?.rounds.at(-1).videos[t]; if (!go() || !c) return; if (saved?.clip) continue;
-    const clip = await makeClip(id, videoOf(c, t, saved)); if (!go()) return; changeVideo(id, t, { clip });
+    const v = videoOf(c, t, saved), clip = await makeClip(id, v);
+    if (!go()) return;
+    changeVideo(id, t, {clip, ...(v.footage.startsWith('nibiru-') ? {footage:v.footage,nibiruEdit:true} : {})});
   }
 }
 export async function startTest(id) { const c = find(id), n = c.rounds.length - 1, { trends, videos } = c.rounds[n]; await call('test', JSON.stringify({ ...testOf(c, n), clips: Object.fromEntries(trends.map((t) => [t, videos[t]?.clip])) })); updateRound(id, { posted: true }); }

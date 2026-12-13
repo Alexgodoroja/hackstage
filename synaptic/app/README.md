@@ -10,13 +10,13 @@ Needs Node 22 and ffmpeg.
     npm start          # http://localhost:4400
     npm test
 
-The app runs right after a clone, but music and official pictures are not in the repo. Without them the examples have no pictures, and only campaigns with their own song can make videos.
+The app runs after a clone. The mock library creates a backing track locally. Official pictures and the optional social media bundle are not in Git.
 
 Get the pictures. They come from the official sites of Beach, Please! and NIBIRU, Apple Music and, for the film's poster, a news site. The covers for the song search come from Apple Music too, about 30 MB in all:
 
     sh tools/art.sh
 
-Put a track you own at `media/source.mp3`, then prepare it:
+The mock library generates an original instrumental loop when `media/track.m4a` is missing. To use your own music, put a track you own at `media/source.mp3`, then prepare it:
 
     pip install numpy pillow
     python tools/make_media.py audio
@@ -62,15 +62,24 @@ React, Vite, d3-geo, Ajv, `@napi-rs/canvas`, Phosphor icons, the Schibsted Grote
 ## Optional social previews
 
 Trends and Creators can show a small local collection of public posts. From
-`synaptic/app`, unpack the private preview bundle with `unzip synaptic-social.zip`.
-It places `social.json`, thumbnails, avatars and short videos in `media/wall/`.
+`synaptic/app`, unpack the private preview bundle with `unzip synaptic-social-reviewed.zip`.
+It places `profiles.json`, `social.json`, thumbnails, avatars and short videos in `media/wall/`.
 Refresh the page to load it. Keep the bundle outside Git. Only use it on a
 trusted network since the app serves files under `media/` without a login.
 
-With no collection, the measured trends, the example profiles and the original
-creator search remain available. In Trends, the posts follow the trends in the
-same list. With the collection, Shuffle, or "Show other posts" in Trends, picks a new
-sample within the selected market. Formats are editorial groups. The search
-compares comments per 1,000 views across 12 TikTok posts, prioritizing the
-campaign markets and filling spare slots from other markets. Proposals and
-campaign results still use simulated data.
+With no collection, measured trends, example profiles and the original
+creator search remain available. In Trends, the posts follow the measured
+trends in the same list. Shuffle or “Show other posts” picks a new
+sample within the selected market. Formats are editorial groups. With the reviewed bundle,
+`shared/curation.js` ties each candidate to one source post, content market
+and eligible formats. A campaign needs a matching theme and a winning format.
+Only the background directory is shuffled. The animation keeps the first
+three matches at most. A content market does not establish audience location.
+The demo simulates outreach and replies. Optional post fields `featured` and `idea` mark reviewed
+examples and explain the edit to try. The Videos page keeps source posts
+separate from simulated campaign videos and their results.
+
+Breakout posts use snapshot thresholds for the demo. TikTok requires at
+least 500,000 views and 50,000 likes. Reels require 200,000 likes because
+the collection has no Reel view counts. The post list prioritizes these examples.
+A single popular post does not establish a growing trend.

@@ -26,7 +26,7 @@ const isId = (v) => /^[0-9a-f]{12}$/.test(v);
 // "night-drive" is our own footage, "img:…" and "vid:…" are uploads.
 function footageFile(ref) {
   const [kind, id] = String(ref).split(':');
-  const file = id === undefined ? /^[a-z-]+$/.test(kind) && path.join(DIRS.media, 'footage', `${kind}.mp4`) : isId(id) && path.join(DIRS.uploads, `${id}.${kind === 'vid' ? 'mp4' : 'jpg'}`);
+  const file = id === undefined ? /^[a-z-]+$/.test(kind) && path.join(DIRS.media, kind.startsWith('nibiru-') ? 'wall' : 'footage', `${kind}.mp4`) : isId(id) && path.join(DIRS.uploads, `${id}.${kind === 'vid' ? 'mp4' : 'jpg'}`);
   return file && existsSync(file) ? file : fail(400, "That video isn't here any more.");
 }
 

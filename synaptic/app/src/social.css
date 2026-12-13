@@ -21,3 +21,8 @@
 .social-grid>button{width:100%;height:auto;aspect-ratio:3/4}
 .social-grid b{font-size:15px}
 .social-grid>button>img{display:block}
+.source-post .source-idea{padding:12px 14px;border-radius:14px;background:var(--tint);line-height:1.45}
+.source-idea b{display:block;margin-bottom:3px}
+.social .hit-rule{font-size:13px;line-height:1.55;color:var(--soft);margin:0 0 12px}
+
+.video-review .dock { background: linear-gradient(transparent, var(--bg) 24px); }

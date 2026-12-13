@@ -25,6 +25,14 @@ export default function creators() {
     send: async () => {},
 
     // asked: [{ trend, who }]. Creators who often do paid posts say yes, the others only when the video is their kind.
-    answers: async ({ asked }) => Object.fromEntries(asked.map(({ trend, who }) => [who, trend, all.find((x) => x.id === who)]).filter(([, , x]) => x).map(([who, trend, x]) => [`${trend}:${who}`, x.ads === 'good' || (x.ads === 'unknown' && makesIt(x, trend) && x.home >= 65) ? 'yes' : 'no'])),
+    answers: async ({ asked }) => Object.fromEntries(asked.flatMap(({ trend, who }) => {
+      const key = trend + ':' + who;
+      // The public sample follows a scripted demo reply. It has no ad history or audience estimates.
+      if (who.startsWith('pub-')) return [[key, 'yes']];
+      const x = all.find(person => person.id === who);
+      if (!x) return [];
+      const yes = x.ads === 'good' || (x.ads === 'unknown' && makesIt(x, trend) && x.home >= 65);
+      return [[key, yes ? 'yes' : 'no']];
+    })),
   };
 }
